@@ -1,0 +1,5 @@
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+{'ok': True, 'users': 5, 'processed': 16, 'created': 0, 'details': [{'ok': True, 'user_id': '19ed8251-7945-4b51-9bdf-85d877aedeca', 'processed': 1, 'created': 0}, {'ok': True, 'user_id': '615777ea-afbd-4b62-a345-911af2b49cb2', 'processed': 2, 'created': 0}, {'ok': True, 'user_id': 'admin-demo', 'processed': 3, 'created': 0}, {'ok': True, 'user_id': 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'processed': 5, 'created': 0}, {'ok': True, 'user_id': 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'processed': 5, 'created': 0}]}

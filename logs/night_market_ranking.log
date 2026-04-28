@@ -1,0 +1,58 @@
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+ok VN30: rows=55
+ok HNXINDEX: rows=80
+ok UPCOMINDEX: rows=80
+Done. total_rows=295
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+ok VN30: rows=60
+ok HNXINDEX: rows=80
+ok UPCOMINDEX: rows=80
+Done. total_rows=300
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+ok VN30: rows=57
+ok HNXINDEX: rows=80
+ok UPCOMINDEX: rows=80
+Done. total_rows=297
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+failed VN30: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 1022662). See also https://duckdb.org/docs/stable/connect/concurrency
+failed HNXINDEX: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 1022662). See also https://duckdb.org/docs/stable/connect/concurrency
+ok UPCOMINDEX: rows=80
+Done. total_rows=160
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+ok VN30: rows=60
+ok HNXINDEX: rows=80
+ok UPCOMINDEX: rows=80
+Done. total_rows=300
+📦 Vnai 2.4.8 is available
+Current: 2.4.6 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install vnai --upgrade
+Release: https://pypi.org/project/vnai/#history
+📦 Vnii 0.2.1 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+ok VN30: rows=60
+ok HNXINDEX: rows=80
+ok UPCOMINDEX: rows=80
+Done. total_rows=300

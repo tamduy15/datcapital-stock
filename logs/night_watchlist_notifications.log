@@ -1,0 +1,56 @@
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+{'ok': True, 'users': 5, 'processed': 15, 'created': 0, 'details': [{'ok': True, 'user_id': '19ed8251-7945-4b51-9bdf-85d877aedeca', 'processed': 1, 'created': 0}, {'ok': True, 'user_id': '615777ea-afbd-4b62-a345-911af2b49cb2', 'processed': 3, 'created': 0}, {'ok': True, 'user_id': 'admin-demo', 'processed': 3, 'created': 0}, {'ok': True, 'user_id': 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'processed': 5, 'created': 0}, {'ok': True, 'user_id': 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'processed': 3, 'created': 0}]}
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+{'ok': True, 'users': 5, 'processed': 15, 'created': 0, 'details': [{'ok': True, 'user_id': '19ed8251-7945-4b51-9bdf-85d877aedeca', 'processed': 1, 'created': 0}, {'ok': True, 'user_id': '615777ea-afbd-4b62-a345-911af2b49cb2', 'processed': 2, 'created': 0}, {'ok': True, 'user_id': 'admin-demo', 'processed': 3, 'created': 0}, {'ok': True, 'user_id': 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'processed': 5, 'created': 0}, {'ok': True, 'user_id': 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'processed': 4, 'created': 0}]}
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/sync_watchlist_notifications.py", line 14, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/sync_watchlist_notifications.py", line 9, in main
+    result = process_watchlist_notifications_for_all_users()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/services/watchlist_notification_service.py", line 324, in process_watchlist_notifications_for_all_users
+    result = process_watchlist_notifications_for_user(user_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/services/watchlist_notification_service.py", line 229, in process_watchlist_notifications_for_user
+    state = get_watchlist_notification_state(user_id, symbol)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/repos/watchlist_notification_state_repo.py", line 9, in get_watchlist_notification_state
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 677350). See also https://duckdb.org/docs/stable/connect/concurrency
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+{'ok': True, 'users': 5, 'processed': 15, 'created': 4, 'details': [{'ok': True, 'user_id': '19ed8251-7945-4b51-9bdf-85d877aedeca', 'processed': 1, 'created': 1}, {'ok': True, 'user_id': '615777ea-afbd-4b62-a345-911af2b49cb2', 'processed': 2, 'created': 0}, {'ok': True, 'user_id': 'admin-demo', 'processed': 3, 'created': 1}, {'ok': True, 'user_id': 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'processed': 5, 'created': 1}, {'ok': True, 'user_id': 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'processed': 4, 'created': 1}]}
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+{'ok': True, 'users': 5, 'processed': 16, 'created': 6, 'details': [{'ok': True, 'user_id': '19ed8251-7945-4b51-9bdf-85d877aedeca', 'processed': 1, 'created': 0}, {'ok': True, 'user_id': '615777ea-afbd-4b62-a345-911af2b49cb2', 'processed': 2, 'created': 1}, {'ok': True, 'user_id': 'admin-demo', 'processed': 3, 'created': 1}, {'ok': True, 'user_id': 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'processed': 5, 'created': 2}, {'ok': True, 'user_id': 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'processed': 5, 'created': 2}]}
+📦 Vnai 2.4.8 is available
+Current: 2.4.6 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install vnai --upgrade
+Release: https://pypi.org/project/vnai/#history
+📦 Vnii 0.2.1 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+{'ok': True, 'users': 5, 'processed': 16, 'created': 0, 'details': [{'ok': True, 'user_id': '19ed8251-7945-4b51-9bdf-85d877aedeca', 'processed': 1, 'created': 0}, {'ok': True, 'user_id': '615777ea-afbd-4b62-a345-911af2b49cb2', 'processed': 2, 'created': 0}, {'ok': True, 'user_id': 'admin-demo', 'processed': 3, 'created': 0}, {'ok': True, 'user_id': 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'processed': 5, 'created': 0}, {'ok': True, 'user_id': 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'processed': 5, 'created': 0}]}

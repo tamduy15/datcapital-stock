@@ -1,0 +1,9 @@
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: rows=80
+ok VN30: rows=60
+ok HNXINDEX: rows=80
+ok UPCOMINDEX: rows=80
+Done. total_rows=300

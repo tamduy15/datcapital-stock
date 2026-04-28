@@ -1,0 +1,265 @@
+✅ Authentication successful: Tâm Duy Nguyễn
+
+
+
+########## SYMBOL: HPG ##########
+====================================================================================================
+equity.quote(HPG)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "HPG",
+  "exchange": "HOSE",
+  "reference_price": "28450",
+  "ceiling_price": "30400",
+  "floor_price": "26500",
+  "open_price": "29150",
+  "high_price": "29450",
+  "low_price": "28500",
+  "close_price": "28550",
+  "bid_price_1": "28550.0",
+  "bid_vol_1": "272500",
+  "bid_price_2": "28500",
+  "bid_vol_2": "1437700",
+  "bid_price_3": "28450",
+  "bid_vol_3": "421600",
+  "ask_price_1": "28600.0",
+  "ask_vol_1": "311500",
+  "ask_price_2": "28650",
+  "ask_vol_2": "301100",
+  "ask_price_3": "28700",
+  "ask_vol_3": "707200",
+  "foreign_buy_volume": "15374237",
+  "foreign_sell_volume": "5373845"
+}
+
+
+
+########## SYMBOL: MWG ##########
+====================================================================================================
+equity.quote(MWG)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "MWG",
+  "exchange": "HOSE",
+  "reference_price": "87300",
+  "ceiling_price": "93400",
+  "floor_price": "81200",
+  "open_price": "87400",
+  "high_price": "87400",
+  "low_price": "85600",
+  "close_price": "85600",
+  "bid_price_1": "85600.0",
+  "bid_vol_1": "34500",
+  "bid_price_2": "85500",
+  "bid_vol_2": "115400",
+  "bid_price_3": "85400",
+  "bid_vol_3": "82700",
+  "ask_price_1": "85700.0",
+  "ask_vol_1": "11100",
+  "ask_price_2": "85800",
+  "ask_vol_2": "14600",
+  "ask_price_3": "85900",
+  "ask_vol_3": "18400",
+  "foreign_buy_volume": "2096550",
+  "foreign_sell_volume": "2200142"
+}
+
+
+
+########## SYMBOL: VIC ##########
+====================================================================================================
+equity.quote(VIC)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "VIC",
+  "exchange": "HOSE",
+  "reference_price": "191000",
+  "ceiling_price": "204300",
+  "floor_price": "177700",
+  "open_price": "194000",
+  "high_price": "201900",
+  "low_price": "192400",
+  "close_price": "193700",
+  "bid_price_1": "193600.0",
+  "bid_vol_1": "1300",
+  "bid_price_2": "193500",
+  "bid_vol_2": "900",
+  "bid_price_3": "193400",
+  "bid_vol_3": "200",
+  "ask_price_1": "193700.0",
+  "ask_vol_1": "6900",
+  "ask_price_2": "193800",
+  "ask_vol_2": "2400",
+  "ask_price_3": "193900",
+  "ask_vol_3": "101500",
+  "foreign_buy_volume": "3251287",
+  "foreign_sell_volume": "3512638"
+}
+
+
+
+########## SYMBOL: VHM ##########
+====================================================================================================
+equity.quote(VHM)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "VHM",
+  "exchange": "HOSE",
+  "reference_price": "145100",
+  "ceiling_price": "155200",
+  "floor_price": "135000",
+  "open_price": "149000",
+  "high_price": "155000",
+  "low_price": "145800",
+  "close_price": "145800",
+  "bid_price_1": "145600.0",
+  "bid_vol_1": "1000",
+  "bid_price_2": "145500",
+  "bid_vol_2": "6500",
+  "bid_price_3": "145400",
+  "bid_vol_3": "15800",
+  "ask_price_1": "145800.0",
+  "ask_vol_1": "6200",
+  "ask_price_2": "145900",
+  "ask_vol_2": "5300",
+  "ask_price_3": "146000",
+  "ask_vol_3": "59400",
+  "foreign_buy_volume": "611248",
+  "foreign_sell_volume": "592961"
+}
+
+
+
+########## SYMBOL: SHB ##########
+====================================================================================================
+equity.quote(SHB)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "SHB",
+  "exchange": "HOSE",
+  "reference_price": "15300",
+  "ceiling_price": "16350",
+  "floor_price": "14250",
+  "open_price": "15300",
+  "high_price": "15400",
+  "low_price": "15150",
+  "close_price": "15150",
+  "bid_price_1": "15150.0",
+  "bid_vol_1": "1094200",
+  "bid_price_2": "15100",
+  "bid_vol_2": "3128400",
+  "bid_price_3": "15050",
+  "bid_vol_3": "3882500",
+  "ask_price_1": "15200.0",
+  "ask_vol_1": "3541500",
+  "ask_price_2": "15250",
+  "ask_vol_2": "5485600",
+  "ask_price_3": "15300",
+  "ask_vol_3": "5601700",
+  "foreign_buy_volume": "237395",
+  "foreign_sell_volume": "208500"
+}
+
+
+
+########## SYMBOL: FPT ##########
+====================================================================================================
+equity.quote(FPT)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "FPT",
+  "exchange": "HOSE",
+  "reference_price": "76900",
+  "ceiling_price": "82200",
+  "floor_price": "71600",
+  "open_price": "77000",
+  "high_price": "77400",
+  "low_price": "75100",
+  "close_price": "75100",
+  "bid_price_1": "75100.0",
+  "bid_vol_1": "135000",
+  "bid_price_2": "75000",
+  "bid_vol_2": "602400",
+  "bid_price_3": "74900",
+  "bid_vol_3": "300600",
+  "ask_price_1": "75200.0",
+  "ask_vol_1": "69200",
+  "ask_price_2": "75300",
+  "ask_vol_2": "63900",
+  "ask_price_3": "75400",
+  "ask_vol_3": "18400",
+  "foreign_buy_volume": "274140",
+  "foreign_sell_volume": "2530802"
+}
+
+
+
+########## SYMBOL: STB ##########
+====================================================================================================
+equity.quote(STB)
+====================================================================================================
+columns = ['symbol', 'exchange', 'reference_price', 'ceiling_price', 'floor_price', 'open_price', 'high_price', 'low_price', 'close_price', 'bid_price_1', 'bid_vol_1', 'bid_price_2', 'bid_vol_2', 'bid_price_3', 'bid_vol_3', 'ask_price_1', 'ask_vol_1', 'ask_price_2', 'ask_vol_2', 'ask_price_3', 'ask_vol_3', 'foreign_buy_volume', 'foreign_sell_volume']
+shape = (1, 23)
+row0 =
+{
+  "symbol": "STB",
+  "exchange": "HOSE",
+  "reference_price": "64200",
+  "ceiling_price": "68600",
+  "floor_price": "59800",
+  "open_price": "68000",
+  "high_price": "68600",
+  "low_price": "66900",
+  "close_price": "67700",
+  "bid_price_1": "67700.0",
+  "bid_vol_1": "51800",
+  "bid_price_2": "67600",
+  "bid_vol_2": "113100",
+  "bid_price_3": "67500",
+  "bid_vol_3": "15500",
+  "ask_price_1": "67800.0",
+  "ask_vol_1": "5000",
+  "ask_price_2": "68000",
+  "ask_vol_2": "10000",
+  "ask_price_3": "68300",
+  "ask_vol_3": "5000",
+  "foreign_buy_volume": "1563600",
+  "foreign_sell_volume": "1559700"
+}
+
+
+
+########## SYMBOL: VNINDEX ##########
+====================================================================================================
+index.quote(VNINDEX)
+====================================================================================================
+columns = ['symbol', 'reference_price', 'open_price', 'high_price', 'low_price', 'close_price', 'total_volume']
+shape = (1, 7)
+row0 =
+{
+  "symbol": "VNINDEX",
+  "reference_price": 1837.11,
+  "open_price": 1846.13,
+  "high_price": 1866.1,
+  "low_price": 1831.81,
+  "close_price": 1833.48,
+  "total_volume": 866640210.0
+}

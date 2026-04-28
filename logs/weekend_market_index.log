@@ -1,0 +1,9 @@
+📦 Vnii 0.2.0 (subscription)
+Current: 0.1.2 (Python 3.12 (venv))
+Update: /opt/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+ok VNINDEX: price=1853.29 change_pct=-0.9126585256314259
+ok VN30: price=2011.42 change_pct=-0.6578622440412071
+ok HNXINDEX: price=251.95 change_pct=-0.5054693361765988
+ok UPCOMINDEX: price=127.54 change_pct=-0.6001091107474055
+Done. upserted=4

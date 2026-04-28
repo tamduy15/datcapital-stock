@@ -1,0 +1,23 @@
+# Bỏ qua thư viện Python
+venv/
+.venv/
+__pycache__/
+
+# Bỏ qua thư viện React/Node
+node_modules/
+dist/
+build/
+
+# Bỏ qua các file môi trường chứa mật khẩu
+.env# Bỏ qua thư viện Python
+venv/
+.venv/
+__pycache__/
+
+# Bỏ qua thư viện React/Node
+node_modules/
+dist/
+build/
+
+# Bỏ qua các file môi trường chứa mật khẩu
+.env

@@ -1,0 +1,1016 @@
+[2026-04-21 15:05:46] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 0, 'losers': 0, 'top_value': 0, 'top_volume': 0}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 0, 'losers': 0, 'top_value': 0, 'top_volume': 0}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 0, 'losers': 0, 'top_value': 0, 'top_volume': 0}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 0, 'losers': 0, 'top_value': 0, 'top_volume': 0}
+[2026-04-21 15:05:48] END   build_live_rankings
+[2026-04-21 15:06:03] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:06:05] END   build_live_rankings
+[2026-04-21 15:06:20] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:06:22] END   build_live_rankings
+[2026-04-21 15:06:37] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:06:39] END   build_live_rankings
+[2026-04-21 15:06:54] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:06:56] END   build_live_rankings
+[2026-04-21 15:07:11] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:07:13] END   build_live_rankings
+[2026-04-21 15:07:28] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:07:30] END   build_live_rankings
+[2026-04-21 15:07:45] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:07:47] END   build_live_rankings
+[2026-04-21 15:08:02] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:08:04] END   build_live_rankings
+[2026-04-21 15:08:19] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:08:21] END   build_live_rankings
+[2026-04-21 15:08:36] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:08:38] END   build_live_rankings
+[2026-04-21 15:08:53] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:08:55] END   build_live_rankings
+[2026-04-21 15:09:10] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:09:12] END   build_live_rankings
+[2026-04-21 15:09:27] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:09:29] END   build_live_rankings
+[2026-04-21 15:09:44] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:09:46] END   build_live_rankings
+[2026-04-21 15:10:01] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:10:03] END   build_live_rankings
+[2026-04-21 15:10:18] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:10:20] END   build_live_rankings
+[2026-04-21 15:10:35] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:10:37] END   build_live_rankings
+[2026-04-21 15:10:52] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:10:54] END   build_live_rankings
+[2026-04-21 15:11:09] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:11:11] END   build_live_rankings
+[2026-04-21 15:11:26] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:11:28] END   build_live_rankings
+[2026-04-21 15:11:43] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:11:44] END   build_live_rankings
+[2026-04-21 15:11:59] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:12:01] END   build_live_rankings
+[2026-04-21 15:12:16] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:12:18] END   build_live_rankings
+[2026-04-21 15:12:33] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:12:35] END   build_live_rankings
+[2026-04-21 15:12:50] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:12:52] END   build_live_rankings
+[2026-04-21 15:13:07] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:13:09] END   build_live_rankings
+[2026-04-21 15:13:24] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:13:26] END   build_live_rankings
+[2026-04-21 15:13:41] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:13:43] END   build_live_rankings
+[2026-04-21 15:13:58] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:14:00] END   build_live_rankings
+[2026-04-21 15:14:15] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:14:17] END   build_live_rankings
+[2026-04-21 15:14:32] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:14:33] END   build_live_rankings
+[2026-04-21 15:14:48] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:14:51] END   build_live_rankings
+[2026-04-21 15:15:06] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:15:07] END   build_live_rankings
+[2026-04-21 15:15:22] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:15:24] END   build_live_rankings
+[2026-04-21 15:15:39] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:15:41] END   build_live_rankings
+[2026-04-21 15:15:56] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:15:58] END   build_live_rankings
+[2026-04-21 15:16:13] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:16:15] END   build_live_rankings
+[2026-04-21 15:16:30] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:16:32] END   build_live_rankings
+[2026-04-21 15:16:47] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:16:49] END   build_live_rankings
+[2026-04-21 15:17:04] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:17:06] END   build_live_rankings
+[2026-04-21 15:17:21] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:17:22] END   build_live_rankings
+[2026-04-21 15:17:37] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:17:39] END   build_live_rankings
+[2026-04-21 15:17:54] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 196105). See also https://duckdb.org/docs/stable/connect/concurrency
+[2026-04-21 15:17:55] END   build_live_rankings
+[2026-04-21 15:18:10] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:18:12] END   build_live_rankings
+[2026-04-21 15:18:27] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:18:29] END   build_live_rankings
+[2026-04-21 15:18:44] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:18:46] END   build_live_rankings
+[2026-04-21 15:19:01] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:19:03] END   build_live_rankings
+[2026-04-21 15:19:18] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:19:20] END   build_live_rankings
+[2026-04-21 15:19:35] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:19:37] END   build_live_rankings
+[2026-04-21 15:19:52] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:19:54] END   build_live_rankings
+[2026-04-21 15:20:09] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:20:11] END   build_live_rankings
+[2026-04-21 15:20:26] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 197099). See also https://duckdb.org/docs/stable/connect/concurrency
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:20:27] END   build_live_rankings
+[2026-04-21 15:20:42] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:20:44] END   build_live_rankings
+[2026-04-21 15:20:59] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:21:01] END   build_live_rankings
+[2026-04-21 15:21:16] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:21:18] END   build_live_rankings
+[2026-04-21 15:21:33] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:21:35] END   build_live_rankings
+[2026-04-21 15:21:50] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:21:52] END   build_live_rankings
+[2026-04-21 15:22:07] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:22:09] END   build_live_rankings
+[2026-04-21 15:22:24] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:22:26] END   build_live_rankings
+[2026-04-21 15:22:41] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:22:43] END   build_live_rankings
+[2026-04-21 15:22:58] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:23:00] END   build_live_rankings
+[2026-04-21 15:23:15] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:23:17] END   build_live_rankings
+[2026-04-21 15:23:32] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:23:34] END   build_live_rankings
+[2026-04-21 15:23:49] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:23:51] END   build_live_rankings
+[2026-04-21 15:24:06] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:24:08] END   build_live_rankings
+[2026-04-21 15:24:23] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:24:25] END   build_live_rankings
+[2026-04-21 15:24:40] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:24:42] END   build_live_rankings
+[2026-04-21 15:24:57] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 198881). See also https://duckdb.org/docs/stable/connect/concurrency
+[2026-04-21 15:24:57] END   build_live_rankings
+[2026-04-21 15:25:12] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:25:14] END   build_live_rankings
+[2026-04-21 15:25:29] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:25:31] END   build_live_rankings
+[2026-04-21 15:25:46] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:25:48] END   build_live_rankings
+[2026-04-21 15:26:03] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:26:05] END   build_live_rankings
+[2026-04-21 15:26:20] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:26:22] END   build_live_rankings
+[2026-04-21 15:26:37] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 187589). See also https://duckdb.org/docs/stable/connect/concurrency
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:26:39] END   build_live_rankings
+[2026-04-21 15:26:54] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:26:56] END   build_live_rankings
+[2026-04-21 15:27:11] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:27:13] END   build_live_rankings
+[2026-04-21 15:27:28] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:27:30] END   build_live_rankings
+[2026-04-21 15:27:45] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:27:47] END   build_live_rankings
+[2026-04-21 15:28:02] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:28:03] END   build_live_rankings
+[2026-04-21 15:28:18] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:28:20] END   build_live_rankings
+[2026-04-21 15:28:35] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:28:37] END   build_live_rankings
+[2026-04-21 15:28:52] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:28:54] END   build_live_rankings
+[2026-04-21 15:29:09] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:29:11] END   build_live_rankings
+[2026-04-21 15:29:26] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:29:28] END   build_live_rankings
+[2026-04-21 15:29:43] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:29:45] END   build_live_rankings
+[2026-04-21 15:30:00] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:30:02] END   build_live_rankings
+[2026-04-21 15:30:17] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:30:19] END   build_live_rankings
+[2026-04-21 15:30:34] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:30:35] END   build_live_rankings
+[2026-04-21 15:30:50] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:30:52] END   build_live_rankings
+[2026-04-21 15:31:07] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:31:09] END   build_live_rankings
+[2026-04-21 15:31:24] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:31:26] END   build_live_rankings
+[2026-04-21 15:31:41] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:31:43] END   build_live_rankings
+[2026-04-21 15:31:58] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:32:00] END   build_live_rankings
+[2026-04-21 15:32:15] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:32:17] END   build_live_rankings
+[2026-04-21 15:32:32] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 201997). See also https://duckdb.org/docs/stable/connect/concurrency
+[2026-04-21 15:32:32] END   build_live_rankings
+[2026-04-21 15:32:47] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:32:49] END   build_live_rankings
+[2026-04-21 15:33:04] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:33:06] END   build_live_rankings
+[2026-04-21 15:33:21] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:33:23] END   build_live_rankings
+[2026-04-21 15:33:38] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:33:40] END   build_live_rankings
+[2026-04-21 15:33:55] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:33:57] END   build_live_rankings
+[2026-04-21 15:34:12] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:34:14] END   build_live_rankings
+[2026-04-21 15:34:29] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 202637). See also https://duckdb.org/docs/stable/connect/concurrency
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:34:30] END   build_live_rankings
+[2026-04-21 15:34:45] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:34:47] END   build_live_rankings
+[2026-04-21 15:35:02] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:35:04] END   build_live_rankings
+[2026-04-21 15:35:19] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:35:21] END   build_live_rankings
+[2026-04-21 15:35:36] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:35:38] END   build_live_rankings
+[2026-04-21 15:35:53] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:35:56] END   build_live_rankings
+[2026-04-21 15:36:11] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:36:13] END   build_live_rankings
+[2026-04-21 15:36:28] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:36:30] END   build_live_rankings
+[2026-04-21 15:36:45] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:36:47] END   build_live_rankings
+[2026-04-21 15:37:02] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:37:03] END   build_live_rankings
+[2026-04-21 15:37:18] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:37:21] END   build_live_rankings
+[2026-04-21 15:37:36] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:37:38] END   build_live_rankings
+[2026-04-21 15:37:53] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:37:55] END   build_live_rankings
+[2026-04-21 15:38:10] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:38:12] END   build_live_rankings
+[2026-04-21 15:38:27] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:38:29] END   build_live_rankings
+[2026-04-21 15:38:44] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:38:46] END   build_live_rankings
+[2026-04-21 15:39:01] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:39:02] END   build_live_rankings
+[2026-04-21 15:39:17] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:39:19] END   build_live_rankings
+[2026-04-21 15:39:34] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:39:36] END   build_live_rankings
+[2026-04-21 15:39:51] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:39:53] END   build_live_rankings
+[2026-04-21 15:40:08] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:40:10] END   build_live_rankings
+[2026-04-21 15:40:25] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:40:27] END   build_live_rankings
+[2026-04-21 15:40:42] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:40:44] END   build_live_rankings
+[2026-04-21 15:40:59] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:41:00] END   build_live_rankings
+[2026-04-21 15:41:15] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:41:17] END   build_live_rankings
+[2026-04-21 15:41:32] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:41:35] END   build_live_rankings
+[2026-04-21 15:41:50] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:41:51] END   build_live_rankings
+[2026-04-21 15:42:06] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:42:08] END   build_live_rankings
+[2026-04-21 15:42:23] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:42:25] END   build_live_rankings
+[2026-04-21 15:42:40] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:42:42] END   build_live_rankings
+[2026-04-21 15:42:57] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:42:59] END   build_live_rankings
+[2026-04-21 15:43:14] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:43:16] END   build_live_rankings
+[2026-04-21 15:43:31] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 206204). See also https://duckdb.org/docs/stable/connect/concurrency
+[2026-04-21 15:43:32] END   build_live_rankings
+[2026-04-21 15:43:47] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:43:49] END   build_live_rankings
+[2026-04-21 15:44:04] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:44:06] END   build_live_rankings
+[2026-04-21 15:44:21] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:44:23] END   build_live_rankings
+[2026-04-21 15:44:38] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:44:40] END   build_live_rankings
+[2026-04-21 15:44:55] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:44:57] END   build_live_rankings
+[2026-04-21 15:45:12] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:45:14] END   build_live_rankings
+[2026-04-21 15:45:29] START build_live_rankings
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 218, in <module>
+    main()
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 203, in main
+    payload = build_live_top_movers(index=index, limit=8)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 109, in build_live_top_movers
+    meta_df = _load_symbol_metadata()
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/scripts/build_live_rankings.py", line 59, in _load_symbol_metadata
+    with get_duckdb_connection() as con:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/datcapital-stock/backend/app/db/duckdb.py", line 9, in get_duckdb_connection
+    con = duckdb.connect(settings.duckdb_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.IOException: IO Error: Could not set lock on file "/opt/datcapital-stock/backend/data/datcapital.duckdb": Conflicting lock is held in /usr/bin/python3.12 (PID 206958). See also https://duckdb.org/docs/stable/connect/concurrency
+[2026-04-21 15:45:30] END   build_live_rankings
+[2026-04-21 15:45:45] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:45:46] END   build_live_rankings
+[2026-04-21 15:46:01] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:46:03] END   build_live_rankings
+[2026-04-21 15:46:18] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:46:20] END   build_live_rankings
+[2026-04-21 15:46:35] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:46:37] END   build_live_rankings
+[2026-04-21 15:46:52] START build_live_rankings
+{'builder': 'live_rankings', 'index': 'VNINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'VN30', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'HNXINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+{'builder': 'live_rankings', 'index': 'UPCOMINDEX', 'gainers': 8, 'losers': 8, 'top_value': 8, 'top_volume': 8}
+[2026-04-21 15:46:53] END   build_live_rankings
