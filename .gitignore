@@ -21,3 +21,5 @@ build/
 
 # Bỏ qua các file môi trường chứa mật khẩu
 .env
+
+backend/data/*.duckdb
