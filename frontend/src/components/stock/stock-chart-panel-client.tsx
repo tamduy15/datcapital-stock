@@ -5,8 +5,6 @@ import { StockChartPanel } from "@/components/stock/stock-chart-panel";
 import { getStockChart } from "@/lib/api/stock-chart-api";
 import type { StockChartResponse } from "@/types/stock-chart";
 
-const STOCK_CHART_REFRESH_MS = 5000;
-
 export function StockChartPanelClient({
   symbol,
   initialData,
@@ -29,17 +27,14 @@ export function StockChartPanelClient({
 
   const mountedRef = useRef(true);
   const requestInFlightRef = useRef(false);
+  const skipFirstLoadRef = useRef(true);
 
-  async function loadChart(options?: { silent?: boolean }) {
-    const silent = options?.silent ?? false;
-
+  async function loadChart() {
     if (requestInFlightRef.current) return;
     requestInFlightRef.current = true;
 
     try {
-      if (!silent) {
-        setIsLoading(true);
-      }
+      setIsLoading(true);
 
       const next = await getStockChart(symbol, mode, timeframe);
 
@@ -51,14 +46,13 @@ export function StockChartPanelClient({
       requestInFlightRef.current = false;
 
       if (!mountedRef.current) return;
-      if (!silent) {
-        setIsLoading(false);
-      }
+      setIsLoading(false);
     }
   }
 
   useEffect(() => {
     mountedRef.current = true;
+
     return () => {
       mountedRef.current = false;
     };
@@ -66,19 +60,16 @@ export function StockChartPanelClient({
 
   useEffect(() => {
     setChartData(initialData);
+    skipFirstLoadRef.current = true;
   }, [initialData]);
 
   useEffect(() => {
+    if (skipFirstLoadRef.current) {
+      skipFirstLoadRef.current = false;
+      return;
+    }
+
     loadChart();
-
-    const intervalId = window.setInterval(() => {
-      if (document.hidden) return;
-      loadChart({ silent: true });
-    }, STOCK_CHART_REFRESH_MS);
-
-    return () => {
-      window.clearInterval(intervalId);
-    };
   }, [symbol, mode, timeframe]);
 
   return (

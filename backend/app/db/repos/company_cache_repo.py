@@ -104,23 +104,37 @@ def get_company_news_cache(symbol: str, limit: int = 8) -> list[dict]:
 
 def replace_company_news_cache(symbol: str, items: list[dict]) -> None:
     symbol = symbol.upper()
+
+    rows = []
+    for item in items:
+        url = item.get("url")
+
+        if url is not None:
+            url = str(url).strip()
+
+        # company_news_cache has PRIMARY KEY(symbol, url), so url must not be NULL.
+        # Some Vnstock news rows may not include a source URL. We skip those rows
+        # for cache storage instead of crashing the whole stock detail API.
+        if not url:
+            continue
+
+        rows.append(
+            [
+                symbol,
+                item.get("title"),
+                item.get("summary"),
+                item.get("published_at"),
+                item.get("source"),
+                url,
+                item.get("image_url"),
+                item.get("subtitle"),
+            ]
+        )
+
     with get_duckdb_connection() as con:
         con.execute("DELETE FROM company_news_cache WHERE symbol = ?", [symbol])
 
-        if items:
-            rows = [
-                [
-                    symbol,
-                    item.get("title"),
-                    item.get("summary"),
-                    item.get("published_at"),
-                    item.get("source"),
-                    item.get("url"),
-                    item.get("image_url"),
-                    item.get("subtitle"),
-                ]
-                for item in items
-            ]
+        if rows:
             con.executemany(
                 """
                 INSERT OR REPLACE INTO company_news_cache (
@@ -173,27 +187,41 @@ def get_company_events_cache(symbol: str, limit: int = 8) -> list[dict]:
 
 def replace_company_events_cache(symbol: str, items: list[dict]) -> None:
     symbol = symbol.upper()
+
+    rows = []
+    for item in items:
+        title = item.get("title")
+
+        if title is not None:
+            title = str(title).strip()
+
+        # company_events_cache has title as a required field.
+        # Some Vnstock corporate event rows may be incomplete.
+        # Skip invalid rows instead of crashing the whole stock detail API.
+        if not title:
+            continue
+
+        rows.append(
+            [
+                symbol,
+                title,
+                item.get("summary"),
+                item.get("published_at"),
+                item.get("issue_date"),
+                item.get("record_date"),
+                item.get("exright_date"),
+                item.get("source"),
+                item.get("url"),
+                item.get("event_code"),
+                item.get("ratio"),
+                item.get("value"),
+            ]
+        )
+
     with get_duckdb_connection() as con:
         con.execute("DELETE FROM company_events_cache WHERE symbol = ?", [symbol])
 
-        if items:
-            rows = [
-                [
-                    symbol,
-                    item.get("title"),
-                    item.get("summary"),
-                    item.get("published_at"),
-                    item.get("issue_date"),
-                    item.get("record_date"),
-                    item.get("exright_date"),
-                    item.get("source"),
-                    item.get("url"),
-                    item.get("event_code"),
-                    item.get("ratio"),
-                    item.get("value"),
-                ]
-                for item in items
-            ]
+        if rows:
             con.executemany(
                 """
                 INSERT OR REPLACE INTO company_events_cache (
