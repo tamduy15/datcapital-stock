@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any
 
 import pandas as pd
@@ -10,14 +9,10 @@ from app.core.security import (
     hash_password,
     verify_password,
 )
-from app.db.repos.user_repo import (
+from app.db.repos.user_postgres_repo import (
     get_user_by_id,
     get_user_by_username,
     update_user_password,
-)
-from app.db.repos.user_session_repo import (
-    create_user_session,
-    deactivate_all_user_sessions,
 )
 
 
@@ -27,6 +22,7 @@ def _serialize_user(user: dict[str, Any]) -> dict[str, Any]:
         "full_name": user.get("full_name"),
         "phone": user.get("phone"),
         "username": user.get("username"),
+        "email": user.get("email"),
         "role": user.get("role"),
         "expires_at": str(user.get("expires_at")) if user.get("expires_at") is not None else None,
         "is_active": bool(user.get("is_active")),
@@ -50,12 +46,12 @@ def _is_expired(expires_at: Any) -> bool:
         return False
 
 
-def login_user(
+async def login_user(
     username: str,
     password: str,
     device_fingerprint: str | None = None,
 ) -> dict:
-    user = get_user_by_username(username)
+    user = await get_user_by_username(username)
     if not user:
         raise ValueError("Sai tên đăng nhập hoặc mật khẩu")
 
@@ -69,18 +65,13 @@ def login_user(
     if not password_hash or not verify_password(password, password_hash):
         raise ValueError("Sai tên đăng nhập hoặc mật khẩu")
 
-    deactivate_all_user_sessions(user["id"])
-    session_id = create_user_session(
-        user_id=user["id"],
-        device_fingerprint=device_fingerprint,
-    )
-
+    # Tạm thời không dùng user_sessions DuckDB nữa.
+    # Sau này nếu cần quản lý phiên chi tiết, tạo bảng user_sessions trong PostgreSQL.
     token = create_access_token(
         {
             "sub": user["id"],
             "username": user["username"],
             "role": user.get("role"),
-            "sid": session_id,
         }
     )
 
@@ -91,8 +82,8 @@ def login_user(
     }
 
 
-def get_current_user_payload(user_id: str) -> dict:
-    user = get_user_by_id(user_id)
+async def get_current_user_payload(user_id: str) -> dict:
+    user = await get_user_by_id(user_id)
     if not user:
         raise ValueError("Không tìm thấy người dùng")
 
@@ -105,8 +96,8 @@ def get_current_user_payload(user_id: str) -> dict:
     return _serialize_user(user)
 
 
-def change_password(user_id: str, current_password: str, new_password: str) -> dict:
-    user = get_user_by_id(user_id)
+async def change_password(user_id: str, current_password: str, new_password: str) -> dict:
+    user = await get_user_by_id(user_id)
     if not user:
         raise ValueError("Không tìm thấy người dùng")
 
@@ -117,6 +108,6 @@ def change_password(user_id: str, current_password: str, new_password: str) -> d
     if len(new_password.strip()) < 6:
         raise ValueError("Mật khẩu mới phải từ 6 ký tự trở lên")
 
-    update_user_password(user_id, hash_password(new_password.strip()))
+    await update_user_password(user_id, hash_password(new_password.strip()))
 
     return {"ok": True}

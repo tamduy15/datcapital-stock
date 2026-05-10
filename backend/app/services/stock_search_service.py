@@ -2,88 +2,85 @@ from __future__ import annotations
 
 from typing import Any
 
-import pandas as pd
+from sqlalchemy import text
 
-from app.db.duckdb import get_duckdb_connection
+from app.db.postgres import AsyncSessionLocal
 
 
 def _safe_text(value: Any) -> str | None:
     if value is None:
         return None
-    try:
-        if pd.isna(value):
-            return None
-    except Exception:
-        pass
-    text = str(value).strip()
-    return text or None
+
+    text_value = str(value).strip()
+    return text_value or None
 
 
-def search_stocks(query: str, limit: int = 8) -> list[dict]:
-    q = (query or "").strip().upper()
-    if not q:
-        return []
+async def search_stocks(query: str, limit: int = 10) -> dict:
+    keyword = str(query or "").strip()
 
-    like_prefix = f"{q}%"
-    like_any = f"%{q}%"
+    if not keyword:
+        return {
+            "query": keyword,
+            "items": [],
+            "total": 0,
+        }
 
-    sql = """
-    WITH base AS (
-      SELECT DISTINCT
-        COALESCE(cr.symbol, s.symbol) AS symbol,
-        COALESCE(cp.company_name, cr.company_name, s.company_name) AS company_name,
-        COALESCE(cp.industry, cr.industry, s.industry) AS industry,
-        COALESCE(cp.exchange, cr.exchange, s.exchange) AS exchange
-      FROM screener_snapshot_latest s
-      FULL OUTER JOIN company_reference_cache cr
-        ON cr.symbol = s.symbol
-      LEFT JOIN company_profile_cache cp
-        ON cp.symbol = COALESCE(cr.symbol, s.symbol)
-    )
-    SELECT
-      symbol,
-      company_name,
-      industry,
-      exchange
-    FROM base
-    WHERE
-      UPPER(COALESCE(symbol, '')) LIKE ?
-      OR UPPER(COALESCE(company_name, '')) LIKE ?
-      OR UPPER(COALESCE(industry, '')) LIKE ?
-    ORDER BY
-      CASE
-        WHEN UPPER(COALESCE(symbol, '')) = ? THEN 0
-        WHEN UPPER(COALESCE(symbol, '')) LIKE ? THEN 1
-        WHEN UPPER(COALESCE(company_name, '')) LIKE ? THEN 2
-        ELSE 3
-      END,
-      symbol ASC
-    LIMIT ?
-    """
+    safe_limit = max(1, min(int(limit or 10), 50))
+    like_keyword = f"%{keyword}%"
 
-    with get_duckdb_connection() as con:
-        df = con.execute(
-            sql,
-            [
-                like_prefix,
-                like_any,
-                like_any,
-                q,
-                like_prefix,
-                like_prefix,
-                limit,
-            ],
-        ).df()
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(
+            text(
+                """
+                SELECT
+                    symbol,
+                    company_name,
+                    industry,
+                    sector,
+                    exchange
+                FROM company_master
+                WHERE
+                    symbol ILIKE :like_keyword
+                    OR company_name ILIKE :like_keyword
+                    OR industry ILIKE :like_keyword
+                    OR sector ILIKE :like_keyword
+                ORDER BY
+                    CASE
+                        WHEN upper(symbol) = upper(:keyword) THEN 0
+                        WHEN symbol ILIKE :prefix_keyword THEN 1
+                        WHEN company_name ILIKE :like_keyword THEN 2
+                        ELSE 3
+                    END,
+                    symbol ASC
+                LIMIT :limit
+                """
+            ),
+            {
+                "keyword": keyword,
+                "like_keyword": like_keyword,
+                "prefix_keyword": f"{keyword}%",
+                "limit": safe_limit,
+            },
+        )
 
-    items: list[dict] = []
-    for _, row in df.iterrows():
+        rows = result.mappings().all()
+
+    items = []
+
+    for row in rows:
         items.append(
             {
                 "symbol": _safe_text(row.get("symbol")),
                 "company_name": _safe_text(row.get("company_name")),
+                "name": _safe_text(row.get("company_name")),
                 "industry": _safe_text(row.get("industry")),
+                "sector": _safe_text(row.get("sector")),
                 "exchange": _safe_text(row.get("exchange")),
             }
         )
 
-    return items
+    return {
+        "query": keyword,
+        "items": items,
+        "total": len(items),
+    }

@@ -1,15 +1,38 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
-from app.db.duckdb import get_duckdb_connection
+import redis
+from dotenv import load_dotenv
+
+from app.db.postgres_sync import get_postgres_connection
+
+
+def _load_env() -> None:
+    backend_dir = Path(__file__).resolve().parents[2]
+    env_path = backend_dir / ".env"
+
+    if env_path.exists():
+        load_dotenv(env_path)
+
+    load_dotenv()
+
+
+def _redis_client():
+    _load_env()
+    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+    return redis.Redis.from_url(redis_url, decode_responses=True)
 
 
 def _safe_float(value: Any) -> float | None:
     if value is None:
         return None
+
     try:
         return float(value)
     except Exception:
@@ -18,8 +41,10 @@ def _safe_float(value: Any) -> float | None:
 
 def _safe_int(value: Any) -> int | None:
     raw = _safe_float(value)
+
     if raw is None:
         return None
+
     try:
         return int(raw)
     except Exception:
@@ -30,16 +55,81 @@ def _pick(payload: dict[str, Any], *keys: str):
     for key in keys:
         if key in payload and payload[key] is not None:
             return payload[key]
+
     return None
 
 
 def _normalize_price(value: Any) -> float | None:
     raw = _safe_float(value)
+
     if raw is None:
         return None
+
     if raw > 1000:
         return raw / 1000.0
+
     return raw
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _iso(value: datetime) -> str:
+    return value.isoformat(timespec="seconds")
+
+
+def _set_quote(payload: dict) -> None:
+    symbol = payload.get("symbol")
+
+    if not symbol:
+        return
+
+    client = _redis_client()
+    client.setex(
+        f"dc:quote:{symbol}",
+        300,
+        json.dumps(payload, ensure_ascii=False),
+    )
+
+
+def _apply_stock_overlay_to_postgres(
+    *,
+    symbol: str,
+    last_price: float | None,
+    reference_price: float | None,
+    change_value: float | None,
+    change_pct: float | None,
+    volume: int | None,
+    snapshot_time: datetime,
+) -> None:
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            cur.execute(
+                """
+                UPDATE screener_snapshot_latest
+                SET
+                    price = COALESCE(%(price)s, price),
+                    reference_price = COALESCE(%(reference_price)s, reference_price),
+                    change_value = COALESCE(%(change_value)s, change_value),
+                    change_pct = COALESCE(%(change_pct)s, change_pct),
+                    volume = COALESCE(%(volume)s, volume),
+                    snapshot_time = %(snapshot_time)s,
+                    updated_at = now()
+                WHERE UPPER(symbol) = UPPER(%(symbol)s)
+                """,
+                {
+                    "symbol": symbol,
+                    "price": last_price,
+                    "reference_price": reference_price,
+                    "change_value": change_value,
+                    "change_pct": change_pct,
+                    "volume": volume,
+                    "snapshot_time": snapshot_time,
+                },
+            )
+
+        con.commit()
 
 
 class AppDBProcessor:
@@ -71,15 +161,18 @@ class AppDBProcessor:
                 return True
             except Exception as exc:
                 message = str(exc)
-                if "Could not set lock on file" in message and attempt < retries - 1:
+                if attempt < retries - 1:
                     await asyncio.sleep(delay * (attempt + 1))
                     continue
+
                 print({"processor": "db", "status": "error", "error": message})
                 return False
+
         return False
 
     async def _process_stock(self, payload: dict[str, Any]) -> None:
         symbol = str(_pick(payload, "symbol", "sym", "code") or "").strip().upper()
+
         if not symbol:
             return
 
@@ -108,67 +201,39 @@ class AppDBProcessor:
         if last_price is not None and volume is not None:
             value = last_price * volume
 
-        snapshot_time = datetime.now()
+        snapshot_time = _now()
+
+        quote_payload = {
+            "symbol": symbol,
+            "exchange": str(exchange).strip().upper() if exchange else None,
+            "price": last_price,
+            "last_price": last_price,
+            "change": change_value,
+            "change_value": change_value,
+            "change_pct": change_pct,
+            "open": open_price,
+            "high": high_price,
+            "low": low_price,
+            "reference_price": reference_price,
+            "volume": volume,
+            "last_volume": volume,
+            "value": value,
+            "snapshot_time": _iso(snapshot_time),
+            "updated_at": _iso(snapshot_time),
+            "source": "realtime_stream",
+        }
 
         def _write():
-            with get_duckdb_connection() as con:
-                con.execute(
-                    """
-                    INSERT OR REPLACE INTO quote_snapshot_latest (
-                      symbol,
-                      exchange,
-                      last_price,
-                      change,
-                      change_pct,
-                      open,
-                      high,
-                      low,
-                      reference_price,
-                      volume,
-                      value,
-                      snapshot_time
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    [
-                        symbol,
-                        exchange,
-                        last_price,
-                        change_value,
-                        change_pct,
-                        open_price,
-                        high_price,
-                        low_price,
-                        reference_price,
-                        volume,
-                        value,
-                        snapshot_time,
-                    ],
-                )
-
-                con.execute(
-                    """
-                    UPDATE screener_snapshot_latest
-                    SET
-                      price = COALESCE(?, price),
-                      reference_price = COALESCE(?, reference_price),
-                      change_value = COALESCE(?, change_value),
-                      change_pct = COALESCE(?, change_pct),
-                      volume = COALESCE(?, volume),
-                      snapshot_time = ?
-                    WHERE UPPER(symbol) = ?
-                    """,
-                    [
-                        last_price,
-                        reference_price,
-                        change_value,
-                        change_pct,
-                        volume,
-                        snapshot_time,
-                        symbol,
-                    ],
-                )
-                con.commit()
+            _set_quote(quote_payload)
+            _apply_stock_overlay_to_postgres(
+                symbol=symbol,
+                last_price=last_price,
+                reference_price=reference_price,
+                change_value=change_value,
+                change_pct=change_pct,
+                volume=volume,
+                snapshot_time=snapshot_time,
+            )
 
         ok = await self._execute_with_retry(_write)
         if not ok:
@@ -187,6 +252,7 @@ class AppDBProcessor:
 
     async def _process_index(self, payload: dict[str, Any]) -> None:
         market_code = str(_pick(payload, "market_code", "mc") or "").strip()
+
         symbol_map = {
             "25": "VNINDEX",
             "19": "HNXINDEX",
@@ -214,42 +280,28 @@ class AppDBProcessor:
         if last_price is not None and change_value is not None:
             reference_price = last_price - change_value
 
-        snapshot_time = datetime.now()
+        snapshot_time = _now()
+
+        quote_payload = {
+            "symbol": symbol,
+            "price": last_price,
+            "last_price": last_price,
+            "change": change_value,
+            "change_value": change_value,
+            "change_pct": change_pct,
+            "open": open_price,
+            "high": high_price,
+            "low": low_price,
+            "reference_price": reference_price,
+            "volume": volume,
+            "last_volume": volume,
+            "snapshot_time": _iso(snapshot_time),
+            "updated_at": _iso(snapshot_time),
+            "source": "realtime_stream",
+        }
 
         def _write():
-            with get_duckdb_connection() as con:
-                con.execute(
-                    """
-                    INSERT OR REPLACE INTO market_index_snapshot_latest (
-                      symbol,
-                      name,
-                      last_price,
-                      change,
-                      change_pct,
-                      open,
-                      high,
-                      low,
-                      reference_price,
-                      volume,
-                      snapshot_time
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    [
-                        symbol,
-                        None,
-                        last_price,
-                        change_value,
-                        change_pct,
-                        open_price,
-                        high_price,
-                        low_price,
-                        reference_price,
-                        volume,
-                        snapshot_time,
-                    ],
-                )
-                con.commit()
+            _set_quote(quote_payload)
 
         ok = await self._execute_with_retry(_write)
         if not ok:

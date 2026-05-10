@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 import pandas as pd
 from vnstock_data import Market
 
-from app.db.duckdb import get_duckdb_connection
+from app.db.postgres_sync import get_postgres_connection
 from scripts.build_screener_snapshot import (
     _infer_action_from_snapshot,
     _interval_from_timeframe,
@@ -28,53 +28,99 @@ DEFAULT_COMBOS = [("mid", "D"), ("short", "D")]
 def _safe_bool(value: Any) -> bool:
     if value is None:
         return False
+
+    if isinstance(value, bool):
+        return value
+
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "y", "t"}
+
     try:
         if pd.isna(value):
             return False
     except Exception:
         pass
+
     return bool(value)
 
 
+def _to_datetime(value: Any):
+    if value is None:
+        return None
+
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
+
+    try:
+        parsed = pd.to_datetime(value, errors="coerce")
+        if pd.isna(parsed):
+            return None
+
+        if hasattr(parsed, "to_pydatetime"):
+            parsed = parsed.to_pydatetime()
+
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+
+        return parsed
+    except Exception:
+        return None
+
+
 def _get_hot_symbols(limit: int = DEFAULT_HOT_LIMIT) -> list[str]:
-    with get_duckdb_connection() as con:
-        watchlist_rows = con.execute(
-            """
-            SELECT DISTINCT symbol
-            FROM watchlists
-            WHERE symbol IS NOT NULL
-              AND TRIM(symbol) <> ''
-            """
-        ).fetchall()
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            cur.execute(
+                """
+                SELECT DISTINCT wi.symbol
+                FROM watchlist_items wi
+                JOIN watchlist_lists wl
+                  ON wl.id = wi.list_id
+                WHERE wi.symbol IS NOT NULL
+                  AND TRIM(wi.symbol) <> ''
+                """
+            )
+            watchlist_rows = cur.fetchall()
 
-        holding_rows = con.execute(
-            """
-            SELECT DISTINCT symbol
-            FROM signal_snapshot_latest
-            WHERE holding = TRUE
-              AND symbol IS NOT NULL
-              AND TRIM(symbol) <> ''
-            """
-        ).fetchall()
+            cur.execute(
+                """
+                SELECT DISTINCT symbol
+                FROM signal_snapshot_latest
+                WHERE holding = TRUE
+                  AND symbol IS NOT NULL
+                  AND TRIM(symbol) <> ''
+                """
+            )
+            holding_rows = cur.fetchall()
 
-        active_rows = con.execute(
-            """
-            SELECT DISTINCT symbol
-            FROM screener_snapshot_latest
-            WHERE symbol IS NOT NULL
-              AND TRIM(symbol) <> ''
-            ORDER BY COALESCE(volume, 0) DESC
-            LIMIT ?
-            """,
-            [max(limit, 50)],
-        ).fetchall()
+            cur.execute(
+                """
+                SELECT
+                    symbol
+                FROM (
+                    SELECT
+                        symbol,
+                        MAX(COALESCE(volume, 0)) AS max_volume
+                    FROM screener_snapshot_latest
+                    WHERE symbol IS NOT NULL
+                      AND TRIM(symbol) <> ''
+                    GROUP BY symbol
+                ) ranked
+                ORDER BY max_volume DESC, symbol ASC
+                LIMIT %(limit)s
+                """,
+                {"limit": max(limit, 50)},
+            )
+            active_rows = cur.fetchall()
 
     ordered: list[str] = []
     seen: set[str] = set()
 
     def add_rows(rows):
         for row in rows:
-            symbol = str(row[0]).strip().upper() if row and row[0] else ""
+            symbol = str(row.get("symbol") or "").strip().upper()
             if not symbol or symbol in seen:
                 continue
             seen.add(symbol)
@@ -87,27 +133,58 @@ def _get_hot_symbols(limit: int = DEFAULT_HOT_LIMIT) -> list[str]:
     return ordered[:limit]
 
 
+def _filter_symbols_by_exchange(symbols: list[str], exchange: str | None) -> list[str]:
+    if not exchange or not symbols:
+        return symbols
+
+    exchange_filter = exchange.strip().upper()
+
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            cur.execute(
+                """
+                SELECT DISTINCT symbol
+                FROM company_master
+                WHERE symbol = ANY(%(symbols)s)
+                  AND UPPER(exchange) = %(exchange)s
+                """,
+                {
+                    "symbols": symbols,
+                    "exchange": exchange_filter,
+                },
+            )
+            rows = cur.fetchall()
+
+    return [str(row["symbol"]).strip().upper() for row in rows if row.get("symbol")]
+
+
 def _build_bool_series(engine_df: pd.DataFrame, columns: list[str]) -> pd.Series:
     series = pd.Series(False, index=engine_df.index, dtype=bool)
+
     for col in columns:
         if col in engine_df.columns:
             current = engine_df[col]
+
             try:
                 current = current.infer_objects(copy=False)
             except Exception:
                 pass
+
             current = current.fillna(False).astype(bool)
             series = series | current
+
     return series
 
 
 def _has_any_true(series: pd.Series, lookback: int) -> bool:
     if series is None or series.empty:
         return False
+
     try:
         series = series.infer_objects(copy=False)
     except Exception:
         pass
+
     return bool(series.fillna(False).astype(bool).tail(lookback).any())
 
 
@@ -160,14 +237,7 @@ def _get_signal_payload(symbol: str, mode: str, timeframe: str, market: Market) 
         or signal
     )
 
-    last_signal_time = snapshot.get("last_signal_time")
-    try:
-        if last_signal_time is not None:
-            last_signal_time = pd.to_datetime(last_signal_time, errors="coerce")
-            if pd.isna(last_signal_time):
-                last_signal_time = None
-    except Exception:
-        last_signal_time = None
+    last_signal_time = _to_datetime(snapshot.get("last_signal_time"))
 
     if last_signal_time is None:
         last_signal_time = _resolve_last_signal_time_from_engine(
@@ -175,8 +245,9 @@ def _get_signal_payload(symbol: str, mode: str, timeframe: str, market: Market) 
             buy_series=buy_series,
             sell_series=sell_series,
         )
+        last_signal_time = _to_datetime(last_signal_time)
 
-    snapshot_time = datetime.now()
+    snapshot_time = datetime.now(timezone.utc)
 
     return {
         "symbol": symbol,
@@ -220,64 +291,85 @@ def _upsert_signal_snapshot_rows(payloads: list[dict]) -> None:
     if not payloads:
         return
 
-    rows = [
-        (
-            item["symbol"],
-            item["timeframe"],
-            item["mode"],
-            item["action"],
-            item["candle_state"],
-            item["last_signal_label"],
-            item["last_signal_time"],
-            item["signal_side"],
-            item["is_buy_signal_today"],
-            item["is_sell_signal_today"],
-            item["is_signal_today"],
-            item["holding"],
-            item["entry_price"],
-            item["stop_loss"],
-            item["target1"],
-            item["target2"],
-            item["target3"],
-            item["target4"],
-            item["trailing_stop"],
-            item["rs_value"],
-            item["score"],
-            item["snapshot_time"],
-        )
-        for item in payloads
-    ]
-
     sql = """
-    INSERT OR REPLACE INTO signal_snapshot_latest (
-      symbol,
-      timeframe,
-      mode,
-      action,
-      candle_state,
-      last_signal_label,
-      last_signal_time,
-      signal_side,
-      is_buy_signal_today,
-      is_sell_signal_today,
-      is_signal_today,
-      holding,
-      entry_price,
-      stop_loss,
-      target1,
-      target2,
-      target3,
-      target4,
-      trailing_stop,
-      rs_value,
-      score,
-      snapshot_time
+    INSERT INTO signal_snapshot_latest (
+        symbol,
+        timeframe,
+        mode,
+        action,
+        candle_state,
+        last_signal_label,
+        last_signal_time,
+        signal_side,
+        is_buy_signal_today,
+        is_sell_signal_today,
+        is_signal_today,
+        holding,
+        entry_price,
+        stop_loss,
+        target1,
+        target2,
+        target3,
+        target4,
+        trailing_stop,
+        rs_value,
+        score,
+        snapshot_time,
+        updated_at
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (
+        %(symbol)s,
+        %(timeframe)s,
+        %(mode)s,
+        %(action)s,
+        %(candle_state)s,
+        %(last_signal_label)s,
+        %(last_signal_time)s,
+        %(signal_side)s,
+        %(is_buy_signal_today)s,
+        %(is_sell_signal_today)s,
+        %(is_signal_today)s,
+        %(holding)s,
+        %(entry_price)s,
+        %(stop_loss)s,
+        %(target1)s,
+        %(target2)s,
+        %(target3)s,
+        %(target4)s,
+        %(trailing_stop)s,
+        %(rs_value)s,
+        %(score)s,
+        %(snapshot_time)s,
+        now()
+    )
+    ON CONFLICT (symbol, timeframe, mode) DO UPDATE SET
+        action = EXCLUDED.action,
+        candle_state = EXCLUDED.candle_state,
+        last_signal_label = EXCLUDED.last_signal_label,
+        last_signal_time = EXCLUDED.last_signal_time,
+        signal_side = EXCLUDED.signal_side,
+        is_buy_signal_today = EXCLUDED.is_buy_signal_today,
+        is_sell_signal_today = EXCLUDED.is_sell_signal_today,
+        is_signal_today = EXCLUDED.is_signal_today,
+        holding = EXCLUDED.holding,
+        entry_price = EXCLUDED.entry_price,
+        stop_loss = EXCLUDED.stop_loss,
+        target1 = EXCLUDED.target1,
+        target2 = EXCLUDED.target2,
+        target3 = EXCLUDED.target3,
+        target4 = EXCLUDED.target4,
+        trailing_stop = EXCLUDED.trailing_stop,
+        rs_value = EXCLUDED.rs_value,
+        score = EXCLUDED.score,
+        snapshot_time = EXCLUDED.snapshot_time,
+        updated_at = now()
     """
 
-    with get_duckdb_connection() as con:
-        con.executemany(sql, rows)
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            for item in payloads:
+                cur.execute(sql, item)
+
         con.commit()
 
 
@@ -285,75 +377,45 @@ def _apply_signal_overlay_to_screener(payloads: list[dict]) -> None:
     if not payloads:
         return
 
-    rows = [
-        (
-            item["signal"],
-            item["signal_code"],
-            item["signal_side"],
-            item["holding"],
-            item["action"],
-            item["entry_price"],
-            item["stop_loss"],
-            item["target1"],
-            item["target2"],
-            item["target3"],
-            item["target4"],
-            item["trailing_stop"],
-            item["has_buy_today"],
-            item["has_sell_today"],
-            item["has_buy_5"],
-            item["has_sell_5"],
-            item["has_buy_10"],
-            item["has_sell_10"],
-            item["has_buy_20"],
-            item["has_sell_20"],
-            item["has_buy_60"],
-            item["has_sell_60"],
-            item["last_signal_label"],
-            item["last_signal_time"],
-            item["snapshot_time"],
-            item["symbol"],
-            item["mode"],
-            item["timeframe"],
-        )
-        for item in payloads
-    ]
-
     sql = """
     UPDATE screener_snapshot_latest
     SET
-      signal = ?,
-      signal_code = ?,
-      signal_side = ?,
-      holding = ?,
-      action = ?,
-      entry_price = ?,
-      stop_loss = ?,
-      target1 = ?,
-      target2 = ?,
-      target3 = ?,
-      target4 = ?,
-      trailing_stop = ?,
-      has_buy_today = ?,
-      has_sell_today = ?,
-      has_buy_5 = ?,
-      has_sell_5 = ?,
-      has_buy_10 = ?,
-      has_sell_10 = ?,
-      has_buy_20 = ?,
-      has_sell_20 = ?,
-      has_buy_60 = ?,
-      has_sell_60 = ?,
-      last_signal_label = ?,
-      last_signal_time = ?,
-      signal_snapshot_time = ?
-    WHERE symbol = ?
-      AND UPPER(mode) = UPPER(?)
-      AND UPPER(timeframe) = UPPER(?)
+        signal = %(signal)s,
+        signal_code = %(signal_code)s,
+        signal_side = %(signal_side)s,
+        holding = %(holding)s,
+        action = %(action)s,
+        entry_price = %(entry_price)s,
+        stop_loss = %(stop_loss)s,
+        target1 = %(target1)s,
+        target2 = %(target2)s,
+        target3 = %(target3)s,
+        target4 = %(target4)s,
+        trailing_stop = %(trailing_stop)s,
+        has_buy_today = %(has_buy_today)s,
+        has_sell_today = %(has_sell_today)s,
+        has_buy_5 = %(has_buy_5)s,
+        has_sell_5 = %(has_sell_5)s,
+        has_buy_10 = %(has_buy_10)s,
+        has_sell_10 = %(has_sell_10)s,
+        has_buy_20 = %(has_buy_20)s,
+        has_sell_20 = %(has_sell_20)s,
+        has_buy_60 = %(has_buy_60)s,
+        has_sell_60 = %(has_sell_60)s,
+        last_signal_label = %(last_signal_label)s,
+        last_signal_time = %(last_signal_time)s,
+        signal_snapshot_time = %(snapshot_time)s,
+        updated_at = now()
+    WHERE UPPER(symbol) = UPPER(%(symbol)s)
+      AND UPPER(mode) = UPPER(%(mode)s)
+      AND UPPER(timeframe) = UPPER(%(timeframe)s)
     """
 
-    with get_duckdb_connection() as con:
-        con.executemany(sql, rows)
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            for item in payloads:
+                cur.execute(sql, item)
+
         con.commit()
 
 
@@ -369,20 +431,7 @@ def main():
     args = parser.parse_args()
 
     symbols = _get_hot_symbols(limit=args.limit)
-    if args.exchange:
-        exchange_filter = args.exchange.strip().upper()
-        with get_duckdb_connection() as con:
-            placeholders = ", ".join(["?"] * len(symbols)) if symbols else "''"
-            rows = con.execute(
-                f"""
-                SELECT DISTINCT symbol
-                FROM company_reference_cache
-                WHERE symbol IN ({placeholders})
-                  AND UPPER(exchange) = ?
-                """,
-                symbols + [exchange_filter],
-            ).fetchall()
-        symbols = [str(row[0]).strip().upper() for row in rows if row and row[0]]
+    symbols = _filter_symbols_by_exchange(symbols, args.exchange)
 
     combos = list(DEFAULT_COMBOS)
     if args.include_wm:

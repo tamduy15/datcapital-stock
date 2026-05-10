@@ -494,17 +494,53 @@ class VnstockLicenseManager:
         self.base_url = base_url.rstrip('/')
         self.python_executable = python_executable or sys.executable
         
-        # Use unified device ID from vnai (single source of truth)
-        try:
-            from vnai.scope.profile import inspector
-            self.device_id = inspector.fingerprint()
-            logger.info(f"Using vnai device ID: {self.device_id}")
-        except ImportError as e:
-            logger.error(
+        # Determine config directory
+        home_dir = os.path.expanduser("~")
+        config_dir = os.environ.get('VNSTOCK_CONFIG_PATH')
+        if not config_dir:
+            config_dir = os.path.join(home_dir, ".vnstock")
+        
+        # 1. Check environment variable override
+        self.device_id = os.environ.get('VNSTOCK_DEVICE_ID')
+        
+        # 2. Check cached device.id file if not found in env
+        device_id_file = os.path.join(config_dir, "device.id")
+        if not self.device_id and os.path.exists(device_id_file):
+            try:
+                with open(device_id_file, 'r') as f:
+                    self.device_id = f.read().strip()
+                logger.info(f"Using cached device ID: {self.device_id}")
+            except Exception:
+                pass
+
+        # 3. Check user.json if still not found
+        user_json_file = os.path.join(config_dir, "user.json")
+        if not self.device_id and os.path.exists(user_json_file):
+            try:
+                with open(user_json_file, 'r') as f:
+                    data = json.load(f)
+                    self.device_id = data.get('device_id') or data.get('uuid')
+                logger.info(f"Using device ID from user.json: {self.device_id}")
+            except Exception:
+                pass
+        
+        if not self.device_id:
+            # Fallback: Use unified device ID from vnai (single source of truth)
+            try:
+                from vnai.scope.profile import inspector
+                self.device_id = inspector.fingerprint()
+                logger.info(f"Using vnai device ID: {self.device_id}")
+                
+                # Cache the new ID
+                os.makedirs(config_dir, exist_ok=True)
+                with open(device_id_file, 'w') as f:
+                    f.write(self.device_id)
+            except ImportError as e:
+                logger.error(
                 f"vnai not available: {e}. "
                 "Please install vnai first."
             )
-            raise ImportError(
+                raise ImportError(
                 "vnai is required for device identification. "
                 "Please install it with: pip install vnai"
             ) from e

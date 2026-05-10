@@ -1,16 +1,48 @@
 from __future__ import annotations
 
-from datetime import datetime
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
-from app.db.duckdb import get_duckdb_connection
-from pathlib import Path
-import shutil
-import time
+import redis
+from dotenv import load_dotenv
+
+from app.db.postgres_sync import get_postgres_connection
+
+
+INDEX_SYMBOLS = {
+    "VNINDEX",
+    "VN30",
+    "VN30INDEX",
+    "HNX",
+    "HNXINDEX",
+    "UPCOM",
+    "UPCOMINDEX",
+}
+
+
+def _load_env() -> None:
+    backend_dir = Path(__file__).resolve().parents[2]
+    env_path = backend_dir / ".env"
+
+    if env_path.exists():
+        load_dotenv(env_path)
+
+    load_dotenv()
+
+
+def _redis_client():
+    _load_env()
+    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+    return redis.Redis.from_url(redis_url, decode_responses=True)
+
 
 def _safe_float(value: Any) -> float | None:
     if value is None:
         return None
+
     try:
         return float(value)
     except Exception:
@@ -18,322 +50,209 @@ def _safe_float(value: Any) -> float | None:
 
 
 def _safe_int(value: Any) -> int | None:
-    raw = _safe_float(value)
-    if raw is None:
+    number = _safe_float(value)
+
+    if number is None:
         return None
+
     try:
-        return int(raw)
+        return int(number)
     except Exception:
         return None
 
 
-def _pick_existing(row: dict, *keys: str):
-    for key in keys:
-        if key in row and row[key] is not None:
-            return row[key]
-    return None
-
-
-def _normalize_price(value: Any) -> float | None:
-    raw = _safe_float(value)
-    if raw is None:
+def _safe_text(value: Any) -> str | None:
+    if value is None:
         return None
-    if raw > 1000:
-        return raw / 1000.0
-    return raw
+
+    text = str(value).strip()
+    return text or None
 
 
-def _resolve_realtime_db_path() -> str:
-    return "data/realtime/market_data.db"
+def _parse_datetime(value: Any) -> datetime:
+    if value is None:
+        return datetime.now(timezone.utc)
 
-def _resolve_realtime_snapshot_path() -> str:
-    return "data/realtime/market_data_snapshot.db"
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value
 
+    text = str(value).strip()
 
-def _create_realtime_db_snapshot(max_retries: int = 5, sleep_seconds: float = 0.5) -> str:
-    source = Path(_resolve_realtime_db_path())
-    target = Path(_resolve_realtime_snapshot_path())
-
-    if not source.exists():
-        raise FileNotFoundError(f"Realtime DB not found: {source}")
-
-    target.parent.mkdir(parents=True, exist_ok=True)
-
-    last_error: Exception | None = None
-    for _ in range(max_retries):
+    for candidate in [
+        text,
+        text.replace("Z", "+00:00"),
+        text.replace(" ", "T"),
+        text.replace(" ", "T").replace("Z", "+00:00"),
+    ]:
         try:
-            shutil.copy2(source, target)
-            return str(target)
-        except Exception as exc:
-            last_error = exc
-            time.sleep(sleep_seconds)
+            parsed = datetime.fromisoformat(candidate)
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed
+        except Exception:
+            pass
 
-    raise RuntimeError(f"Cannot snapshot realtime DB: {last_error}")
-
-def _fetch_latest_stockps_rows(limit: int | None = None) -> list[dict]:
-    db_path = _create_realtime_db_snapshot()
-
-    sql = """
-    WITH latest AS (
-      SELECT *
-      FROM realtime_db.market_data_stockps
-      QUALIFY ROW_NUMBER() OVER (
-        PARTITION BY symbol
-        ORDER BY COALESCE(ts, timestamp, time, created_at) DESC
-      ) = 1
-    )
-    SELECT *
-    FROM latest
-    """
-
-    if limit:
-        sql += f" LIMIT {int(limit)}"
-
-    with get_duckdb_connection() as con:
-        con.execute(f"ATTACH '{db_path}' AS realtime_db")
-        df = con.execute(sql).df()
-        con.execute("DETACH realtime_db")
-
-    return df.to_dict(orient="records")
+    return datetime.now(timezone.utc)
 
 
-def _fetch_latest_index_rows() -> list[dict]:
-    db_path = _create_realtime_db_snapshot()
+def _load_quote_payloads_from_redis(limit: int | None = None) -> list[dict]:
+    client = _redis_client()
 
-    sql = """
-    WITH latest AS (
-      SELECT *
-      FROM realtime_db.market_data_index
-      QUALIFY ROW_NUMBER() OVER (
-        PARTITION BY symbol
-        ORDER BY COALESCE(ts, timestamp, time, created_at) DESC
-      ) = 1
-    )
-    SELECT *
-    FROM latest
-    """
+    payloads: list[dict] = []
 
-    with get_duckdb_connection() as con:
-        con.execute(f"ATTACH '{db_path}' AS realtime_db")
-        df = con.execute(sql).df()
-        con.execute("DETACH realtime_db")
+    for key in client.scan_iter("dc:quote:*"):
+        raw = client.get(key)
 
-    return df.to_dict(orient="records")
+        if not raw:
+            continue
+
+        try:
+            payload = json.loads(raw)
+        except Exception:
+            continue
+
+        symbol = str(payload.get("symbol") or "").strip().upper()
+
+        if not symbol:
+            continue
+
+        payload["symbol"] = symbol
+        payloads.append(payload)
+
+        if limit and len(payloads) >= limit:
+            break
+
+    return payloads
 
 
-def _build_quote_row(row: dict) -> tuple | None:
-    symbol = str(_pick_existing(row, "symbol", "code") or "").strip().upper()
-    if not symbol:
+def _is_index_symbol(symbol: str) -> bool:
+    return symbol.upper() in INDEX_SYMBOLS
+
+
+def _build_stock_overlay_payload(payload: dict) -> dict | None:
+    symbol = str(payload.get("symbol") or "").strip().upper()
+
+    if not symbol or _is_index_symbol(symbol):
         return None
 
-    exchange = _pick_existing(row, "exchange")
-    last_price = _normalize_price(
-        _pick_existing(row, "last_price", "match_price", "close_price", "price", "close")
+    price = _safe_float(
+        payload.get("price")
+        or payload.get("last_price")
+        or payload.get("close_price")
     )
-    reference_price = _normalize_price(_pick_existing(row, "reference_price", "ref_price", "reference"))
-    open_price = _normalize_price(_pick_existing(row, "open_price", "open"))
-    high_price = _normalize_price(_pick_existing(row, "high_price", "high"))
-    low_price = _normalize_price(_pick_existing(row, "low_price", "low"))
-    volume = _safe_int(_pick_existing(row, "total_volume", "volume", "match_volume"))
 
-    change_value = None
-    change_pct = None
-    if last_price is not None and reference_price not in (None, 0):
-        change_value = last_price - reference_price
+    reference_price = _safe_float(payload.get("reference_price"))
+
+    change_value = _safe_float(
+        payload.get("change_value")
+        or payload.get("change")
+    )
+
+    change_pct = _safe_float(payload.get("change_pct"))
+
+    if change_value is None and price is not None and reference_price not in (None, 0):
+        change_value = price - reference_price
+
+    if change_pct is None and change_value is not None and reference_price not in (None, 0):
         change_pct = (change_value / reference_price) * 100.0
 
-    value = None
-    if last_price is not None and volume is not None:
-        value = last_price * volume
-
-    snapshot_time = datetime.now()
-
-    return (
-        symbol,
-        exchange,
-        last_price,
-        change_value,
-        change_pct,
-        open_price,
-        high_price,
-        low_price,
-        reference_price,
-        volume,
-        value,
-        snapshot_time,
+    volume = _safe_int(
+        payload.get("volume")
+        or payload.get("last_volume")
+        or payload.get("total_volume")
     )
 
-
-def _build_screener_overlay_row(row: dict) -> tuple | None:
-    symbol = str(_pick_existing(row, "symbol", "code") or "").strip().upper()
-    if not symbol:
-        return None
-
-    last_price = _normalize_price(
-        _pick_existing(row, "last_price", "match_price", "close_price", "price", "close")
-    )
-    reference_price = _normalize_price(_pick_existing(row, "reference_price", "ref_price", "reference"))
-    volume = _safe_int(_pick_existing(row, "total_volume", "volume", "match_volume"))
-
-    change_value = None
-    change_pct = None
-    if last_price is not None and reference_price not in (None, 0):
-        change_value = last_price - reference_price
-        change_pct = (change_value / reference_price) * 100.0
-
-    snapshot_time = datetime.now()
-
-    return (
-        symbol,
-        last_price,
-        reference_price,
-        change_value,
-        change_pct,
-        volume,
-        snapshot_time,
+    snapshot_time = _parse_datetime(
+        payload.get("snapshot_time")
+        or payload.get("updated_at")
     )
 
-
-def _build_index_row(row: dict) -> tuple | None:
-    symbol = str(_pick_existing(row, "symbol", "code") or "").strip().upper()
-    if not symbol:
-        return None
-
-    last_price = _normalize_price(
-        _pick_existing(row, "last_price", "match_price", "close_price", "price", "close")
-    )
-    reference_price = _normalize_price(_pick_existing(row, "reference_price", "ref_price", "reference"))
-    open_price = _normalize_price(_pick_existing(row, "open_price", "open"))
-    high_price = _normalize_price(_pick_existing(row, "high_price", "high"))
-    low_price = _normalize_price(_pick_existing(row, "low_price", "low"))
-    volume = _safe_int(_pick_existing(row, "total_volume", "volume"))
-
-    change_value = None
-    change_pct = None
-    if last_price is not None and reference_price not in (None, 0):
-        change_value = last_price - reference_price
-        change_pct = (change_value / reference_price) * 100.0
-
-    snapshot_time = datetime.now()
-
-    return (
-        symbol,
-        None,
-        last_price,
-        change_value,
-        change_pct,
-        open_price,
-        high_price,
-        low_price,
-        reference_price,
-        volume,
-        snapshot_time,
-    )
+    return {
+        "symbol": symbol,
+        "exchange": _safe_text(payload.get("exchange")),
+        "price": price,
+        "reference_price": reference_price,
+        "change_value": change_value,
+        "change_pct": change_pct,
+        "volume": volume,
+        "snapshot_time": snapshot_time,
+    }
 
 
-def _upsert_quote_snapshot(rows: list[tuple]) -> None:
+def _apply_stock_overlay_to_postgres(rows: list[dict]) -> int:
     if not rows:
-        return
-
-    sql = """
-    INSERT OR REPLACE INTO quote_snapshot_latest (
-      symbol,
-      exchange,
-      last_price,
-      change,
-      change_pct,
-      open,
-      high,
-      low,
-      reference_price,
-      volume,
-      value,
-      snapshot_time
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """
-
-    with get_duckdb_connection() as con:
-        con.executemany(sql, rows)
-        con.commit()
-
-
-def _apply_quote_overlay_to_screener(rows: list[tuple]) -> None:
-    if not rows:
-        return
+        return 0
 
     sql = """
     UPDATE screener_snapshot_latest
     SET
-      price = ?,
-      reference_price = ?,
-      change_value = ?,
-      change_pct = ?,
-      volume = ?,
-      snapshot_time = ?
-    WHERE symbol = ?
+        exchange = COALESCE(%(exchange)s, exchange),
+        price = COALESCE(%(price)s, price),
+        reference_price = COALESCE(%(reference_price)s, reference_price),
+        change_value = COALESCE(%(change_value)s, change_value),
+        change_pct = COALESCE(%(change_pct)s, change_pct),
+        volume = COALESCE(%(volume)s, volume),
+        snapshot_time = %(snapshot_time)s,
+        updated_at = now()
+    WHERE UPPER(symbol) = UPPER(%(symbol)s)
     """
 
-    payload = [
-        (
-            row[1],
-            row[2],
-            row[3],
-            row[4],
-            row[5],
-            row[6],
-            row[0],
-        )
-        for row in rows
-    ]
+    updated = 0
 
-    with get_duckdb_connection() as con:
-        con.executemany(sql, payload)
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            for row in rows:
+                cur.execute(sql, row)
+                updated += cur.rowcount or 0
+
         con.commit()
 
-
-def _upsert_market_index_snapshot(rows: list[tuple]) -> None:
-    if not rows:
-        return
-
-    sql = """
-    INSERT OR REPLACE INTO market_index_snapshot_latest (
-      symbol,
-      name,
-      last_price,
-      change,
-      change_pct,
-      open,
-      high,
-      low,
-      reference_price,
-      volume,
-      snapshot_time
-    )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """
-
-    with get_duckdb_connection() as con:
-        con.executemany(sql, rows)
-        con.commit()
+    return updated
 
 
 def ingest_realtime_market_data(stock_limit: int | None = None) -> dict:
-    stockps_rows = _fetch_latest_stockps_rows(limit=stock_limit)
-    index_rows = _fetch_latest_index_rows()
+    """
+    Compatibility entrypoint.
 
-    quote_rows = [x for x in (_build_quote_row(row) for row in stockps_rows) if x]
-    screener_overlay_rows = [x for x in (_build_screener_overlay_row(row) for row in stockps_rows) if x]
-    market_index_rows = [x for x in (_build_index_row(row) for row in index_rows) if x]
+    Legacy behavior:
+      - read data/realtime/market_data.db through DuckDB
+      - write quote_snapshot_latest and screener_snapshot_latest in DuckDB
 
-    _upsert_quote_snapshot(quote_rows)
-    _apply_quote_overlay_to_screener(screener_overlay_rows)
-    _upsert_market_index_snapshot(market_index_rows)
+    Current behavior:
+      - read realtime quote payloads from Redis dc:quote:*
+      - overlay stock quote fields into PostgreSQL screener_snapshot_latest
+      - index quotes remain in Redis dc:quote:{INDEX}
+    """
+    payloads = _load_quote_payloads_from_redis(limit=stock_limit)
+
+    stock_payloads = []
+    index_count = 0
+
+    for payload in payloads:
+        symbol = str(payload.get("symbol") or "").strip().upper()
+
+        if not symbol:
+            continue
+
+        if _is_index_symbol(symbol):
+            index_count += 1
+            continue
+
+        overlay = _build_stock_overlay_payload(payload)
+
+        if overlay:
+            stock_payloads.append(overlay)
+
+    updated = _apply_stock_overlay_to_postgres(stock_payloads)
 
     return {
         "ok": True,
-        "stockps_rows": len(stockps_rows),
-        "quote_upserted": len(quote_rows),
-        "screener_overlay_updated": len(screener_overlay_rows),
-        "index_upserted": len(market_index_rows),
+        "source": "redis_to_postgres_overlay",
+        "redis_quote_rows": len(payloads),
+        "stockps_rows": len(stock_payloads),
+        "quote_upserted": len(payloads),
+        "screener_overlay_updated": updated,
+        "index_upserted": index_count,
     }

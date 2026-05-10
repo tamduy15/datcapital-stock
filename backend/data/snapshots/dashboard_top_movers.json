@@ -1,0 +1,25 @@
+{
+  "by_index": {
+    "VNINDEX": {
+      "index": "VNINDEX",
+      "gainers": [],
+      "losers": [],
+      "top_value": [],
+      "top_volume": []
+    },
+    "HNXINDEX": {
+      "index": "HNXINDEX",
+      "gainers": [],
+      "losers": [],
+      "top_value": [],
+      "top_volume": []
+    },
+    "UPCOMINDEX": {
+      "index": "UPCOMINDEX",
+      "gainers": [],
+      "losers": [],
+      "top_value": [],
+      "top_volume": []
+    }
+  }
+}

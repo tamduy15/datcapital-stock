@@ -1,0 +1,44 @@
+{
+  "users": {
+    "cd20556c-4d40-4518-90d1-18118a9cda1d": {
+      "symbols": [
+        "FPT",
+        "HPG",
+        "VVS",
+        "LPB",
+        "SSI",
+        "VIX",
+        "TCB",
+        "HDB"
+      ],
+      "id": "a4433f57-e345-41f2-a0e3-2ba97ce57f46"
+    },
+    "19ed8251-7945-4b51-9bdf-85d877aedeca": {
+      "symbols": [
+        "EIB"
+      ]
+    },
+    "615777ea-afbd-4b62-a345-911af2b49cb2": {
+      "symbols": [
+        "LPB",
+        "HPG"
+      ]
+    },
+    "admin-demo": {
+      "symbols": [
+        "HPG",
+        "LPB",
+        "VVS"
+      ]
+    },
+    "b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f": {
+      "symbols": [
+        "MWG",
+        "LPB",
+        "MSN",
+        "HPG",
+        "VVS"
+      ]
+    }
+  }
+}

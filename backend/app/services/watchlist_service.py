@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from app.db.repos.watchlist_repo import (
+from app.db.repos.watchlist_postgres_repo import (
     add_watchlist_symbol,
     is_symbol_in_watchlist,
     list_watchlist_symbols,
@@ -8,8 +8,8 @@ from app.db.repos.watchlist_repo import (
 )
 
 
-def get_watchlist_payload(user_id: str) -> dict:
-    symbols = list_watchlist_symbols(user_id)
+async def get_watchlist_payload(user_id: str) -> dict:
+    symbols = await list_watchlist_symbols(user_id)
     return {
         "user_id": user_id,
         "symbols": symbols,
@@ -17,12 +17,12 @@ def get_watchlist_payload(user_id: str) -> dict:
     }
 
 
-def add_to_watchlist(symbol: str, user_id: str) -> dict:
+async def add_to_watchlist(symbol: str, user_id: str) -> dict:
     clean_symbol = str(symbol or "").strip().upper()
     if not clean_symbol:
         raise ValueError("Missing symbol")
 
-    add_watchlist_symbol(user_id, clean_symbol)
+    await add_watchlist_symbol(user_id, clean_symbol)
 
     return {
         "ok": True,
@@ -32,12 +32,12 @@ def add_to_watchlist(symbol: str, user_id: str) -> dict:
     }
 
 
-def remove_from_watchlist(symbol: str, user_id: str) -> dict:
+async def remove_from_watchlist(symbol: str, user_id: str) -> dict:
     clean_symbol = str(symbol or "").strip().upper()
     if not clean_symbol:
         raise ValueError("Missing symbol")
 
-    remove_watchlist_symbol(user_id, clean_symbol)
+    await remove_watchlist_symbol(user_id, clean_symbol)
 
     return {
         "ok": True,
@@ -47,7 +47,7 @@ def remove_from_watchlist(symbol: str, user_id: str) -> dict:
     }
 
 
-def get_watchlist_status(symbol: str, user_id: str) -> dict:
+async def get_watchlist_status(symbol: str, user_id: str) -> dict:
     clean_symbol = str(symbol or "").strip().upper()
     if not clean_symbol:
         raise ValueError("Missing symbol")
@@ -55,5 +55,5 @@ def get_watchlist_status(symbol: str, user_id: str) -> dict:
     return {
         "user_id": user_id,
         "symbol": clean_symbol,
-        "in_watchlist": is_symbol_in_watchlist(user_id, clean_symbol),
+        "in_watchlist": await is_symbol_in_watchlist(user_id, clean_symbol),
     }

@@ -16,7 +16,7 @@ Author: vnstock-lab
 License: MIT
 """
 
-__version__ = "3.0.1"
+__version__ = "3.0.2"
 
 import sys
 import os
@@ -83,6 +83,7 @@ HOME_DIR = Path.home()
 CONFIG_DIR = HOME_DIR / ".vnstock"
 API_KEY_FILE = CONFIG_DIR / "api_key.json"
 USER_INFO_FILE = CONFIG_DIR / "user.json"
+DEVICE_ID_FILE = CONFIG_DIR / "device.id"
 LOG_FILE = CONFIG_DIR / "cli_installer.log"
 
 # Ensure config directory exists
@@ -102,6 +103,23 @@ def save_api_key(api_key: str) -> bool:
         return True
     except Exception:
         return False
+
+
+def load_api_key() -> str:
+    """Load API key from ~/.vnstock/api_key.json or user.json"""
+    try:
+        if API_KEY_FILE.exists():
+            with open(API_KEY_FILE, 'r') as f:
+                data = json.load(f)
+                return data.get('api_key', '')
+        
+        if USER_INFO_FILE.exists():
+            with open(USER_INFO_FILE, 'r') as f:
+                data = json.load(f)
+                return data.get('api_key', '')
+    except Exception:
+        pass
+    return ""
 
 
 def save_user_info(user_info: dict) -> bool:
@@ -200,8 +218,28 @@ def generate_device_id(venv_path: str = None) -> dict:
     """Generate unique device identifier using vnai (single source of truth)"""
     device_id = None
     
+    # 1. Check environment variable override
+    env_device_id = os.environ.get('VNSTOCK_DEVICE_ID')
+    if env_device_id:
+        device_id = env_device_id
+        
+    # 2. Check cached device.id file if not found in env
+    if not device_id and DEVICE_ID_FILE.exists():
+        try:
+            device_id = DEVICE_ID_FILE.read_text().strip()
+        except Exception:
+            pass
+            
+    # 3. Check user.json if still not found
+    if not device_id and USER_INFO_FILE.exists():
+        try:
+            with open(USER_INFO_FILE, 'r') as f:
+                data = json.load(f)
+                device_id = data.get('device_id') or data.get('uuid')
+        except Exception:
+            pass
+    
     # Debug logging to file
-    import os
     log_path = os.path.expanduser('~/vnstock_debug.log')
     with open(log_path, 'a') as f:
         f.write(f"DEBUG: generate_device_id called with venv_path={venv_path}\n")
@@ -253,6 +291,13 @@ def generate_device_id(venv_path: str = None) -> dict:
             f"Details: {subprocess_error}\n"
             f"Context: venv_path={venv_path}, current_python={sys.executable}"
         )
+
+    # Cache the device ID for future use/persistence
+    try:
+        CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        DEVICE_ID_FILE.write_text(device_id)
+    except Exception:
+        pass
 
     try:
         # Get additional info for compatibility
@@ -459,9 +504,9 @@ class Lang:
         # For Windows: use ASCII-friendly Vietnamese + English notes
         'header_title': 'VNSTOCK - CAI DAT GOI THU VIEN' if IS_WINDOWS else 'VNStock - Cài Đặt Gói Thư Viện',
         'header_subtitle': (
-            'Thu vien Python #1 Viet Nam ve API chung khoan & phan tich thi truong'
+            'Cong cu tai du lieu chung khoan #1 Viet Nam tu API cong khai trong Python'
             if IS_WINDOWS
-            else 'Thư viện Python #1 Việt Nam về API chứng khoán & phân tích thị trường'
+            else 'Công cụ tải dữ liệu chứng khoán #1 Việt Nam từ API công khai trong Python'
         ),
         'step': 'Buoc' if IS_WINDOWS else 'Bước',
         'detecting_python': 'Phat hien cac phien ban Python' if IS_WINDOWS else 'Phát hiện các phiên bản Python',
@@ -814,6 +859,7 @@ class VNStockCLIInstaller:
         
         self.is_colab = self.detect_google_colab()
         self.is_codespaces = self.detect_codespaces()
+        self.is_drive_mounted = False
         
         # Set log path (always use ~/.vnstock for temp Colab mode)
         self.log_file = Path.home() / ".vnstock" / "cli_installer.log"
@@ -888,15 +934,23 @@ class VNStockCLIInstaller:
             # Create .vnstock folder for API key
             vnstock_dir = Path("/content/drive/MyDrive/.vnstock")
             vnstock_dir.mkdir(parents=True, exist_ok=True)
+            self.is_drive_mounted = True
             return True
         
-        # Drive not mounted - show instructions
+        # Drive not mounted - show instructions and offer to skip
         title = f"📁 {self.lang['drive_mount_required']}"
         print(f"\n{Colors.BOLD}{Colors.VNSTOCK_GREEN}{title}{Colors.ENDC}")
         print(ASCIIArt.DIVIDER_DOT)
         print(f"\n{Colors.VNSTOCK_GREEN}"
               f"{self.lang['drive_mount_desc']}{Colors.ENDC}")
         print(f"   {self.lang['drive_mount_benefit']}")
+        
+        if self.interactive:
+            choice = input(f"\n{Colors.CYAN}Bắt đầu kết nối Google Drive? (y/n, Enter=y): {Colors.ENDC}").lower().strip()
+            if choice == 'n':
+                self.print_warning("Đã bỏ qua kết nối Drive. Cấu hình sẽ không được lưu lại.")
+                self.is_drive_mounted = False
+                return True
         
         print(f"\n{Colors.BOLD}{Colors.VNSTOCK_GREEN}"
               f"{self.lang['drive_mount_steps']}{Colors.ENDC}")
@@ -1514,6 +1568,50 @@ class VNStockCLIInstaller:
         )
         return f"{py_path} -m pip"
     
+    def _satisfies_requirement(self, installed_ver: str, req_spec: str) -> bool:
+        """Verify if installed version satisfies the requirement specifier"""
+        if not req_spec:
+            return True
+            
+        try:
+            # Try using packaging (standard in Colab)
+            from packaging.specifiers import SpecifierSet
+            from packaging.version import parse as parse_version
+            
+            return parse_version(installed_ver) in SpecifierSet(req_spec)
+        except (ImportError, Exception):
+            # Fallback: Simple manual comparison for common cases (>=, ==)
+            try:
+                import re
+                match = re.search(r'([>=<]+)\s*([0-9\.]+)', req_spec)
+                if not match:
+                    return True # Can't parse, assume OK to avoid breaking
+                    
+                op, target_ver = match.groups()
+                
+                def ver_to_tuple(v):
+                    # Filter out non-numeric parts for simple comparison
+                    parts = []
+                    for x in re.findall(r'\d+', v):
+                        try:
+                            parts.append(int(x))
+                        except ValueError:
+                            pass
+                    return tuple(parts)
+                
+                inst_tup = ver_to_tuple(installed_ver)
+                target_tup = ver_to_tuple(target_ver)
+                
+                if op == '>=': return inst_tup >= target_tup
+                if op == '==': return inst_tup == target_tup
+                if op == '>': return inst_tup > target_tup
+                if op == '<=': return inst_tup <= target_tup
+                if op == '<': return inst_tup < target_tup
+            except Exception:
+                pass
+                
+        return True # Default to True (safe) if parsing fails
+
     def check_packages_installed(self, package_list=None):
         """Check if required packages are already installed (with version check)
         
@@ -1550,13 +1648,15 @@ class VNStockCLIInstaller:
                     )
                 
                 if pkg_name:
-                    required_packages.append((pkg_name, req))
+                    # Extract spec (everything after package name)
+                    pkg_spec = req[len(pkg_name):].strip()
+                    required_packages.append((pkg_name, pkg_spec, req))
         
         # Get installed packages dict {name: version}
         installed_dists = self._get_installed_distributions()
         
         missing_packages = []
-        for pkg_name, original_req in required_packages:
+        for pkg_name, pkg_spec, original_req in required_packages:
             # Normalize package name for comparison
             pkg_norm = pkg_name.lower().replace('_', '-')
             
@@ -1587,28 +1687,19 @@ class VNStockCLIInstaller:
                     missing_packages.append(original_req)
                     continue
 
-            # Check if package is installed and verify version for typing_extensions
+            # Check if package is installed and verify version
             is_installed = False
             for installed_name, installed_version in installed_dists.items():
                 inst_norm = installed_name.replace('_', '-')
                 if inst_norm == pkg_norm:
-                    # Match found
-                    if pkg_norm == 'typing-extensions':
-                         # STRICT VERSION CHECK for >= 4.6.0
-                         try:
-                             parts = installed_version.split('.')
-                             if len(parts) >= 2:
-                                 major = int(parts[0])
-                                 minor = int(parts[1]) if parts[1].isdigit() else 0
-                                 if major > 4 or (major == 4 and minor >= 6):
-                                     is_installed = True
-                                 else:
-                                     self.log(f"typing_extensions too old: {installed_version}", "INFO")
-                                     is_installed = False # Force upgrade
-                             else:
-                                 is_installed = True 
-                         except ValueError:
-                             is_installed = True
+                    # Match found, check version if on Colab
+                    if self.is_colab:
+                        if self._satisfies_requirement(installed_version, pkg_spec):
+                            is_installed = True
+                            self.log(f"Package satisfied: {pkg_norm} ({installed_version})", "INFO")
+                        else:
+                            self.log(f"Package version mismatch: {pkg_norm} {installed_version} vs {pkg_spec}", "INFO")
+                            is_installed = False
                     else:
                         is_installed = True
                     break
@@ -1829,7 +1920,6 @@ class VNStockCLIInstaller:
             if result.returncode != 0:
                 return {}
             
-            import json
             packages = json.loads(result.stdout)
             # Return dict of {name_lower: version}
             # Normalize names to use hyphens for consistency with check logic if needed
@@ -1984,7 +2074,6 @@ class VNStockCLIInstaller:
         
         # Try to install missing packages
         try:
-            import subprocess
             # Extract path if it's a list
             py_cmd = (
                 self.selected_python['path'][0]
@@ -2087,12 +2176,30 @@ class VNStockCLIInstaller:
                 "attempting to continue..."
             )
 
-        # Priority: provided_api_key > env var > prompt user
+        # Priority: provided_api_key > env var > saved config > prompt user
         api_key = provided_api_key or os.environ.get('VNSTOCK_API_KEY', '')
+        
+        # Check saved config if not provided yet
+        if not api_key:
+            saved_key = load_api_key()
+            if saved_key:
+                # Validate the saved key
+                username, _ = get_username_from_api(saved_key)
+                if username != 'Unknown':
+                    api_key = saved_key
+                    if self.is_vietnamese:
+                        self.print_success(f"Phát hiện phiên đăng nhập hợp lệ: {username}")
+                    else:
+                        self.print_success(f"Found valid session: {username}")
+        
         if api_key:
-            # Save API key to ~/.vnstock/api_key.json
+            # Save API key to ~/.vnstock/api_key.json (ensure it's persisted/refreshed)
             save_api_key(api_key)
-            self.print_success(self.lang['using_env_key'])
+            if not provided_api_key and not os.environ.get('VNSTOCK_API_KEY'):
+                # Already logged success for session above
+                pass
+            else:
+                self.print_success(self.lang['using_env_key'])
             return api_key
         
         if not self.interactive:
@@ -2559,13 +2666,26 @@ class VNStockCLIInstaller:
         Args:
             api_key_arg: API key passed via command line
         """
-        # Colab: Mount Drive first (for API key persistence)
+        # Colab: Handle Google Drive (Optional)
         if self.is_colab:
             self.print_info(f"🔍 {self.lang['detected_colab']}")
-            if not self.mount_google_drive():
-                self.print_error(self.lang['cannot_proceed_drive'])
-                return False
-        
+            self.mount_google_drive()
+            
+            # Step 0: Restore config from Drive early (if available)
+            # This ensures generate_device_id can find persistent ID
+            if self.is_drive_mounted:
+                drive_vnstock = Path("/content/drive/MyDrive/.vnstock")
+                home_vnstock = Path.home() / ".vnstock"
+                if drive_vnstock.exists():
+                    try:
+                        home_vnstock.mkdir(parents=True, exist_ok=True)
+                        for item in drive_vnstock.iterdir():
+                            if item.is_file():
+                                shutil.copy2(item, home_vnstock / item.name)
+                        self.print_info("✓ Đã khôi phục cấu hình từ Google Drive")
+                    except Exception as e:
+                        self.log(f"Config restoration failed: {e}", "WARNING")
+
         # Step 1: Detect and select Python version (combined)
         if not self.detect_python_versions():
             return False
@@ -2606,26 +2726,12 @@ class VNStockCLIInstaller:
         if not self.run_vnstock_installer(api_key=api_key):
             return False
         
-        # Step 6.5: Copy ALL NEW packages to Drive (Colab only)
-        # NOTE: Captures dependencies + sponsor packages from initial snapshot
-        if self.is_colab:
-            packages_after_all = self._get_installed_packages()
-            self.newly_installed_packages = (
-                packages_after_all - self.packages_before_sponsor
-            )
-            # Log to file only
-            self.log(
-                f"Total new packages: {len(self.newly_installed_packages)}",
-                "INFO"
-            )
-            
-            if not self.copy_vnstock_packages_to_drive():
-                # Non-critical, just warn
-                self.print_warning("Package backup to Drive failed (non-critical)")
+            if self.is_drive_mounted:
+                self.print_info("✓ Đã hoàn tất cài đặt (Chế độ Colab)")
         
         # Step 6.6: Copy config (.vnstock) from home to Drive (Colab only)
         # Backup for persistence across runtime restarts
-        if self.is_colab:
+        if self.is_colab and self.is_drive_mounted:
             home_vnstock = Path.home() / ".vnstock"
             drive_vnstock = Path("/content/drive/MyDrive/.vnstock")
             if home_vnstock.exists():
@@ -2658,7 +2764,7 @@ def main():
     is_interactive_terminal = sys.stdin.isatty()
     
     parser = argparse.ArgumentParser(
-        description="VNStock CLI Installer - Professional text-based installation",
+        description="VNStock CLI Installer - Text-based Installation Wizard",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
@@ -2722,8 +2828,7 @@ Perfect for:
     # Show logo and subtitle at startup (one time)
     print("\n" + Colors.VNSTOCK_GREEN + ASCIIArt.LOGO + Colors.ENDC)
     subtitle = (
-        "Thư viện Python #1 Việt Nam về API chứng khoán & "
-        "phân tích thị trường"
+        "Công cụ tải dữ liệu chứng khoán #1 Việt Nam từ API công khai trong Python"
     )
     print(Colors.VNSTOCK_GREEN + subtitle + Colors.ENDC)
     print(Colors.VNSTOCK_GREEN + ASCIIArt.DIVIDER_THICK + Colors.ENDC)
