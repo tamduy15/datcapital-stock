@@ -1,37 +1,47 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
-
-from app.db.duckdb import get_duckdb_connection
+from app.db.postgres_sync import get_postgres_connection
 
 
 def get_market_notification_state(state_key: str) -> str | None:
-    with get_duckdb_connection() as con:
-        row = con.execute(
-            """
-            SELECT state_json
-            FROM market_notification_state
-            WHERE state_key = ?
-            LIMIT 1
-            """,
-            [state_key],
-        ).fetchone()
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            cur.execute(
+                """
+                SELECT state_json
+                FROM market_notification_state
+                WHERE state_key = %(state_key)s
+                LIMIT 1
+                """,
+                {"state_key": state_key},
+            )
+            row = cur.fetchone()
 
-    return row[0] if row else None
+    return row["state_json"] if row else None
 
 
 def upsert_market_notification_state(state_key: str, state_json: str) -> None:
-    updated_at = datetime.now(timezone.utc)
-
-    with get_duckdb_connection() as con:
-        con.execute(
-            """
-            INSERT INTO market_notification_state (state_key, state_json, updated_at)
-            VALUES (?, ?, ?)
-            ON CONFLICT (state_key) DO UPDATE SET
-              state_json = excluded.state_json,
-              updated_at = excluded.updated_at
-            """,
-            [state_key, state_json, updated_at],
-        )
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO market_notification_state (
+                    state_key,
+                    state_json,
+                    updated_at
+                )
+                VALUES (
+                    %(state_key)s,
+                    %(state_json)s,
+                    now()
+                )
+                ON CONFLICT (state_key) DO UPDATE SET
+                    state_json = EXCLUDED.state_json,
+                    updated_at = now()
+                """,
+                {
+                    "state_key": state_key,
+                    "state_json": state_json,
+                },
+            )
         con.commit()

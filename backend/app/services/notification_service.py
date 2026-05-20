@@ -14,7 +14,13 @@ from app.db.repos.notification_repo import (
 from app.db.repos.user_repo import get_user_by_id, list_users
 
 
-ALLOWED_TYPES = {"admin_message", "account_expiry", "account_extended", "session"}
+ALLOWED_TYPES = {
+    "admin_message",
+    "account_expiry",
+    "account_extended",
+    "session",
+    "signal",
+}
 ALLOWED_LEVELS = {"info", "success", "warning", "danger"}
 
 
@@ -190,3 +196,66 @@ def create_account_expiry_notification_if_needed(
     )
     return True
 
+def create_signal_notification(
+    *,
+    user_id: str,
+    symbol: str,
+    signal_label: str,
+    signal_code: str | None,
+    signal_side: str | None,
+    price: float | None,
+    signal_date: str | None,
+) -> bool:
+    clean_symbol = str(symbol or "").strip().upper()
+    clean_label = str(signal_label or "").strip() or "Tín hiệu"
+    clean_code = str(signal_code or "").strip() or None
+    clean_side = str(signal_side or "").strip().upper() or None
+
+    if not clean_symbol:
+        return False
+
+    title = f"{clean_symbol}: {clean_label}"
+    if clean_code:
+        title = f"{clean_symbol}: {clean_code}"
+
+    price_text = f" tại giá {price:g}" if price is not None else ""
+    date_text = f" ngày {signal_date}" if signal_date else ""
+
+    if clean_side == "BUY":
+        message = f"{clean_symbol} xuất hiện tín hiệu Mua{price_text}{date_text}."
+        level = "success"
+    elif clean_side == "SELL":
+        message = f"{clean_symbol} xuất hiện tín hiệu Bán{price_text}{date_text}."
+        level = "warning"
+    else:
+        message = f"{clean_symbol} có cập nhật tín hiệu {clean_label}{price_text}{date_text}."
+        level = "info"
+
+    already_exists = has_unread_notification_by_key(
+        user_id=user_id,
+        type="signal",
+        title=title,
+        message=message,
+    )
+    if already_exists:
+        return False
+
+    create_notification(
+        user_id=user_id,
+        type="signal",
+        title=title,
+        message=message,
+        href=f"/stock/{clean_symbol}",
+        level=level,
+        created_by="system",
+        meta={
+            "symbol": clean_symbol,
+            "signal_label": clean_label,
+            "signal_code": clean_code,
+            "signal_side": clean_side,
+            "price": price,
+            "signal_date": signal_date,
+        },
+    )
+
+    return True

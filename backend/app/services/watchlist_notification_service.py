@@ -9,6 +9,7 @@ from app.db.repos.watchlist_notification_state_repo import (
 )
 from app.services.dashboard_watchlist_service import get_dashboard_watchlist
 from app.services.notification_service import create_notification
+import asyncio
 
 
 def _safe_float(value: Any) -> float | None:
@@ -80,7 +81,91 @@ def _extract_holding(item: dict) -> bool:
             return bool(item.get(key))
     return False
 
+def _safe_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
 
+
+def _upper(value: Any) -> str | None:
+    text = _safe_text(value)
+    return text.upper() if text else None
+
+
+def _extract_system_status(item: dict) -> str | None:
+    return _upper(
+        item.get("system_signal_status")
+        or item.get("signal_status")
+        or item.get("realtime_signal_status")
+        or item.get("signal")
+    )
+
+
+def _extract_event_side(item: dict) -> str | None:
+    return _upper(
+        item.get("event_signal_side")
+        or item.get("signal_side")
+        or item.get("realtime_signal_side")
+    )
+
+
+def _extract_event_code(item: dict) -> str | None:
+    return _safe_text(
+        item.get("event_signal_code")
+        or item.get("latest_signal_code")
+        or item.get("signal_code")
+        or item.get("last_signal_label")
+    )
+
+
+def _extract_event_date(item: dict) -> str | None:
+    return _safe_text(
+        item.get("event_signal_date")
+        or item.get("last_signal_time")
+        or item.get("signal_snapshot_time")
+        or item.get("snapshot_time")
+    )
+
+
+def _extract_recommendation(item: dict) -> str | None:
+    return _safe_text(item.get("recommendation") or item.get("action"))
+
+
+def _is_buy_event(item: dict) -> bool:
+    status = _extract_system_status(item)
+    side = _extract_event_side(item)
+    code = _upper(_extract_event_code(item))
+
+    return bool(
+        status in {"MUA", "BUY"}
+        or side == "BUY"
+        or (code and code.startswith("BUY") and side == "BUY")
+    )
+
+
+def _is_sell_event(item: dict) -> bool:
+    status = _extract_system_status(item)
+    side = _extract_event_side(item)
+    code = _upper(_extract_event_code(item))
+
+    return bool(
+        status in {"BÁN", "BAN", "SELL"}
+        or side == "SELL"
+        or (code and code.startswith("SELL") and side == "SELL")
+    )
+
+
+def _signal_fingerprint(item: dict, symbol: str) -> str | None:
+    side = _extract_event_side(item)
+    code = _extract_event_code(item)
+    date = _extract_event_date(item)
+
+    if not side or not code or not date:
+        return None
+
+    return f"{symbol}|{date}|{side}|{code}"
+    
 def _target_key(target_no: int) -> str:
     return f"target{target_no}"
 
@@ -89,16 +174,16 @@ def _create_buy_notification(user_id: str, symbol: str, signal_label: str | None
     create_notification(
         user_id=user_id,
         type="watchlist_signal",
-        title=f"{symbol} xuất hiện BUY",
+        title=f"{symbol}: Tín hiệu Mua",
         message=(
-            f"Mã {symbol} vừa xuất hiện tín hiệu BUY."
+            f"{symbol} vừa xuất hiện tín hiệu Mua."
             if not signal_label
-            else f"Mã {symbol} vừa xuất hiện tín hiệu BUY ({signal_label})."
+            else f"{symbol} vừa xuất hiện tín hiệu Mua ({signal_label})."
         ),
         href=f"/stock/{symbol}",
         level="success",
         created_by="system",
-        meta={"symbol": symbol, "event": "buy"},
+        meta={"symbol": symbol, "event": "buy", "signal_label": signal_label},
     )
 
 
@@ -111,17 +196,22 @@ def _create_sell_notification(
     create_notification(
         user_id=user_id,
         type="watchlist_signal",
-        title=f"{symbol} xuất hiện SELL",
+        title=f"{symbol}: Tín hiệu Bán",
         message=(
-            f"Mã {symbol} vừa xuất hiện tín hiệu SELL."
+            f"{symbol} vừa xuất hiện tín hiệu Bán."
             if not is_holding
-            else f"Mã {symbol} đang nắm giữ và vừa xuất hiện tín hiệu SELL."
+            else f"{symbol} đang nắm giữ và vừa xuất hiện tín hiệu Bán."
         )
         + (f" ({signal_label})" if signal_label else ""),
         href=f"/stock/{symbol}",
         level="warning" if not is_holding else "danger",
         created_by="system",
-        meta={"symbol": symbol, "event": "sell", "is_holding": is_holding},
+        meta={
+            "symbol": symbol,
+            "event": "sell",
+            "signal_label": signal_label,
+            "is_holding": is_holding,
+        },
     )
 
 
@@ -200,9 +290,18 @@ def _create_stoploss_notification(
         },
     )
 
+def _run_watchlist_payload(user_id: str) -> dict:
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(get_dashboard_watchlist(user_id=user_id))
+
+    raise RuntimeError(
+        "process_watchlist_notifications_for_user() is sync but was called inside a running event loop"
+    )
 
 def process_watchlist_notifications_for_user(user_id: str) -> dict:
-    payload = get_dashboard_watchlist(user_id=user_id)
+    payload = _run_watchlist_payload(user_id)
     items = payload.get("items") or []
 
     created = 0
@@ -215,9 +314,14 @@ def process_watchlist_notifications_for_user(user_id: str) -> dict:
 
         processed += 1
 
-        current_action = _extract_action(item)
-        signal_label = _extract_last_signal_label(item)
-        signal_time = _extract_last_signal_time(item)
+        recommendation = _extract_recommendation(item)
+        event_code = _extract_event_code(item)
+        event_time = _extract_event_date(item)
+        event_fingerprint = _signal_fingerprint(item, symbol)
+
+        is_buy_event = _is_buy_event(item)
+        is_sell_event = _is_sell_event(item)
+
         is_holding = _extract_holding(item)
         last_price = _extract_last_price(item)
 
@@ -240,7 +344,8 @@ def process_watchlist_notifications_for_user(user_id: str) -> dict:
         target3_notified = state.get("target3_notified", False) if state else False
         stop_loss_notified = state.get("stop_loss_notified", False) if state else False
 
-        signal_changed = signal_time and signal_time != previous_signal_time
+        current_action = event_fingerprint or recommendation or _extract_action(item)
+        signal_changed = bool(event_fingerprint and event_fingerprint != previous_signal_time)
 
         if signal_changed or target1 != previous_target1:
             target1_notified = False
@@ -251,21 +356,28 @@ def process_watchlist_notifications_for_user(user_id: str) -> dict:
         if signal_changed or stop_loss != previous_stop_loss:
             stop_loss_notified = False
 
-        if previous_action and current_action and previous_action != current_action:
+        if signal_changed and is_buy_event:
+            _create_buy_notification(user_id, symbol, event_code)
+            created += 1
+
+        if signal_changed and is_sell_event:
+            _create_sell_notification(user_id, symbol, event_code, is_holding)
+            created += 1
+
+        # Chỉ notify đổi khuyến nghị nếu không phải event BUY/SELL mới,
+        # tránh bắn 2 notification cùng lúc cho một tín hiệu.
+        if (
+            not signal_changed
+            and previous_action
+            and recommendation
+            and previous_action != recommendation
+        ):
             _create_action_changed_notification(
                 user_id=user_id,
                 symbol=symbol,
                 previous_action=previous_action,
-                current_action=current_action,
+                current_action=recommendation,
             )
-            created += 1
-
-        if current_action == "BUY" and signal_changed:
-            _create_buy_notification(user_id, symbol, signal_label)
-            created += 1
-
-        if current_action == "SELL" and signal_changed:
-            _create_sell_notification(user_id, symbol, signal_label, is_holding)
             created += 1
 
         if last_price is not None:
@@ -293,8 +405,8 @@ def process_watchlist_notifications_for_user(user_id: str) -> dict:
             user_id=user_id,
             symbol=symbol,
             last_action=current_action,
-            last_signal_label=signal_label,
-            last_signal_time=signal_time,
+            last_signal_label=event_code,
+            last_signal_time=event_fingerprint or event_time,
             last_target1=target1,
             last_target2=target2,
             last_target3=target3,

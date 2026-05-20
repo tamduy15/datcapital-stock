@@ -23,3 +23,13 @@ build/
 .env
 
 backend/data/*.duckdb
+# Datcap local backend artifacts
+backend/.venv/
+backend/__pycache__/
+backend/**/*.pyc
+backend/.env
+backend/*.log
+backend/datcap_runtime_audit_*.txt
+backend/storage/runtime/
+backend/data/backups/
+backend/temp_articles.csv
