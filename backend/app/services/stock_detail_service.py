@@ -18,9 +18,10 @@ from app.db.repos.company_cache_repo import (
     replace_company_news_cache,
     replace_company_events_cache,
 )
+from app.db.repos.live_quote_repo import get_live_quote
+from app.services.realtime_signal_view_service import get_realtime_signal_view
 from app.services.signal_snapshot_service import (
     load_signal_snapshot,
-    map_signal_from_snapshot,
     infer_action_from_snapshot,
 )
 
@@ -58,6 +59,49 @@ def _safe_int(value: Any) -> int | None:
     except Exception:
         return None
 
+def _first_not_none(*values: Any) -> Any:
+    for value in values:
+        if value is not None:
+            return value
+    return None
+
+
+def _dict_text(payload: dict | None, *keys: str) -> str | None:
+    if not payload:
+        return None
+
+    for key in keys:
+        value = payload.get(key)
+        text = _safe_str(value)
+        if text:
+            return text
+
+    return None
+
+
+def _dict_float(payload: dict | None, *keys: str) -> float | None:
+    if not payload:
+        return None
+
+    for key in keys:
+        value = _safe_float(payload.get(key))
+        if value is not None:
+            return value
+
+    return None
+
+
+def _dict_bool(payload: dict | None, *keys: str) -> bool | None:
+    if not payload:
+        return None
+
+    for key in keys:
+        value = payload.get(key)
+        if value is None:
+            continue
+        return bool(value)
+
+    return None
 
 def _scale_price(value: Any) -> float | None:
     raw = _safe_float(value)
@@ -307,35 +351,138 @@ def get_stock_detail_payload(symbol: str) -> dict:
     low_price = _scale_price(_pick(quote_row, "low_price"))
     close_price = _resolve_display_price(quote_row)
 
+    live_quote = get_live_quote(symbol) or {}
+
+    live_price = _dict_float(live_quote, "last_price", "price")
+    live_reference_price = _dict_float(live_quote, "reference_price", "basic_price")
+    live_open_price = _dict_float(live_quote, "open")
+    live_high_price = _dict_float(live_quote, "high")
+    live_low_price = _dict_float(live_quote, "low")
+
+    if live_price is not None:
+        close_price = live_price
+
+    if live_reference_price is not None:
+        reference_price = live_reference_price
+
+    if live_open_price is not None:
+        open_price = live_open_price
+
+    if live_high_price is not None:
+        high_price = live_high_price
+
+    if live_low_price is not None:
+        low_price = live_low_price
+
+    quote_source = _dict_text(live_quote, "source", "source_orderbook")
+    quote_is_live = bool(live_quote.get("quote_is_live")) or str(
+        quote_source or ""
+    ).startswith("dnse_")
+    quote_snapshot_time = _dict_text(live_quote, "snapshot_time", "updated_at")
+
     foreign_buy_volume = _safe_int(_pick(quote_row, "foreign_buy_volume"))
     foreign_sell_volume = _safe_int(_pick(quote_row, "foreign_sell_volume"))
 
-    change_value = None
-    change_pct = None
-    if close_price is not None and reference_price not in (None, 0):
+    change_value = _dict_float(live_quote, "change_value", "change")
+    change_pct = _dict_float(live_quote, "change_pct")
+
+    if change_value is None and close_price is not None and reference_price is not None:
         change_value = close_price - reference_price
+
+    if change_pct is None and change_value is not None and reference_price not in (None, 0):
         change_pct = (change_value / reference_price) * 100.0
 
     snapshot = load_signal_snapshot(symbol, mode="mid", timeframe="D")
+    signal_view = get_realtime_signal_view(symbol)
 
-    signal = map_signal_from_snapshot(snapshot)
-    action = infer_action_from_snapshot(snapshot)
-
-    snapshot_target1 = _safe_float(snapshot.get("target1"))
-    snapshot_target2 = _safe_float(snapshot.get("target2"))
-    snapshot_target3 = _safe_float(snapshot.get("target3"))
-    snapshot_target4 = _safe_float(snapshot.get("target4"))
-    snapshot_stoploss = _safe_float(snapshot.get("stop_loss"))
-    snapshot_entry_price = _safe_float(snapshot.get("entry_price"))
-    snapshot_holding = bool(snapshot.get("holding") or False)
-    snapshot_signal_code = _safe_str(
+    fallback_signal_code = _safe_str(
         snapshot.get("signal_code")
         or snapshot.get("last_signal_label")
         or snapshot.get("last_signal_code")
     )
-    snapshot_signal_side = _safe_str(snapshot.get("signal_side"))
-    snapshot_candle_state = _safe_str(snapshot.get("candle_state"))
-    snapshot_trailing_stop = _safe_float(snapshot.get("trailing_stop"))
+
+    signal = (
+        _dict_text(signal_view, "system_signal_label", "signal", "label")
+        or "Nắm giữ"
+    )
+
+    signal_status = _dict_text(
+        signal_view,
+        "system_signal_status",
+        "signal_status",
+        "status",
+    )
+
+    action = (
+        _dict_text(signal_view, "recommendation", "action")
+        or infer_action_from_snapshot(snapshot)
+    )
+
+    snapshot_target1 = _first_not_none(
+        _dict_float(signal_view, "target1", "target"),
+        _safe_float(snapshot.get("target1")),
+    )
+    snapshot_target2 = _first_not_none(
+        _dict_float(signal_view, "target2"),
+        _safe_float(snapshot.get("target2")),
+    )
+    snapshot_target3 = _first_not_none(
+        _dict_float(signal_view, "target3"),
+        _safe_float(snapshot.get("target3")),
+    )
+    snapshot_target4 = _first_not_none(
+        _dict_float(signal_view, "target4"),
+        _safe_float(snapshot.get("target4")),
+    )
+    snapshot_stoploss = _first_not_none(
+        _dict_float(signal_view, "stop_loss", "stoploss"),
+        _safe_float(snapshot.get("stop_loss")),
+    )
+    snapshot_entry_price = _first_not_none(
+        _dict_float(signal_view, "entry_price"),
+        _safe_float(snapshot.get("entry_price")),
+    )
+
+    runtime_holding = _dict_bool(signal_view, "holding")
+    snapshot_holding = (
+        runtime_holding
+        if runtime_holding is not None
+        else bool(snapshot.get("holding") or False)
+    )
+
+    snapshot_signal_code = (
+        _dict_text(signal_view, "latest_signal_code", "signal_code", "last_signal_code")
+        or fallback_signal_code
+    )
+
+    snapshot_signal_side = _dict_text(
+        signal_view,
+        "event_signal_side",
+        "signal_side",
+        "side",
+    )
+
+    snapshot_candle_state = (
+        _dict_text(signal_view, "candle_state")
+        or _safe_str(snapshot.get("candle_state"))
+    )
+
+    snapshot_trailing_stop = _first_not_none(
+        _dict_float(signal_view, "trailing_stop"),
+        _safe_float(snapshot.get("trailing_stop")),
+    )
+
+    signal_source = _dict_text(signal_view, "source")
+    signal_is_live = bool(signal_view.get("signal_is_live")) if signal_view else False
+    signal_is_fallback = bool(signal_view.get("signal_is_fallback")) if signal_view else True
+
+    event_signal_code = _dict_text(signal_view, "event_signal_code")
+    event_signal_side = _dict_text(signal_view, "event_signal_side")
+    event_signal_date = _dict_text(signal_view, "event_signal_date")
+
+    latest_signal_code = _dict_text(signal_view, "latest_signal_code", "signal_code")
+    latest_signal_side = _dict_text(signal_view, "latest_signal_side")
+    latest_signal_time = _dict_text(signal_view, "latest_signal_time", "last_signal_time")
 
     nearest_target_label, nearest_target_value = _get_nearest_target_info(
         close_price,
@@ -448,10 +595,20 @@ def get_stock_detail_payload(symbol: str) -> dict:
             "high": high_price,
             "low": low_price,
             "reference_price": reference_price,
+            "quote_is_live": quote_is_live,
+            "quote_source": quote_source,
+            "quote_snapshot_time": quote_snapshot_time,
             "foreign_buy_volume": foreign_buy_volume,
             "foreign_sell_volume": foreign_sell_volume,
             "signal": signal,
+            "signal_status": signal_status,
+            "system_signal": signal_status,
+            "system_signal_label": signal,
+            "system_signal_status": signal_status,
+
             "action": action,
+            "recommendation": action,
+
             "target": nearest_target_value,
             "target_label": nearest_target_label or "Target gần",
             "target1": snapshot_target1,
@@ -459,12 +616,27 @@ def get_stock_detail_payload(symbol: str) -> dict:
             "target3": snapshot_target3,
             "target4": snapshot_target4,
             "stoploss": snapshot_stoploss,
+            "stop_loss": snapshot_stoploss,
             "entry_price": snapshot_entry_price,
             "holding": snapshot_holding,
+
             "signal_code": snapshot_signal_code,
             "signal_side": snapshot_signal_side,
+
+            "latest_signal_code": latest_signal_code,
+            "latest_signal_side": latest_signal_side,
+            "latest_signal_time": latest_signal_time,
+
+            "event_signal_code": event_signal_code,
+            "event_signal_side": event_signal_side,
+            "event_signal_date": event_signal_date,
+
             "candle_state": snapshot_candle_state,
             "trailing_stop": snapshot_trailing_stop,
+
+            "signal_is_live": signal_is_live,
+            "signal_is_fallback": signal_is_fallback,
+            "signal_source": signal_source,
         },
         "company": {
             "company_name": company_name,

@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+import json
 from datetime import datetime, timezone
 
 from app.db.repos.notification_repo import (
@@ -14,11 +14,36 @@ from app.db.repos.notification_repo import (
 from app.db.repos.user_repo import get_user_by_id, list_users
 
 
-ALLOWED_TYPES = {"admin_message", "account_expiry", "account_extended", "session"}
+ALLOWED_TYPES = {
+    "admin_message",
+    "account_expiry",
+    "account_extended",
+    "session",
+    "signal",
+    "system",
+    "watchlist_signal",
+    "watchlist_target",
+    "watchlist_risk",
+    "market_index",
+    "market_breadth",
+    "market_industry",
+    "market_money_flow",
+}
 ALLOWED_LEVELS = {"info", "success", "warning", "danger"}
 
 
 def _serialize_item(item: dict) -> dict:
+    meta_raw = item.get("meta_json")
+    meta = None
+
+    if isinstance(meta_raw, str) and meta_raw.strip():
+        try:
+            meta = json.loads(meta_raw)
+        except Exception:
+            meta = {"raw": meta_raw}
+    elif isinstance(meta_raw, dict):
+        meta = meta_raw
+
     return {
         "id": item.get("id"),
         "type": item.get("type"),
@@ -29,8 +54,8 @@ def _serialize_item(item: dict) -> dict:
         "is_read": bool(item.get("is_read")),
         "created_at": item.get("created_at"),
         "created_by": item.get("created_by"),
+        "meta": meta,
     }
-
 
 def get_notifications_payload(user_id: str, limit: int = 20) -> dict:
     items = list_notifications_for_user(user_id=user_id, limit=limit)
@@ -190,3 +215,66 @@ def create_account_expiry_notification_if_needed(
     )
     return True
 
+def create_signal_notification(
+    *,
+    user_id: str,
+    symbol: str,
+    signal_label: str,
+    signal_code: str | None,
+    signal_side: str | None,
+    price: float | None,
+    signal_date: str | None,
+) -> bool:
+    clean_symbol = str(symbol or "").strip().upper()
+    clean_label = str(signal_label or "").strip() or "Tín hiệu"
+    clean_code = str(signal_code or "").strip() or None
+    clean_side = str(signal_side or "").strip().upper() or None
+
+    if not clean_symbol:
+        return False
+
+    title = f"{clean_symbol}: {clean_label}"
+    if clean_code:
+        title = f"{clean_symbol}: {clean_code}"
+
+    price_text = f" tại giá {price:g}" if price is not None else ""
+    date_text = f" ngày {signal_date}" if signal_date else ""
+
+    if clean_side == "BUY":
+        message = f"{clean_symbol} xuất hiện tín hiệu Mua{price_text}{date_text}."
+        level = "success"
+    elif clean_side == "SELL":
+        message = f"{clean_symbol} xuất hiện tín hiệu Bán{price_text}{date_text}."
+        level = "warning"
+    else:
+        message = f"{clean_symbol} có cập nhật tín hiệu {clean_label}{price_text}{date_text}."
+        level = "info"
+
+    already_exists = has_unread_notification_by_key(
+        user_id=user_id,
+        type="signal",
+        title=title,
+        message=message,
+    )
+    if already_exists:
+        return False
+
+    create_notification(
+        user_id=user_id,
+        type="signal",
+        title=title,
+        message=message,
+        href=f"/stock/{clean_symbol}",
+        level=level,
+        created_by="system",
+        meta={
+            "symbol": clean_symbol,
+            "signal_label": clean_label,
+            "signal_code": clean_code,
+            "signal_side": clean_side,
+            "price": price,
+            "signal_date": signal_date,
+        },
+    )
+
+    return True

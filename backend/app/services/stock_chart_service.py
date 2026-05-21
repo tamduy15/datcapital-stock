@@ -56,6 +56,62 @@ def _get_history_start(timeframe: str) -> str:
 
     return f"{current_year - 10}-01-01"
 
+INDEX_SYMBOL_ALIASES = {
+    "VNINDEX": "VNINDEX",
+    "VN30": "VN30",
+    "VN30INDEX": "VN30",
+    "HNX": "HNXINDEX",
+    "HNXINDEX": "HNXINDEX",
+    "UPCOM": "UPCOMINDEX",
+    "UPCOMINDEX": "UPCOMINDEX",
+}
+
+
+def _normalize_chart_symbol(symbol: str) -> str:
+    clean = str(symbol or "").strip().upper()
+    return INDEX_SYMBOL_ALIASES.get(clean, clean)
+
+
+def _is_index_symbol(symbol: str) -> bool:
+    return _normalize_chart_symbol(symbol) in {
+        "VNINDEX",
+        "VN30",
+        "HNXINDEX",
+        "UPCOMINDEX",
+    }
+
+
+def _is_future_symbol(symbol: str) -> bool:
+    clean = str(symbol or "").strip().upper()
+
+    return clean.startswith("VN30F") or clean.startswith("41I")
+
+
+def _load_ohlcv(
+    *,
+    market: Market,
+    symbol: str,
+    start: str,
+    interval: str,
+) -> pd.DataFrame:
+    normalized = _normalize_chart_symbol(symbol)
+
+    if _is_index_symbol(normalized):
+        return market.index(normalized).ohlcv(
+            start=start,
+            interval=interval,
+        )
+
+    if _is_future_symbol(normalized):
+        return market.futures(normalized).ohlcv(
+            start=start,
+            interval=interval,
+        )
+
+    return market.equity(normalized).ohlcv(
+        start=start,
+        interval=interval,
+    )
 
 def _normalize_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
@@ -91,6 +147,127 @@ def _normalize_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
     result = result.sort_values("time").drop_duplicates(subset=["time"], keep="last").reset_index(drop=True)
 
     return result
+
+
+def _apply_current_daily_overlay(
+    df: pd.DataFrame,
+    current_overlay: dict[str, Any] | None,
+) -> pd.DataFrame:
+    """
+    Patch cây nến ngày hiện tại từ DNSE vào OHLC lịch sử.
+    Dùng cho D trực tiếp, và dùng làm đầu vào resample cho W/M realtime.
+    """
+    if not current_overlay:
+        return df
+
+    if df is None or df.empty:
+        base = pd.DataFrame(columns=["time", "open", "high", "low", "close", "volume"])
+    else:
+        base = df.copy()
+
+    candle_time = _clean_json_scalar(current_overlay.get("time"))
+    if not candle_time:
+        return base
+
+    candle_time = str(candle_time)[:10]
+
+    close_price = _safe_float(
+        current_overlay.get("close")
+        or current_overlay.get("price")
+        or current_overlay.get("last_price")
+    )
+    if close_price is None:
+        return base
+
+    existing = None
+    if not base.empty and "time" in base.columns:
+        matched = base[base["time"] == candle_time]
+        if not matched.empty:
+            existing = matched.iloc[-1]
+
+    open_price = _safe_float(current_overlay.get("open"))
+    if open_price is None:
+        open_price = _safe_float(existing.get("open")) if existing is not None else close_price
+
+    high_price = _safe_float(current_overlay.get("high"))
+    low_price = _safe_float(current_overlay.get("low"))
+
+    candidates_high = [
+        value for value in [
+            high_price,
+            open_price,
+            close_price,
+            _safe_float(existing.get("high")) if existing is not None else None,
+        ]
+        if value is not None
+    ]
+
+    candidates_low = [
+        value for value in [
+            low_price,
+            open_price,
+            close_price,
+            _safe_float(existing.get("low")) if existing is not None else None,
+        ]
+        if value is not None
+    ]
+
+    volume = _safe_float(current_overlay.get("volume"))
+    if volume is None and existing is not None:
+        volume = _safe_float(existing.get("volume"))
+
+    row = {
+        "time": candle_time,
+        "open": open_price,
+        "high": max(candidates_high) if candidates_high else close_price,
+        "low": min(candidates_low) if candidates_low else close_price,
+        "close": close_price,
+        "volume": volume,
+    }
+
+    if not base.empty:
+        base = base[base["time"] != candle_time]
+
+    out = pd.concat([base, pd.DataFrame([row])], ignore_index=True)
+    out = out.sort_values("time").drop_duplicates(subset=["time"], keep="last").reset_index(drop=True)
+
+    return out
+
+
+def _resample_ohlcv(df: pd.DataFrame, timeframe: str) -> pd.DataFrame:
+    """
+    Tạo W/M realtime từ chuỗi D đã được patch current D.
+    """
+    if df is None or df.empty:
+        return pd.DataFrame(columns=["time", "open", "high", "low", "close", "volume"])
+
+    clean_timeframe = str(timeframe or "D").upper()
+    if clean_timeframe == "D":
+        return df
+
+    rule = "W-FRI" if clean_timeframe == "W" else "ME"
+
+    tmp = df.copy()
+    tmp["trading_date"] = pd.to_datetime(tmp["time"], errors="coerce")
+    tmp = tmp.dropna(subset=["trading_date", "open", "high", "low", "close"])
+    tmp = tmp.set_index("trading_date")
+
+    out = tmp.resample(rule).agg(
+        {
+            "open": "first",
+            "high": "max",
+            "low": "min",
+            "close": "last",
+            "volume": "sum",
+        }
+    )
+
+    out = out.dropna(subset=["open", "high", "low", "close"]).reset_index()
+    out["time"] = out["trading_date"].dt.strftime("%Y-%m-%d")
+    out = out[["time", "open", "high", "low", "close", "volume"]]
+
+    return out.reset_index(drop=True)
+
 
 
 def _map_candle_color(candle_state: Any) -> str | None:
@@ -344,8 +521,13 @@ def _build_markers(df: pd.DataFrame) -> list[dict]:
 
     return markers
 
-def get_stock_chart_payload(symbol: str, mode: str = "mid", timeframe: str = "D") -> dict:
-    symbol = symbol.upper()
+def get_stock_chart_payload(
+    symbol: str,
+    mode: str = "mid",
+    timeframe: str = "D",
+    current_overlay: dict[str, Any] | None = None,
+) -> dict:
+    symbol = _normalize_chart_symbol(symbol)
     timeframe = timeframe.upper()
 
     market = Market()
@@ -358,12 +540,29 @@ def get_stock_chart_payload(symbol: str, mode: str = "mid", timeframe: str = "D"
     interval = interval_map.get(timeframe, "1D")
     start = _get_history_start(timeframe)
 
-    raw_df = market.equity(symbol).ohlcv(
-        start=start,
-        interval=interval,
-    )
+    if current_overlay and timeframe in {"W", "M"}:
+        # W/M realtime: lấy D từ Vnstock, patch current D từ DNSE, sau đó resample.
+        raw_df = _load_ohlcv(
+            market=market,
+            symbol=symbol,
+            start=start,
+            interval="1D",
+        )
+        daily_df = _normalize_ohlcv(raw_df)
+        daily_df = _apply_current_daily_overlay(daily_df, current_overlay)
+        df = _resample_ohlcv(daily_df, timeframe)
+    else:
+        raw_df = _load_ohlcv(
+            market=market,
+            symbol=symbol,
+            start=start,
+            interval=interval,
+        )
 
-    df = _normalize_ohlcv(raw_df)
+        df = _normalize_ohlcv(raw_df)
+
+        if current_overlay and timeframe == "D":
+            df = _apply_current_daily_overlay(df, current_overlay)
 
     if mode == "short":
         engine_df = run_short_term_engine(df)
@@ -412,6 +611,14 @@ def get_stock_chart_payload(symbol: str, mode: str = "mid", timeframe: str = "D"
         "symbol": symbol,
         "mode": mode,
         "timeframe": timeframe,
+        "source": "vnstock_data_market",
+        "runtime_source": "vnstock_first_dnse_overlay" if current_overlay else "vnstock_first",
+        "has_current_overlay": bool(current_overlay),
+        "current_overlay": {
+            "enabled": bool(current_overlay),
+            "source": current_overlay.get("source") if current_overlay else None,
+            "time": current_overlay.get("time") if current_overlay else None,
+        },
         "bars": bars,
         "ma_lines": ma_lines,
         "trailing_stop": trailing_stop,

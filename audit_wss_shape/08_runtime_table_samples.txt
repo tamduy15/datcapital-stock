@@ -1,0 +1,26 @@
+
+=== users ===
+ERROR: column "status" does not exist
+LINE 2:         SELECT id, username, role, status, expires_at, creat...
+                                           ^
+
+
+=== watchlists ===
+ERROR: current transaction is aborted, commands ignored until end of transaction block
+
+
+=== screener_snapshot_latest ===
+ERROR: current transaction is aborted, commands ignored until end of transaction block
+
+
+=== signal_snapshot_latest ===
+ERROR: current transaction is aborted, commands ignored until end of transaction block
+
+
+=== article_cache ===
+ERROR: current transaction is aborted, commands ignored until end of transaction block
+
+
+=== notifications ===
+ERROR: current transaction is aborted, commands ignored until end of transaction block
+

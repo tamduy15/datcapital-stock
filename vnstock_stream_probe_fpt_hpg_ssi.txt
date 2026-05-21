@@ -1,0 +1,26 @@
+
+========================================================================================================================
+TOTAL_MESSAGE: 1
+SAVED_EXAMPLE_FOR_TYPE: stock #1
+SYMBOL: HPG
+KEYS: ['timestamp', 'event_type', 'symbol', 'stock_id', 'last_price', 'last_volume', 'change', 'change_percent', 'total_volume', 'high_price', 'low_price', 'change_flag', 'low_flag', 'average_price', 'ceiling_actual', 'session_id', 'side', 'open_price']
+{
+  "timestamp": "2026-05-11 03:14:29",
+  "event_type": "stock",
+  "symbol": "HPG",
+  "stock_id": 3220,
+  "last_price": 27.3,
+  "last_volume": 20,
+  "change": "0.05",
+  "change_percent": "0.18",
+  "total_volume": 458550,
+  "high_price": 27.5,
+  "low_price": 27.25,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 27.36,
+  "ceiling_actual": "i",
+  "session_id": "1778469268525",
+  "side": "B",
+  "open_price": 27.5
+}

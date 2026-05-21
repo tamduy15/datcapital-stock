@@ -1,5 +1,5 @@
 from __future__ import annotations
-
+from app.utils.exchange import normalize_exchange
 import json
 import os
 from datetime import datetime, timezone
@@ -23,6 +23,9 @@ INDEX_SYMBOLS = {
 }
 
 
+DNSE_SOURCE_PREFIX = "dnse_"
+
+
 def _load_env() -> None:
     backend_dir = Path(__file__).resolve().parents[2]
     env_path = backend_dir / ".env"
@@ -33,7 +36,7 @@ def _load_env() -> None:
     load_dotenv()
 
 
-def _redis_client():
+def _redis_client() -> redis.Redis:
     _load_env()
     redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
     return redis.Redis.from_url(redis_url, decode_responses=True)
@@ -97,12 +100,44 @@ def _parse_datetime(value: Any) -> datetime:
     return datetime.now(timezone.utc)
 
 
-def _load_quote_payloads_from_redis(limit: int | None = None) -> list[dict]:
+def _is_index_symbol(symbol: str) -> bool:
+    return symbol.upper() in INDEX_SYMBOLS
+
+
+def _payload_source(payload: dict[str, Any]) -> str:
+    return str(
+        payload.get("source")
+        or payload.get("source_orderbook")
+        or payload.get("source_trade")
+        or ""
+    ).strip()
+
+
+def _is_dnse_live_payload(payload: dict[str, Any]) -> bool:
+    """
+    Chỉ ingest payload thật sự đến từ DNSE realtime.
+
+    Không ingest:
+    - vnstock_market_quote_snapshot
+    - vnstock_market_quote_seed
+    - dc:snapshot:quote:* đã merge vào dc:quote:*
+    """
+    source = _payload_source(payload)
+
+    if source.startswith(DNSE_SOURCE_PREFIX):
+        return True
+
+    if bool(payload.get("quote_is_live")) and source.startswith(DNSE_SOURCE_PREFIX):
+        return True
+
+    return False
+
+
+def _load_quote_payloads_from_redis(limit: int | None = None) -> list[dict[str, Any]]:
     client = _redis_client()
+    payloads: list[dict[str, Any]] = []
 
-    payloads: list[dict] = []
-
-    for key in client.scan_iter("dc:quote:*"):
+    for key in client.scan_iter("dc:quote:*", count=500):
         raw = client.get(key)
 
         if not raw:
@@ -113,12 +148,21 @@ def _load_quote_payloads_from_redis(limit: int | None = None) -> list[dict]:
         except Exception:
             continue
 
+        if not isinstance(payload, dict):
+            continue
+
         symbol = str(payload.get("symbol") or "").strip().upper()
 
         if not symbol:
             continue
 
         payload["symbol"] = symbol
+
+        # CHUẨN HOÁ: Redis có thể chứa snapshot Vnstock để ngoài phiên không trắng giá.
+        # Ingest realtime chỉ nhận DNSE, không nhận snapshot.
+        if not _is_dnse_live_payload(payload):
+            continue
+
         payloads.append(payload)
 
         if limit and len(payloads) >= limit:
@@ -127,11 +171,7 @@ def _load_quote_payloads_from_redis(limit: int | None = None) -> list[dict]:
     return payloads
 
 
-def _is_index_symbol(symbol: str) -> bool:
-    return symbol.upper() in INDEX_SYMBOLS
-
-
-def _build_stock_overlay_payload(payload: dict) -> dict | None:
+def _build_stock_overlay_payload(payload: dict[str, Any]) -> dict | None:
     symbol = str(payload.get("symbol") or "").strip().upper()
 
     if not symbol or _is_index_symbol(symbol):
@@ -139,15 +179,18 @@ def _build_stock_overlay_payload(payload: dict) -> dict | None:
 
     price = _safe_float(
         payload.get("price")
-        or payload.get("last_price")
-        or payload.get("close_price")
+        if payload.get("price") is not None
+        else payload.get("last_price")
+        if payload.get("last_price") is not None
+        else payload.get("close_price")
     )
 
     reference_price = _safe_float(payload.get("reference_price"))
 
     change_value = _safe_float(
         payload.get("change_value")
-        or payload.get("change")
+        if payload.get("change_value") is not None
+        else payload.get("change")
     )
 
     change_pct = _safe_float(payload.get("change_pct"))
@@ -160,8 +203,10 @@ def _build_stock_overlay_payload(payload: dict) -> dict | None:
 
     volume = _safe_int(
         payload.get("volume")
-        or payload.get("last_volume")
-        or payload.get("total_volume")
+        if payload.get("volume") is not None
+        else payload.get("total_volume")
+        if payload.get("total_volume") is not None
+        else payload.get("last_volume")
     )
 
     snapshot_time = _parse_datetime(
@@ -171,7 +216,11 @@ def _build_stock_overlay_payload(payload: dict) -> dict | None:
 
     return {
         "symbol": symbol,
-        "exchange": _safe_text(payload.get("exchange")),
+
+        # DNSE không phải source-of-truth cho ngành/tên công ty.
+        # Exchange nếu có thì được phép bổ sung, không được bắt buộc.
+        "exchange": normalize_exchange(payload.get("exchange")),
+
         "price": price,
         "reference_price": reference_price,
         "change_value": change_value,
@@ -214,21 +263,26 @@ def _apply_stock_overlay_to_postgres(rows: list[dict]) -> int:
 
 def ingest_realtime_market_data(stock_limit: int | None = None) -> dict:
     """
-    Compatibility entrypoint.
+    CHUẨN HOÁ LUỒNG:
 
-    Legacy behavior:
-      - read data/realtime/market_data.db through DuckDB
-      - write quote_snapshot_latest and screener_snapshot_latest in DuckDB
+    DNSE realtime:
+      Redis dc:quote:{symbol}
+        -> chỉ overlay các field giao dịch vào PostgreSQL screener_snapshot_latest.
 
-    Current behavior:
-      - read realtime quote payloads from Redis dc:quote:*
-      - overlay stock quote fields into PostgreSQL screener_snapshot_latest
-      - index quotes remain in Redis dc:quote:{INDEX}
+    Không làm:
+      - Không thay company_name.
+      - Không thay industry.
+      - Không thay signal/action/entry/target/stoploss.
+      - Không ingest Vnstock snapshot giả làm realtime.
+
+    Vnstock/database vẫn là nền.
+    DNSE chỉ là lớp nóng trong phiên.
     """
     payloads = _load_quote_payloads_from_redis(limit=stock_limit)
 
-    stock_payloads = []
+    stock_payloads: list[dict] = []
     index_count = 0
+    skipped_index = 0
 
     for payload in payloads:
         symbol = str(payload.get("symbol") or "").strip().upper()
@@ -238,6 +292,7 @@ def ingest_realtime_market_data(stock_limit: int | None = None) -> dict:
 
         if _is_index_symbol(symbol):
             index_count += 1
+            skipped_index += 1
             continue
 
         overlay = _build_stock_overlay_payload(payload)
@@ -249,10 +304,11 @@ def ingest_realtime_market_data(stock_limit: int | None = None) -> dict:
 
     return {
         "ok": True,
-        "source": "redis_to_postgres_overlay",
-        "redis_quote_rows": len(payloads),
-        "stockps_rows": len(stock_payloads),
-        "quote_upserted": len(payloads),
+        "source": "dnse_redis_to_postgres_overlay",
+        "redis_dnse_quote_rows": len(payloads),
+        "stock_overlay_rows": len(stock_payloads),
         "screener_overlay_updated": updated,
-        "index_upserted": index_count,
+        "index_seen": index_count,
+        "index_skipped": skipped_index,
+        "note": "DNSE chỉ overlay giá/volume/change vào screener_snapshot_latest; nền Vnstock/Datcap không bị replace.",
     }

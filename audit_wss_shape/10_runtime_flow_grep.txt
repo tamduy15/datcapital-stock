@@ -1,0 +1,544 @@
+app/services/dashboard_watchlist_quote_service.py:10:from app.db.repos.watchlist_repo import list_watchlist_symbols
+app/services/dashboard_watchlist_quote_service.py:103:    # Gọi theo batch nhỏ để một mã lỗi không làm hỏng cả watchlist.
+app/services/dashboard_watchlist_quote_service.py:114:            print(f"[dashboard_watchlist_quote] quote batch failed {batch}: {exc}")
+app/services/dashboard_watchlist_quote_service.py:122:                print(f"[dashboard_watchlist_quote] quote symbol failed {symbol}: {exc}")
+app/services/dashboard_watchlist_quote_service.py:247:def get_dashboard_watchlist_from_market_quote(user_id: str) -> dict:
+app/services/dashboard_watchlist_quote_service.py:249:        symbols = list_watchlist_symbols(user_id)
+app/services/dashboard_watchlist_quote_service.py:305:def _normalize_dashboard_signal(signal_side: Any, signal_code: Any, holding: bool) -> str:
+app/services/dashboard_watchlist_quote_service.py:355:    signal = _normalize_dashboard_signal(signal_side, signal_code, holding)
+app/services/screener_service.py:6:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/screener_service.py:7:from app.db.repos.live_signal_repo import get_many_live_signals
+app/services/screener_service.py:298:        FROM screener_snapshot_latest
+app/services/screener_service.py:312:def get_screener_meta() -> dict:
+app/services/screener_service.py:365:        FROM screener_snapshot_latest s
+app/services/screener_service.py:399:        FROM screener_snapshot_latest s
+app/services/screener_service.py:425:def _apply_realtime_overlay(
+app/services/screener_service.py:545:def get_screener_payload(
+app/services/screener_service.py:603:    items = _apply_realtime_overlay(
+app/services/watchlist_lists_service.py:3:from app.db.repos.watchlist_postgres_repo import (
+app/services/watchlist_lists_service.py:4:    add_symbol_to_watchlist_list,
+app/services/watchlist_lists_service.py:5:    create_watchlist_list,
+app/services/watchlist_lists_service.py:6:    delete_watchlist_list,
+app/services/watchlist_lists_service.py:7:    list_symbols_for_watchlist_list,
+app/services/watchlist_lists_service.py:8:    list_watchlist_lists,
+app/services/watchlist_lists_service.py:9:    remove_symbol_from_watchlist_list,
+app/services/watchlist_lists_service.py:10:    update_watchlist_list,
+app/services/watchlist_lists_service.py:14:async def get_watchlist_lists_payload(user_id: str) -> dict:
+app/services/watchlist_lists_service.py:15:    lists = await list_watchlist_lists(user_id)
+app/services/watchlist_lists_service.py:35:async def create_watchlist_list_payload(user_id: str, name: str) -> dict:
+app/services/watchlist_lists_service.py:36:    item = await create_watchlist_list(user_id, name)
+app/services/watchlist_lists_service.py:49:async def update_watchlist_list_payload(
+app/services/watchlist_lists_service.py:55:    item = await update_watchlist_list(
+app/services/watchlist_lists_service.py:73:async def delete_watchlist_list_payload(user_id: str, list_id: str) -> dict:
+app/services/watchlist_lists_service.py:74:    return await delete_watchlist_list(user_id, list_id)
+app/services/watchlist_lists_service.py:77:async def get_watchlist_list_symbols_payload(user_id: str, list_id: str) -> dict:
+app/services/watchlist_lists_service.py:78:    symbols = await list_symbols_for_watchlist_list(user_id, list_id)
+app/services/watchlist_lists_service.py:89:    return await add_symbol_to_watchlist_list(user_id, list_id, symbol)
+app/services/watchlist_lists_service.py:93:    return await remove_symbol_from_watchlist_list(user_id, list_id, symbol)
+app/services/notification_service.py:5:from app.db.repos.notification_repo import (
+app/services/notification_service.py:6:    count_unread_notifications,
+app/services/notification_service.py:7:    create_notification,
+app/services/notification_service.py:8:    has_unread_notification_by_key,
+app/services/notification_service.py:9:    list_admin_sent_notifications,
+app/services/notification_service.py:10:    list_notifications_for_user,
+app/services/notification_service.py:11:    mark_all_notifications_as_read,
+app/services/notification_service.py:12:    mark_notification_as_read,
+app/services/notification_service.py:35:def get_notifications_payload(user_id: str, limit: int = 20) -> dict:
+app/services/notification_service.py:36:    items = list_notifications_for_user(user_id=user_id, limit=limit)
+app/services/notification_service.py:37:    unread = count_unread_notifications(user_id)
+app/services/notification_service.py:46:        "unread_count": count_unread_notifications(user_id)
+app/services/notification_service.py:50:def read_notification(user_id: str, notification_id: str) -> dict:
+app/services/notification_service.py:51:    mark_notification_as_read(notification_id, user_id)
+app/services/notification_service.py:55:def read_all_notifications(user_id: str) -> dict:
+app/services/notification_service.py:56:    mark_all_notifications_as_read(user_id)
+app/services/notification_service.py:60:def send_admin_notification(
+app/services/notification_service.py:103:        create_notification(
+app/services/notification_service.py:120:def create_account_extended_notification(
+app/services/notification_service.py:132:    create_notification(
+app/services/notification_service.py:142:def get_admin_sent_notifications_payload(actor_user_id: str, limit: int = 50) -> dict:
+app/services/notification_service.py:143:    items = list_admin_sent_notifications(created_by=actor_user_id, limit=limit)
+app/services/notification_service.py:148:def create_account_expiry_notification_if_needed(
+app/services/notification_service.py:172:    already_exists = has_unread_notification_by_key(
+app/services/notification_service.py:181:    create_notification(
+app/services/realtime_market_ingest_service.py:189:    UPDATE screener_snapshot_latest
+app/services/realtime_market_ingest_service.py:215:def ingest_realtime_market_data(stock_limit: int | None = None) -> dict:
+app/services/realtime_market_ingest_service.py:220:      - read data/realtime/market_data.db through DuckDB
+app/services/realtime_market_ingest_service.py:221:      - write quote_snapshot_latest and screener_snapshot_latest in DuckDB
+app/services/realtime_market_ingest_service.py:224:      - read realtime quote payloads from Redis dc:quote:*
+app/services/realtime_market_ingest_service.py:225:      - overlay stock quote fields into PostgreSQL screener_snapshot_latest
+app/services/realtime_market_ingest_service.py:256:        "screener_overlay_updated": updated,
+app/services/realtime_stream_db_processor.py:110:                UPDATE screener_snapshot_latest
+app/services/realtime_stream_db_processor.py:223:            "source": "realtime_stream",
+app/services/realtime_stream_db_processor.py:300:            "source": "realtime_stream",
+app/services/dashboard_ranking_cache_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_ranking_cache_service.py:92:        FROM screener_snapshot_latest s
+app/services/admin_user_service.py:22:from app.services.notification_service import (
+app/services/admin_user_service.py:23:    create_account_extended_notification,
+app/services/admin_user_service.py:24:    create_notification,
+app/services/admin_user_service.py:211:    create_notification(
+app/services/admin_user_service.py:256:    create_account_extended_notification(
+app/services/admin_user_service.py:283:    create_notification(
+app/services/dashboard_ranking_cache_service.py.bak:87:        FROM screener_snapshot_latest s
+app/services/watchlist_notification_service.py:5:from app.db.repos.watchlist_notification_state_repo import (
+app/services/watchlist_notification_service.py:6:    get_watchlist_notification_state,
+app/services/watchlist_notification_service.py:7:    list_all_watchlist_users,
+app/services/watchlist_notification_service.py:8:    upsert_watchlist_notification_state,
+app/services/watchlist_notification_service.py:10:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/services/watchlist_notification_service.py:11:from app.services.notification_service import create_notification
+app/services/watchlist_notification_service.py:88:def _create_buy_notification(user_id: str, symbol: str, signal_label: str | None) -> None:
+app/services/watchlist_notification_service.py:89:    create_notification(
+app/services/watchlist_notification_service.py:91:        type="watchlist_signal",
+app/services/watchlist_notification_service.py:105:def _create_sell_notification(
+app/services/watchlist_notification_service.py:111:    create_notification(
+app/services/watchlist_notification_service.py:113:        type="watchlist_signal",
+app/services/watchlist_notification_service.py:128:def _create_action_changed_notification(
+app/services/watchlist_notification_service.py:134:    create_notification(
+app/services/watchlist_notification_service.py:136:        type="watchlist_signal",
+app/services/watchlist_notification_service.py:151:def _create_target_notification(
+app/services/watchlist_notification_service.py:158:    create_notification(
+app/services/watchlist_notification_service.py:160:        type="watchlist_target",
+app/services/watchlist_notification_service.py:178:def _create_stoploss_notification(
+app/services/watchlist_notification_service.py:184:    create_notification(
+app/services/watchlist_notification_service.py:186:        type="watchlist_risk",
+app/services/watchlist_notification_service.py:204:def process_watchlist_notifications_for_user(user_id: str) -> dict:
+app/services/watchlist_notification_service.py:205:    payload = get_dashboard_watchlist(user_id=user_id)
+app/services/watchlist_notification_service.py:229:        state = get_watchlist_notification_state(user_id, symbol)
+app/services/watchlist_notification_service.py:255:            _create_action_changed_notification(
+app/services/watchlist_notification_service.py:264:            _create_buy_notification(user_id, symbol, signal_label)
+app/services/watchlist_notification_service.py:268:            _create_sell_notification(user_id, symbol, signal_label, is_holding)
+app/services/watchlist_notification_service.py:273:                _create_target_notification(user_id, symbol, 1, target1, last_price)
+app/services/watchlist_notification_service.py:278:                _create_target_notification(user_id, symbol, 2, target2, last_price)
+app/services/watchlist_notification_service.py:283:                _create_target_notification(user_id, symbol, 3, target3, last_price)
+app/services/watchlist_notification_service.py:288:                _create_stoploss_notification(user_id, symbol, stop_loss, last_price)
+app/services/watchlist_notification_service.py:292:        upsert_watchlist_notification_state(
+app/services/watchlist_notification_service.py:316:def process_watchlist_notifications_for_all_users() -> dict:
+app/services/watchlist_notification_service.py:317:    user_ids = list_all_watchlist_users()
+app/services/watchlist_notification_service.py:324:        result = process_watchlist_notifications_for_user(user_id)
+app/services/realtime_webhook_ingest_service.py:121:                UPDATE screener_snapshot_latest
+app/services/realtime_webhook_ingest_service.py:200:        "source": "realtime_webhook",
+app/services/realtime_webhook_ingest_service.py:265:        "source": "realtime_webhook",
+app/services/realtime_webhook_ingest_service.py:277:def ingest_realtime_event(event_type: str, payload: dict[str, Any]) -> dict:
+app/services/hot_symbols_service.py:28:                FROM watchlist_items wi
+app/services/hot_symbols_service.py:29:                JOIN watchlist_lists wl
+app/services/hot_symbols_service.py:35:            watchlist_rows = cur.fetchall()
+app/services/hot_symbols_service.py:55:                    FROM screener_snapshot_latest
+app/services/hot_symbols_service.py:70:    _add_rows(watchlist_rows, symbols, seen)
+app/services/dashboard_market_cache_service.py.bak:64:def get_dashboard_indices_from_cache() -> list[dict]:
+app/services/market_notification_service.py:6:from app.db.repos.market_notification_state_repo import (
+app/services/market_notification_service.py:7:    get_market_notification_state,
+app/services/market_notification_service.py:8:    upsert_market_notification_state,
+app/services/market_notification_service.py:11:from app.services.dashboard_market_cache_service import get_dashboard_indices_from_cache
+app/services/market_notification_service.py:12:from app.services.market_insight_service import get_market_insight_payload
+app/services/market_notification_service.py:13:from app.services.notification_service import create_notification
+app/services/market_notification_service.py:16:STATE_KEY = "market_notification_state_v1"
+app/services/market_notification_service.py:29:    raw = get_market_notification_state(STATE_KEY)
+app/services/market_notification_service.py:39:    upsert_market_notification_state(STATE_KEY, json.dumps(state, ensure_ascii=False))
+app/services/market_notification_service.py:52:    href: str | None = "/dashboard",
+app/services/market_notification_service.py:58:        create_notification(
+app/services/market_notification_service.py:113:def process_market_notifications() -> dict:
+app/services/market_notification_service.py:116:    indices = get_dashboard_indices_from_cache()
+app/services/market_notification_service.py:117:    insight = get_market_insight_payload()
+app/services/market_insight_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/market_insight_service.py:10:INSIGHT_CACHE_KEY = "dc:insights:market_insight"
+app/services/market_insight_service.py:134:def _load_screener_rows() -> list[dict]:
+app/services/market_insight_service.py:147:                FROM screener_snapshot_latest
+app/services/market_insight_service.py:333:    rows = _apply_quote_overlay(_load_screener_rows())
+app/services/market_insight_service.py:349:def get_market_insight_payload() -> dict:
+app/services/watchlist_service.py:3:from app.db.repos.watchlist_postgres_repo import (
+app/services/watchlist_service.py:4:    add_watchlist_symbol,
+app/services/watchlist_service.py:5:    is_symbol_in_watchlist,
+app/services/watchlist_service.py:6:    list_watchlist_symbols,
+app/services/watchlist_service.py:7:    remove_watchlist_symbol,
+app/services/watchlist_service.py:11:async def get_watchlist_payload(user_id: str) -> dict:
+app/services/watchlist_service.py:12:    symbols = await list_watchlist_symbols(user_id)
+app/services/watchlist_service.py:20:async def add_to_watchlist(symbol: str, user_id: str) -> dict:
+app/services/watchlist_service.py:25:    await add_watchlist_symbol(user_id, clean_symbol)
+app/services/watchlist_service.py:31:        "in_watchlist": True,
+app/services/watchlist_service.py:35:async def remove_from_watchlist(symbol: str, user_id: str) -> dict:
+app/services/watchlist_service.py:40:    await remove_watchlist_symbol(user_id, clean_symbol)
+app/services/watchlist_service.py:46:        "in_watchlist": False,
+app/services/watchlist_service.py:50:async def get_watchlist_status(symbol: str, user_id: str) -> dict:
+app/services/watchlist_service.py:58:        "in_watchlist": await is_symbol_in_watchlist(user_id, clean_symbol),
+app/services/vnstock/market_service.py:62:def get_dashboard_indices() -> list[dict]:
+app/services/dashboard_snapshot_store.py:39:def get_dashboard_top_movers_snapshot(
+app/services/dashboard_snapshot_store.py:54:    path = _snapshot_dir() / "dashboard_top_movers.json"
+app/services/dashboard_snapshot_store.py:76:def write_dashboard_top_movers_snapshot(payload: dict) -> None:
+app/services/dashboard_snapshot_store.py:77:    path = _snapshot_dir() / "dashboard_top_movers.json"
+app/services/hot_universe_service.py:28:                FROM watchlist_items wi
+app/services/hot_universe_service.py:29:                JOIN watchlist_lists wl
+app/services/hot_universe_service.py:35:            watchlist_rows = cur.fetchall()
+app/services/hot_universe_service.py:55:                    FROM screener_snapshot_latest
+app/services/hot_universe_service.py:71:    _add_rows(watchlist_rows, symbols, seen)
+app/services/live_dashboard_service.py:5:from app.db.repos.live_quote_repo import get_live_ranking
+app/services/live_dashboard_service.py:6:from app.services.dashboard_ranking_cache_service import get_top_movers_from_cache
+app/services/live_watchlist_service.py:8:from app.db.repos.watchlist_repo import list_watchlist_symbols
+app/services/live_watchlist_service.py:9:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/live_watchlist_service.py:10:from app.db.repos.live_signal_repo import get_many_live_signals
+app/services/live_watchlist_service.py:103:                FROM screener_snapshot_latest s
+app/services/live_watchlist_service.py:181:def get_live_watchlist(
+app/services/live_watchlist_service.py:186:    symbols = list_watchlist_symbols(user_id)
+app/services/live_market_insight_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes, get_live_index
+app/services/live_market_insight_service.py:125:async def get_live_market_insight_payload(limit_symbols: int | None = None) -> dict:
+app/services/live_market_insight_service.py:254:        summary = "Chưa có đủ dữ liệu realtime để đánh giá độ rộng thị trường."
+app/services/dashboard_watchlist_service.py:5:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_watchlist_service.py:6:from app.db.repos.watchlist_postgres_repo import list_watchlist_symbols
+app/services/dashboard_watchlist_service.py:8:from app.db.repos.live_signal_repo import get_many_live_signals
+app/services/dashboard_watchlist_service.py:310:async def get_dashboard_watchlist(
+app/services/dashboard_watchlist_service.py:315:    symbols = await list_watchlist_symbols(user_id)
+app/services/dashboard_watchlist_service.py:340:        print(f"[dashboard watchlist] live quote read failed: {exc}")
+app/services/dashboard_watchlist_service.py:350:        print(f"[dashboard watchlist] live signal read failed: {exc}")
+app/services/dashboard_watchlist_service.py:356:        print(f"[dashboard watchlist] company master read failed: {exc}")
+app/services/dashboard_watchlist_service.py:383:            print(f"[dashboard watchlist] failed symbol={symbol}: {exc}")
+app/services/dashboard_market_cache_service.py:6:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_market_cache_service.py:73:def get_dashboard_indices_from_cache() -> list[dict]:
+app/api/v1/dashboard.py.crash.bak:5:from app.services.dashboard_market_cache_service import get_dashboard_indices_from_cache
+app/api/v1/dashboard.py.crash.bak:6:from app.services.dashboard_ranking_cache_service import get_top_movers_from_cache
+app/api/v1/dashboard.py.crash.bak:8:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+app/api/v1/dashboard.py.crash.bak:9:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/api/v1/dashboard.py.crash.bak:10:from app.services.market_insight_service import get_market_insight_payload
+app/api/v1/dashboard.py.crash.bak:12:from app.services.live_dashboard_service import get_live_top_movers
+app/api/v1/dashboard.py.crash.bak:14:router = APIRouter(prefix="/dashboard", tags=["dashboard"])
+app/api/v1/dashboard.py.crash.bak:34:async def dashboard_overview():
+app/api/v1/dashboard.py.crash.bak:36:        indices = get_dashboard_indices_from_cache()
+app/api/v1/dashboard.py.crash.bak:54:async def dashboard_market_insight():
+app/api/v1/dashboard.py.crash.bak:56:        return get_market_insight_payload()
+app/api/v1/dashboard.py.crash.bak:63:async def dashboard_top_movers(
+app/api/v1/dashboard.py.crash.bak:74:async def dashboard_top_movers_live(
+app/api/v1/dashboard.py.crash.bak:85:async def dashboard_news_events(
+app/api/v1/dashboard.py.crash.bak:95:async def dashboard_recent_articles(
+app/api/v1/dashboard.py.crash.bak:107:@router.get("/watchlist")
+app/api/v1/dashboard.py.crash.bak:108:async def dashboard_watchlist(
+app/api/v1/dashboard.py.crash.bak:113:        return get_dashboard_watchlist(user_id=user_id)
+app/api/v1/screener.py:3:from app.services.screener_service import get_screener_meta, get_screener_payload
+app/api/v1/screener.py:5:router = APIRouter(prefix="/screener", tags=["screener"])
+app/api/v1/screener.py:9:def screener_meta():
+app/api/v1/screener.py:11:        return get_screener_meta()
+app/api/v1/screener.py:17:def screener(
+app/api/v1/screener.py:39:        return get_screener_payload(
+app/api/v1/dashboard.py.bak:5:from app.services.dashboard_market_cache_service import get_dashboard_indices_from_cache
+app/api/v1/dashboard.py.bak:6:from app.services.dashboard_ranking_cache_service import get_top_movers_from_cache
+app/api/v1/dashboard.py.bak:8:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+app/api/v1/dashboard.py.bak:9:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/api/v1/dashboard.py.bak:10:from app.services.market_insight_service import get_market_insight_payload
+app/api/v1/dashboard.py.bak:12:from app.services.live_dashboard_service import get_live_top_movers
+app/api/v1/dashboard.py.bak:14:router = APIRouter(prefix="/dashboard", tags=["dashboard"])
+app/api/v1/dashboard.py.bak:34:def dashboard_overview():
+app/api/v1/dashboard.py.bak:36:        indices = get_dashboard_indices_from_cache()
+app/api/v1/dashboard.py.bak:54:def dashboard_market_insight():
+app/api/v1/dashboard.py.bak:56:        return get_market_insight_payload()
+app/api/v1/dashboard.py.bak:63:def dashboard_top_movers(
+app/api/v1/dashboard.py.bak:74:def dashboard_top_movers_live(
+app/api/v1/dashboard.py.bak:85:def dashboard_news_events(
+app/api/v1/dashboard.py.bak:95:def dashboard_recent_articles(
+app/api/v1/dashboard.py.bak:107:@router.get("/watchlist")
+app/api/v1/dashboard.py.bak:108:def dashboard_watchlist(
+app/api/v1/dashboard.py.bak:113:        return get_dashboard_watchlist(user_id=user_id)
+app/api/v1/realtime_ingest.py:11:from app.services.realtime_webhook_ingest_service import ingest_realtime_event
+app/api/v1/realtime_ingest.py:13:router = APIRouter(prefix="/realtime-ingest", tags=["realtime-ingest"])
+app/api/v1/realtime_ingest.py:15:DEBUG_LOG_PATH = Path("data/debug/realtime_webhook.jsonl")
+app/api/v1/realtime_ingest.py:34:def realtime_webhook(body: RealtimeEventBody):
+app/api/v1/realtime_ingest.py:58:        return ingest_realtime_event(event_type=event_type, payload=raw)
+app/api/v1/watchlists.py:3:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/api/v1/watchlists.py:5:from app.services.watchlist_service import (
+app/api/v1/watchlists.py:6:    add_to_watchlist,
+app/api/v1/watchlists.py:7:    get_watchlist_payload,
+app/api/v1/watchlists.py:8:    get_watchlist_status,
+app/api/v1/watchlists.py:9:    remove_from_watchlist,
+app/api/v1/watchlists.py:11:from app.services.watchlist_lists_service import (
+app/api/v1/watchlists.py:13:    create_watchlist_list_payload,
+app/api/v1/watchlists.py:14:    delete_watchlist_list_payload,
+app/api/v1/watchlists.py:15:    get_watchlist_list_symbols_payload,
+app/api/v1/watchlists.py:16:    get_watchlist_lists_payload,
+app/api/v1/watchlists.py:18:    update_watchlist_list_payload,
+app/api/v1/watchlists.py:21:router = APIRouter(prefix="/watchlists", tags=["watchlists"])
+app/api/v1/watchlists.py:34:async def get_watchlists(authorization: str | None = Header(default=None)):
+app/api/v1/watchlists.py:37:        return await get_watchlist_payload(user_id=user_id)
+app/api/v1/watchlists.py:45:async def get_watchlist_lists(authorization: str | None = Header(default=None)):
+app/api/v1/watchlists.py:48:        return await get_watchlist_lists_payload(user_id=user_id)
+app/api/v1/watchlists.py:56:async def create_watchlist_list(
+app/api/v1/watchlists.py:62:        return await create_watchlist_list_payload(
+app/api/v1/watchlists.py:75:async def update_watchlist_list(
+app/api/v1/watchlists.py:82:        return await update_watchlist_list_payload(
+app/api/v1/watchlists.py:97:async def delete_watchlist_list(
+app/api/v1/watchlists.py:103:        return await delete_watchlist_list_payload(user_id=user_id, list_id=list_id)
+app/api/v1/watchlists.py:113:async def get_watchlist_list_symbols(
+app/api/v1/watchlists.py:119:        return await get_watchlist_list_symbols_payload(user_id=user_id, list_id=list_id)
+app/api/v1/watchlists.py:129:async def add_symbol_to_watchlist_list(
+app/api/v1/watchlists.py:150:async def remove_symbol_from_watchlist_list(
+app/api/v1/watchlists.py:171:async def get_watchlists_live(authorization: str | None = Header(default=None)):
+app/api/v1/watchlists.py:174:        return await get_dashboard_watchlist(user_id=user_id)
+app/api/v1/watchlists.py:182:async def get_watchlist_symbol_status(
+app/api/v1/watchlists.py:188:        return await get_watchlist_status(symbol, user_id=user_id)
+app/api/v1/watchlists.py:196:async def add_watchlist(symbol: str, authorization: str | None = Header(default=None)):
+app/api/v1/watchlists.py:199:        return await add_to_watchlist(symbol, user_id=user_id)
+app/api/v1/watchlists.py:207:async def delete_watchlist(symbol: str, authorization: str | None = Header(default=None)):
+app/api/v1/watchlists.py:210:        return await remove_from_watchlist(symbol, user_id=user_id)
+app/api/v1/admin_notifications.py:7:from app.services.notification_service import (
+app/api/v1/admin_notifications.py:8:    get_admin_sent_notifications_payload,
+app/api/v1/admin_notifications.py:9:    send_admin_notification,
+app/api/v1/admin_notifications.py:12:router = APIRouter(prefix="/admin/notifications", tags=["admin-notifications"])
+app/api/v1/admin_notifications.py:32:def send_notification(
+app/api/v1/admin_notifications.py:39:        return send_admin_notification(
+app/api/v1/admin_notifications.py:52:def admin_notification_history(
+app/api/v1/admin_notifications.py:58:        return get_admin_sent_notifications_payload(
+app/api/v1/dashboard.py:3:from app.db.repos.live_quote_repo import get_live_index, get_live_ranking
+app/api/v1/dashboard.py:5:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/api/v1/dashboard.py:7:from app.services.live_market_insight_service import get_live_market_insight_payload
+app/api/v1/dashboard.py:9:router = APIRouter(prefix="/dashboard", tags=["dashboard"])
+app/api/v1/dashboard.py:49:def dashboard_overview():
+app/api/v1/dashboard.py:65:async def dashboard_market_insight():
+app/api/v1/dashboard.py:66:    return await get_live_market_insight_payload()
+app/api/v1/dashboard.py:70:def dashboard_top_movers(
+app/api/v1/dashboard.py:103:def dashboard_top_movers_live(
+app/api/v1/dashboard.py:107:    return dashboard_top_movers(index=index, limit=limit)
+app/api/v1/dashboard.py:111:def dashboard_news_events(
+app/api/v1/dashboard.py:121:async def dashboard_recent_articles(
+app/api/v1/dashboard.py:127:@router.get("/watchlist")
+app/api/v1/dashboard.py:128:async def dashboard_watchlist(
+app/api/v1/dashboard.py:133:        return await get_dashboard_watchlist(user_id=user_id)
+app/api/v1/notifications.py:6:from app.services.notification_service import (
+app/api/v1/notifications.py:7:    get_notifications_payload,
+app/api/v1/notifications.py:9:    read_all_notifications,
+app/api/v1/notifications.py:10:    read_notification,
+app/api/v1/notifications.py:13:router = APIRouter(prefix="/notifications", tags=["notifications"])
+app/api/v1/notifications.py:17:def list_notifications(
+app/api/v1/notifications.py:23:        return get_notifications_payload(user_id=user_id, limit=limit)
+app/api/v1/notifications.py:43:@router.post("/{notification_id}/read")
+app/api/v1/notifications.py:45:    notification_id: str,
+app/api/v1/notifications.py:50:        return read_notification(user_id=user_id, notification_id=notification_id)
+app/api/v1/notifications.py:63:        return read_all_notifications(user_id=user_id)
+app/db/schema.sql:24:CREATE TABLE IF NOT EXISTS watchlists (
+app/db/schema.sql:31:CREATE UNIQUE INDEX IF NOT EXISTS idx_watchlists_user_symbol
+app/db/schema.sql:32:ON watchlists(user_id, symbol);
+app/db/schema.sql:89:CREATE TABLE IF NOT EXISTS screener_snapshot_latest (
+app/db/schema.sql:195:CREATE INDEX IF NOT EXISTS idx_screener_snapshot_mode_timeframe
+app/db/schema.sql:196:ON screener_snapshot_latest(mode, timeframe);
+app/db/schema.sql:198:CREATE INDEX IF NOT EXISTS idx_screener_snapshot_exchange
+app/db/schema.sql:199:ON screener_snapshot_latest(exchange);
+app/db/schema.sql:201:CREATE INDEX IF NOT EXISTS idx_screener_snapshot_industry
+app/db/schema.sql:202:ON screener_snapshot_latest(industry);
+app/db/schema.sql:297:CREATE TABLE IF NOT EXISTS notifications (
+app/db/schema.sql:312:CREATE INDEX IF NOT EXISTS idx_notifications_user_created
+app/db/schema.sql:313:ON notifications(user_id, created_at DESC);
+app/db/schema.sql:315:CREATE INDEX IF NOT EXISTS idx_notifications_user_unread
+app/db/schema.sql:316:ON notifications(user_id, is_read, created_at DESC);
+app/db/schema.sql:318:CREATE TABLE IF NOT EXISTS watchlist_notification_state (
+app/db/schema.sql:336:CREATE INDEX IF NOT EXISTS idx_watchlist_notification_state_user
+app/db/schema.sql:337:ON watchlist_notification_state(user_id);
+app/db/schema.sql:339:CREATE TABLE IF NOT EXISTS market_notification_state (
+app/db/repos/market_notification_state_repo.py:6:def get_market_notification_state(state_key: str) -> str | None:
+app/db/repos/market_notification_state_repo.py:12:                FROM market_notification_state
+app/db/repos/market_notification_state_repo.py:23:def upsert_market_notification_state(state_key: str, state_json: str) -> None:
+app/db/repos/market_notification_state_repo.py:28:                INSERT INTO market_notification_state (
+app/db/repos/notification_repo.py:29:def create_notification(
+app/db/repos/notification_repo.py:40:    notification_id = str(uuid4())
+app/db/repos/notification_repo.py:47:                INSERT INTO notifications (
+app/db/repos/notification_repo.py:77:                    "id": notification_id,
+app/db/repos/notification_repo.py:90:    return notification_id
+app/db/repos/notification_repo.py:93:def list_notifications_for_user(user_id: str, limit: int = 20) -> list[dict]:
+app/db/repos/notification_repo.py:113:                FROM notifications
+app/db/repos/notification_repo.py:128:def count_unread_notifications(user_id: str) -> int:
+app/db/repos/notification_repo.py:134:                FROM notifications
+app/db/repos/notification_repo.py:145:def mark_notification_as_read(notification_id: str, user_id: str) -> None:
+app/db/repos/notification_repo.py:150:                UPDATE notifications
+app/db/repos/notification_repo.py:153:                WHERE id = %(notification_id)s
+app/db/repos/notification_repo.py:157:                    "notification_id": notification_id,
+app/db/repos/notification_repo.py:164:def mark_all_notifications_as_read(user_id: str) -> None:
+app/db/repos/notification_repo.py:169:                UPDATE notifications
+app/db/repos/notification_repo.py:180:def list_admin_sent_notifications(created_by: str, limit: int = 50) -> list[dict]:
+app/db/repos/notification_repo.py:200:                FROM notifications
+app/db/repos/notification_repo.py:216:def has_unread_notification_by_key(
+app/db/repos/notification_repo.py:228:                FROM notifications
+app/db/repos/notification_repo.py:248:def delete_notifications_older_than_days(days: int = 1) -> int:
+app/db/repos/notification_repo.py:255:                DELETE FROM notifications
+app/db/repos/watchlist_repo.py:18:                FROM watchlist_lists
+app/db/repos/watchlist_repo.py:35:                INSERT INTO watchlist_lists (
+app/db/repos/watchlist_repo.py:65:def list_watchlist_symbols(user_id: str) -> list[str]:
+app/db/repos/watchlist_repo.py:71:                FROM watchlist_items wi
+app/db/repos/watchlist_repo.py:72:                JOIN watchlist_lists wl
+app/db/repos/watchlist_repo.py:91:def add_watchlist_symbol(user_id: str, symbol: str) -> None:
+app/db/repos/watchlist_repo.py:102:                INSERT INTO watchlist_items (
+app/db/repos/watchlist_repo.py:127:def remove_watchlist_symbol(user_id: str, symbol: str) -> None:
+app/db/repos/watchlist_repo.py:136:                DELETE FROM watchlist_items wi
+app/db/repos/watchlist_repo.py:137:                USING watchlist_lists wl
+app/db/repos/watchlist_repo.py:150:def is_symbol_in_watchlist(user_id: str, symbol: str) -> bool:
+app/db/repos/watchlist_repo.py:160:                FROM watchlist_items wi
+app/db/repos/watchlist_repo.py:161:                JOIN watchlist_lists wl
+app/db/repos/user_repo.py:305:                DELETE FROM watchlist_lists
+app/db/repos/user_repo.py:312:                DELETE FROM notifications
+app/db/repos/user_repo.py:320:                DELETE FROM watchlist_notification_state
+app/db/repos/screener_snapshot_repo.py:341:            f"screener row length mismatch: expected {len(COLUMNS)}, got {len(row)}"
+app/db/repos/screener_snapshot_repo.py:350:        raise ValueError("screener row missing symbol")
+app/db/repos/screener_snapshot_repo.py:359:INSERT INTO screener_snapshot_latest (
+app/db/repos/screener_snapshot_repo.py:379:def upsert_screener_rows(rows: Iterable[tuple]) -> None:
+app/db/repos/screener_snapshot_repo.py:390:            raise ValueError(f"invalid screener row at index {idx}: {exc}") from exc
+app/db/repos/watchlist_postgres_repo.py:18:async def ensure_default_watchlist(user_id: str) -> dict[str, Any]:
+app/db/repos/watchlist_postgres_repo.py:24:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:40:                INSERT INTO watchlist_lists (user_id, name, is_default, sort_order)
+app/db/repos/watchlist_postgres_repo.py:52:async def list_watchlist_symbols(user_id: str) -> list[str]:
+app/db/repos/watchlist_postgres_repo.py:53:    default_list = await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:60:                FROM watchlist_items
+app/db/repos/watchlist_postgres_repo.py:72:async def add_watchlist_symbol(user_id: str, symbol: str) -> None:
+app/db/repos/watchlist_postgres_repo.py:77:    default_list = await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:83:                INSERT INTO watchlist_items (list_id, symbol, sort_order)
+app/db/repos/watchlist_postgres_repo.py:93:async def remove_watchlist_symbol(user_id: str, symbol: str) -> None:
+app/db/repos/watchlist_postgres_repo.py:98:    default_list = await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:104:                DELETE FROM watchlist_items
+app/db/repos/watchlist_postgres_repo.py:114:async def is_symbol_in_watchlist(user_id: str, symbol: str) -> bool:
+app/db/repos/watchlist_postgres_repo.py:119:    default_list = await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:126:                FROM watchlist_items
+app/db/repos/watchlist_postgres_repo.py:139:async def list_watchlist_lists(user_id: str) -> list[dict[str, Any]]:
+app/db/repos/watchlist_postgres_repo.py:140:    await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:155:                FROM watchlist_lists wl
+app/db/repos/watchlist_postgres_repo.py:156:                LEFT JOIN watchlist_items wi
+app/db/repos/watchlist_postgres_repo.py:169:async def get_watchlist_list_count(user_id: str) -> int:
+app/db/repos/watchlist_postgres_repo.py:175:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:185:async def create_watchlist_list(user_id: str, name: str) -> dict[str, Any]:
+app/db/repos/watchlist_postgres_repo.py:188:        raise ValueError("Tên watchlist không được để trống")
+app/db/repos/watchlist_postgres_repo.py:190:    await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:192:    count = await get_watchlist_list_count(user_id)
+app/db/repos/watchlist_postgres_repo.py:194:        raise ValueError(f"Mỗi tài khoản chỉ được tạo tối đa {MAX_WATCHLISTS_PER_USER} watchlist")
+app/db/repos/watchlist_postgres_repo.py:200:                INSERT INTO watchlist_lists (user_id, name, is_default, sort_order)
+app/db/repos/watchlist_postgres_repo.py:218:async def update_watchlist_list(
+app/db/repos/watchlist_postgres_repo.py:227:        raise ValueError("Tên watchlist không được để trống")
+app/db/repos/watchlist_postgres_repo.py:234:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:245:            raise ValueError("Không tìm thấy watchlist")
+app/db/repos/watchlist_postgres_repo.py:251:                    UPDATE watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:263:                UPDATE watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:284:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:299:async def delete_watchlist_list(user_id: str, list_id: str) -> dict[str, Any]:
+app/db/repos/watchlist_postgres_repo.py:300:    await ensure_default_watchlist(user_id)
+app/db/repos/watchlist_postgres_repo.py:307:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:316:            raise ValueError("Không thể xóa watchlist cuối cùng")
+app/db/repos/watchlist_postgres_repo.py:322:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:333:            raise ValueError("Không tìm thấy watchlist")
+app/db/repos/watchlist_postgres_repo.py:340:                DELETE FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:353:                    FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:367:                        UPDATE watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:385:async def list_symbols_for_watchlist_list(user_id: str, list_id: str) -> list[str]:
+app/db/repos/watchlist_postgres_repo.py:391:                FROM watchlist_items wi
+app/db/repos/watchlist_postgres_repo.py:392:                JOIN watchlist_lists wl
+app/db/repos/watchlist_postgres_repo.py:407:async def add_symbol_to_watchlist_list(user_id: str, list_id: str, symbol: str) -> dict[str, Any]:
+app/db/repos/watchlist_postgres_repo.py:417:                FROM watchlist_lists
+app/db/repos/watchlist_postgres_repo.py:427:            raise ValueError("Không tìm thấy watchlist")
+app/db/repos/watchlist_postgres_repo.py:432:                INSERT INTO watchlist_items (list_id, symbol, sort_order)
+app/db/repos/watchlist_postgres_repo.py:446:        "in_watchlist": True,
+app/db/repos/watchlist_postgres_repo.py:450:async def remove_symbol_from_watchlist_list(
+app/db/repos/watchlist_postgres_repo.py:463:                DELETE FROM watchlist_items wi
+app/db/repos/watchlist_postgres_repo.py:464:                USING watchlist_lists wl
+app/db/repos/watchlist_postgres_repo.py:484:        "in_watchlist": False,
+app/db/repos/realtime_quote_overlay_repo.py:115:        "source": "realtime_overlay",
+app/db/repos/realtime_quote_overlay_repo.py:142:def apply_realtime_overlay_to_screener(rows: Iterable[tuple]) -> None:
+app/db/repos/realtime_quote_overlay_repo.py:163:            raise ValueError(f"screener overlay row length mismatch: expected 7, got {len(row)}")
+app/db/repos/realtime_quote_overlay_repo.py:185:    UPDATE screener_snapshot_latest
+app/db/repos/watchlist_notification_state_repo.py:6:def get_watchlist_notification_state(user_id: str, symbol: str) -> dict | None:
+app/db/repos/watchlist_notification_state_repo.py:28:                FROM watchlist_notification_state
+app/db/repos/watchlist_notification_state_repo.py:61:def upsert_watchlist_notification_state(
+app/db/repos/watchlist_notification_state_repo.py:83:                INSERT INTO watchlist_notification_state (
+app/db/repos/watchlist_notification_state_repo.py:148:def list_all_watchlist_users() -> list[str]:
+app/db/repos/watchlist_notification_state_repo.py:154:                FROM watchlist_lists wl
+app/db/repos/watchlist_notification_state_repo.py:155:                JOIN watchlist_items wi
+app/main.py:5:from app.api.v1.dashboard import router as dashboard_router
+app/main.py:7:from app.api.v1.screener import router as screener_router
+app/main.py:8:from app.api.v1.watchlists import router as watchlists_router
+app/main.py:10:from app.api.v1.notifications import router as notifications_router
+app/main.py:11:from app.api.v1.admin_notifications import router as admin_notifications_router
+app/main.py:12:from app.api.v1.realtime_ingest import router as realtime_ingest_router
+app/main.py:31:app.include_router(screener_router, prefix="/api/v1")
+app/main.py:32:app.include_router(watchlists_router, prefix="/api/v1")
+app/main.py:33:app.include_router(dashboard_router, prefix="/api/v1")
+app/main.py:35:app.include_router(notifications_router, prefix="/api/v1")
+app/main.py:36:app.include_router(admin_notifications_router, prefix="/api/v1")
+app/main.py:37:app.include_router(realtime_ingest_router, prefix="/api/v1")
+scripts/build_screener_snapshot.py:11:from app.db.repos.screener_snapshot_repo import upsert_screener_rows
+scripts/build_screener_snapshot.py:699:    upsert_screener_rows(rows)
+scripts/dev_worker_runner.py:122:    parser.add_argument("--quote-watchlist-interval", type=int, default=10)
+scripts/dev_worker_runner.py:123:    parser.add_argument("--signal-watchlist-interval", type=int, default=60)
+scripts/dev_worker_runner.py:136:    parser.add_argument("--disable-watchlist-quote", action="store_true")
+scripts/dev_worker_runner.py:137:    parser.add_argument("--disable-watchlist-signal", action="store_true")
+scripts/dev_worker_runner.py:149:    if not args.disable_watchlist_quote:
+scripts/dev_worker_runner.py:152:                name="watchlist quotes → Redis",
+scripts/dev_worker_runner.py:155:                    "scripts/sync_watchlist_quotes_to_redis.py",
+scripts/dev_worker_runner.py:161:                interval_seconds=args.quote_watchlist_interval,
+scripts/dev_worker_runner.py:166:    if not args.disable_watchlist_signal:
+scripts/dev_worker_runner.py:169:                name="watchlist signals → Redis",
+scripts/dev_worker_runner.py:172:                    "scripts/sync_watchlist_signals_to_redis.py",
+scripts/dev_worker_runner.py:182:                interval_seconds=args.signal_watchlist_interval,
+scripts/dev_worker_runner.py:246:                    "scripts/sync_dashboard_top_movers_to_redis.py",
+scripts/sql/export_dashboard_top_movers.sql:15:FROM screener_snapshot_latest s
+scripts/import_watchlists_duckdb_to_postgres.py:6:from app.db.repos.watchlist_postgres_repo import add_watchlist_symbol, ensure_default_watchlist
+scripts/import_watchlists_duckdb_to_postgres.py:9:def load_duckdb_watchlists() -> list[tuple[str, str]]:
+scripts/import_watchlists_duckdb_to_postgres.py:14:            FROM watchlists
+scripts/import_watchlists_duckdb_to_postgres.py:35:    rows = load_duckdb_watchlists()
+scripts/import_watchlists_duckdb_to_postgres.py:41:        await ensure_default_watchlist(user_id)
+scripts/import_watchlists_duckdb_to_postgres.py:42:        await add_watchlist_symbol(user_id, symbol)
+scripts/sync_market_notifications.py:3:from app.services.market_notification_service import process_market_notifications
+scripts/sync_market_notifications.py:7:    result = process_market_notifications()
+scripts/import_watchlists_from_duckdb_to_json.py:12:    out_path = Path(settings.duckdb_path).parent / "watchlists.local.json"
+scripts/import_watchlists_from_duckdb_to_json.py:26:            FROM watchlists
+scripts/run_app_realtime_stream.py:12:from app.services.realtime_stream_db_processor import AppDBProcessor
+scripts/run_app_realtime_stream.py:22:logger = logging.getLogger("datcapital.realtime_stream")
+scripts/run_app_realtime_stream.py:47:    Path("data/realtime").mkdir(parents=True, exist_ok=True)
+scripts/run_app_realtime_stream.py:82:        logger.info("Starting DatCapital realtime stream...")
+scripts/sync_industry_insight.py:11:CACHE_KEY = "dc:insights:market_insight"
+scripts/sync_industry_insight.py:68:def _normalize_screener_df(df: pd.DataFrame) -> pd.DataFrame:
+scripts/sync_industry_insight.py:213:    screener_df = ins.screener().filter()
+scripts/sync_industry_insight.py:214:    screener_norm = _normalize_screener_df(screener_df)
+scripts/sync_industry_insight.py:220:    if not screener_norm.empty:
+scripts/sync_industry_insight.py:221:        advancers = int((screener_norm["change_pct"] > 0).sum())
+scripts/sync_industry_insight.py:222:        decliners = int((screener_norm["change_pct"] < 0).sum())
+scripts/sync_industry_insight.py:224:            screener_norm["change_pct"].isna().sum() +
+scripts/sync_industry_insight.py:225:            (screener_norm["change_pct"] == 0).sum()
+scripts/sync_industry_insight.py:269:        "top_industries": _build_industry_leaders(screener_norm, positive=True, limit_industries=4),
+scripts/sync_industry_insight.py:270:        "weak_industries": _build_industry_leaders(screener_norm, positive=False, limit_industries=4),
+scripts/sync_insights_rankings.py:8:from app.db.repos.live_quote_repo import set_live_ranking
+scripts/sync_insights_rankings.py:14:# Luu them cac key phu de frontend/dashboard co the dung chung
+scripts/cleanup_notifications.py:3:from app.db.repos.notification_repo import delete_notifications_older_than_days
+scripts/cleanup_notifications.py:7:    deleted = delete_notifications_older_than_days(1)
+scripts/sync_market_indices_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_index
+scripts/import_screener_snapshot_duckdb_to_postgres.py:243:            WHERE table_name = 'screener_snapshot_latest'
+scripts/import_screener_snapshot_duckdb_to_postgres.py:256:            WHERE table_name = 'screener_snapshot_latest'
+scripts/import_screener_snapshot_duckdb_to_postgres.py:268:        raise RuntimeError("DuckDB screener_snapshot_latest missing symbol column")
+scripts/import_screener_snapshot_duckdb_to_postgres.py:272:        FROM screener_snapshot_latest
+scripts/import_screener_snapshot_duckdb_to_postgres.py:328:        INSERT INTO screener_snapshot_latest (
+scripts/import_screener_snapshot_duckdb_to_postgres.py:353:        print("DuckDB table screener_snapshot_latest not found")
+scripts/sync_all_market_quotes_to_redis.py:12:from app.db.repos.live_quote_repo import set_live_quote
+scripts/sync_watchlist_signals_to_redis.py:9:from app.db.repos.live_signal_repo import set_live_signal
+scripts/sync_watchlist_signals_to_redis.py:10:from app.db.repos.watchlist_postgres_repo import list_watchlist_symbols
+scripts/sync_watchlist_signals_to_redis.py:73:    # Badge trạng thái trong dashboard:
+scripts/sync_watchlist_signals_to_redis.py:150:        symbols = await list_watchlist_symbols(user_id)
+scripts/publish_live_quotes.py:9:from app.db.repos.live_quote_repo import set_live_index, set_live_quote
+scripts/sync_watchlist_quotes_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_quote
+scripts/sync_watchlist_quotes_to_redis.py:11:from app.db.repos.watchlist_postgres_repo import list_watchlist_symbols
+scripts/sync_watchlist_quotes_to_redis.py:159:    symbols = await list_watchlist_symbols(user_id)
+scripts/sync_hot_signals.py:11:from scripts.build_screener_snapshot import (
+scripts/sync_hot_signals.py:78:                FROM watchlist_items wi
+scripts/sync_hot_signals.py:79:                JOIN watchlist_lists wl
+scripts/sync_hot_signals.py:85:            watchlist_rows = cur.fetchall()
+scripts/sync_hot_signals.py:106:                    FROM screener_snapshot_latest
+scripts/sync_hot_signals.py:129:    add_rows(watchlist_rows)
+scripts/sync_hot_signals.py:376:def _apply_signal_overlay_to_screener(payloads: list[dict]) -> None:
+scripts/sync_hot_signals.py:381:    UPDATE screener_snapshot_latest
+scripts/sync_hot_signals.py:468:    _apply_signal_overlay_to_screener(payloads)
+scripts/import_articles_duckdb_to_postgres.py:14:    "dashboard_news_cache",
+scripts/clear_all_notifications.py:8:        notifications_deleted = con.execute(
+scripts/clear_all_notifications.py:9:            "DELETE FROM notifications RETURNING 1"
+scripts/clear_all_notifications.py:12:        watchlist_state_deleted = con.execute(
+scripts/clear_all_notifications.py:13:            "DELETE FROM watchlist_notification_state RETURNING 1"
+scripts/clear_all_notifications.py:17:            "DELETE FROM market_notification_state RETURNING 1"
+scripts/clear_all_notifications.py:25:            "notifications_deleted": len(notifications_deleted),
+scripts/clear_all_notifications.py:26:            "watchlist_notification_state_deleted": len(watchlist_state_deleted),
+scripts/clear_all_notifications.py:27:            "market_notification_state_deleted": len(market_state_deleted),
+scripts/import_recent_articles_cache_service_to_postgres.py:7:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+scripts/build_live_rankings.py:8:from app.db.repos.live_quote_repo import get_many_live_quotes, set_live_ranking
+scripts/build_live_rankings.py:66:            FROM screener_snapshot_latest
+scripts/sync_account_expiry_notifications.py:8:from app.services.notification_service import (
+scripts/sync_account_expiry_notifications.py:9:    create_account_expiry_notification_if_needed,
+scripts/sync_account_expiry_notifications.py:41:          ok = create_account_expiry_notification_if_needed(
+scripts/sync_watchlist_notifications.py:3:from app.services.watchlist_notification_service import (
+scripts/sync_watchlist_notifications.py:4:    process_watchlist_notifications_for_all_users,
+scripts/sync_watchlist_notifications.py:9:    result = process_watchlist_notifications_for_all_users()
+scripts/build_dashboard_top_movers_snapshot.py:98:        FROM screener_snapshot_latest s
+scripts/build_dashboard_top_movers_snapshot.py:177:    output_path = snapshot_dir / "dashboard_top_movers.json"
+scripts/sync_all_market_signals_to_redis.py:16:from app.db.repos.live_signal_repo import set_live_signal
+scripts/sync_dashboard_top_movers_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_ranking

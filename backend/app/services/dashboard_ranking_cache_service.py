@@ -1,247 +1,211 @@
 from __future__ import annotations
 
-import math
+import json
+import os
+import time
 from typing import Any
 
-from app.db.postgres_sync import get_postgres_connection
-from app.db.repos.live_quote_repo import get_many_live_quotes
+import pandas as pd
+import redis
+from vnstock_data import Insights
 
 
-def _is_nullish(value: Any) -> bool:
-    if value is None:
-        return True
+CACHE_TTL_SECONDS = int(os.getenv("DASHBOARD_TOP_MOVERS_CACHE_TTL", "30"))
 
-    try:
-        return bool(math.isnan(value))
-    except Exception:
-        return False
+
+def _redis_client() -> redis.Redis:
+    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+    return redis.Redis.from_url(redis_url, decode_responses=True)
 
 
 def _safe_float(value: Any) -> float | None:
-    if _is_nullish(value):
-        return None
-
     try:
+        if value is None:
+            return None
         return float(value)
     except Exception:
         return None
 
 
 def _safe_int(value: Any) -> int | None:
-    if _is_nullish(value):
-        return None
-
     try:
+        if value is None:
+            return None
         return int(float(value))
     except Exception:
         return None
 
 
-def _safe_text(value: Any) -> str | None:
-    if _is_nullish(value):
+def _symbol(value: Any) -> str | None:
+    if value is None:
         return None
-
-    text = str(value).strip()
+    text = str(value).strip().upper()
     return text or None
 
 
-def _normalize_index(index: str | None) -> str:
-    if not index:
-        return "VNINDEX"
-
-    upper = str(index).upper().strip()
-
-    if upper == "HNX":
-        return "HNXINDEX"
-
-    if upper == "UPCOM":
-        return "UPCOMINDEX"
-
-    return upper
+def _read_quote(symbol: str) -> dict[str, Any]:
+    try:
+        raw = _redis_client().get(f"dc:quote:{symbol}")
+        if not raw:
+            return {}
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
 
 
-def _build_exchange_filter(market_index: str) -> str:
-    upper = market_index.upper()
+def _normalize_price(value: Any) -> float | None:
+    number = _safe_float(value)
+    if number is None:
+        return None
 
-    if upper in {"VNINDEX", "VN30", "VN30INDEX"}:
-        return "AND UPPER(COALESCE(s.exchange, '')) IN ('HSX', 'HOSE')"
+    if abs(number) >= 1000:
+        number = number / 1000.0
 
-    if upper in {"HNX", "HNXINDEX"}:
-        return "AND UPPER(COALESCE(s.exchange, '')) = 'HNX'"
-
-    if upper in {"UPCOM", "UPCOMINDEX"}:
-        return "AND UPPER(COALESCE(s.exchange, '')) = 'UPCOM'"
-
-    return ""
+    return round(number, 4)
 
 
-def _load_snapshot_rows(market_index: str) -> list[dict]:
-    exchange_sql = _build_exchange_filter(market_index)
+def _df_to_items(df: pd.DataFrame | None, limit: int) -> list[dict[str, Any]]:
+    if df is None or getattr(df, "empty", True):
+        return []
 
-    sql = f"""
-        SELECT
-            s.symbol,
-            s.exchange,
-            s.price,
-            s.change_value AS change,
-            s.change_pct,
-            COALESCE(s.price, 0) * COALESCE(s.volume, 0) AS value,
-            s.volume,
-            s.industry,
-            s.snapshot_time AS last_updated
-        FROM screener_snapshot_latest s
-        WHERE UPPER(s.mode) = 'MID'
-          AND UPPER(s.timeframe) = 'D'
-          AND s.symbol IS NOT NULL
-          AND TRIM(s.symbol) <> ''
-          {exchange_sql}
-    """
+    items: list[dict[str, Any]] = []
 
-    with get_postgres_connection() as con:
-        with con.cursor() as cur:
-            cur.execute(sql)
-            rows = cur.fetchall()
+    for row in df.head(limit).to_dict("records"):
+        symbol = _symbol(row.get("symbol"))
+        if not symbol:
+            continue
 
-    return [dict(row) for row in rows]
+        quote = _read_quote(symbol)
 
+        vn_price = _normalize_price(row.get("last_price"))
+        quote_price = _safe_float(quote.get("last_price") or quote.get("price"))
+        price = quote_price if quote_price is not None else vn_price
 
-def _apply_quote_overlay(rows: list[dict]) -> list[dict]:
-    symbols = [
-        str(row.get("symbol") or "").strip().upper()
-        for row in rows
-        if row.get("symbol")
-    ]
+        reference_price = _safe_float(quote.get("reference_price"))
 
-    quote_map = get_many_live_quotes(symbols)
+        change = _safe_float(row.get("price_change_1d"))
+        change_pct = _safe_float(row.get("price_change_pct_1d"))
 
-    out: list[dict] = []
+        # Nếu mã này cũng đang có DNSE realtime + giá tham chiếu thì ưu tiên tính lại realtime.
+        if price is not None and reference_price not in (None, 0):
+            change = price - reference_price
+            change_pct = change / reference_price * 100
 
-    for row in rows:
-        symbol = str(row.get("symbol") or "").strip().upper()
-        quote = quote_map.get(symbol) or {}
+        value = _safe_float(row.get("total_value"))
+        volume = _safe_int(quote.get("volume"))
 
-        price = _safe_float(quote.get("price") or quote.get("last_price"))
-        if price is None:
-            price = _safe_float(row.get("price"))
+        # Insights ranking không trả volume thực tế ở mọi bảng.
+        # Không tự suy ra volume = value / price vì đơn vị value của các nguồn có thể khác nhau.
+        # top_volume dùng bảng volume ranking của Vnstock, nếu có thiếu volume thì vẫn hiển thị theo danh sách ranking.
 
-        change = _safe_float(quote.get("change") or quote.get("change_value"))
-        if change is None:
-            change = _safe_float(row.get("change"))
-
-        change_pct = _safe_float(quote.get("change_pct"))
-        if change_pct is None:
-            change_pct = _safe_float(row.get("change_pct"))
-
-        volume = _safe_float(quote.get("volume") or quote.get("last_volume"))
-        if volume is None:
-            volume = _safe_float(row.get("volume"))
-
-        value = _safe_float(quote.get("value"))
-        if value is None:
-            value = (price or 0) * (volume or 0)
-
-        out.append(
+        items.append(
             {
                 "symbol": symbol,
-                "exchange": _safe_text(quote.get("exchange")) or _safe_text(row.get("exchange")),
+                "company_name": quote.get("company_name"),
+                "industry": quote.get("industry"),
+                "exchange": row.get("exchange") or quote.get("exchange"),
                 "price": price,
+                "last_price": price,
+                "reference_price": reference_price,
                 "change": change,
+                "change_value": change,
                 "change_pct": change_pct,
-                "value": value,
                 "volume": volume,
-                "industry": _safe_text(row.get("industry")),
-                "last_updated": _safe_text(quote.get("snapshot_time") or quote.get("updated_at") or row.get("last_updated")),
+                "value": value,
+                "total_value": value,
+                "avg_volume_20d": _safe_float(row.get("avg_volume_20d")),
+                "volume_spike_20d_pct": _safe_float(row.get("volume_spike_20d_pct")),
+                "last_updated": row.get("last_updated"),
+                "snapshot_time": quote.get("snapshot_time") or row.get("last_updated"),
+                "source": "vnstock_data.Insights.ranking",
+                "quote_source": quote.get("source"),
             }
         )
 
-    return out
+    return items
 
 
-def _row_to_item(row: dict) -> dict:
-    return {
-        "symbol": _safe_text(row.get("symbol")),
-        "exchange": _safe_text(row.get("exchange")),
-        "price": _safe_float(row.get("price")),
-        "change": _safe_float(row.get("change")),
-        "change_pct": _safe_float(row.get("change_pct")),
-        "value": _safe_float(row.get("value")),
-        "volume": _safe_int(row.get("volume")),
-        "industry": _safe_text(row.get("industry")),
-        "last_updated": _safe_text(row.get("last_updated")),
+def _cache_get(key: str) -> dict[str, Any] | None:
+    try:
+        raw = _redis_client().get(key)
+        if not raw:
+            return None
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
+
+
+def _cache_set(key: str, payload: dict[str, Any]) -> None:
+    try:
+        _redis_client().setex(
+            key,
+            CACHE_TTL_SECONDS,
+            json.dumps(payload, ensure_ascii=False, default=str),
+        )
+    except Exception:
+        pass
+
+
+def get_top_movers_from_cache(index: str = "VNINDEX", limit: int = 8) -> dict[str, Any]:
+    clean_index = str(index or "VNINDEX").strip().upper()
+    clean_limit = max(1, int(limit or 8))
+
+    cache_key = f"dc:dashboard:top_movers:{clean_index}:{clean_limit}"
+    cached = _cache_get(cache_key)
+    if cached:
+        return cached
+
+    started = time.perf_counter()
+    ins = Insights()
+    ranking = ins.ranking()
+
+    errors: dict[str, str] = {}
+
+    try:
+        gainers_df = ranking.gainer(index=clean_index, limit=clean_limit)
+    except Exception as exc:
+        gainers_df = None
+        errors["gainer"] = repr(exc)
+
+    try:
+        losers_df = ranking.loser(index=clean_index, limit=clean_limit)
+    except Exception as exc:
+        losers_df = None
+        errors["loser"] = repr(exc)
+
+    try:
+        value_df = ranking.value(index=clean_index, limit=clean_limit)
+    except Exception as exc:
+        value_df = None
+        errors["value"] = repr(exc)
+
+    try:
+        volume_df = ranking.volume(index=clean_index, limit=clean_limit)
+    except Exception as exc:
+        volume_df = None
+        errors["volume"] = repr(exc)
+
+    payload = {
+        "index": clean_index,
+        "limit": clean_limit,
+        "gainers": _df_to_items(gainers_df, clean_limit),
+        "losers": _df_to_items(losers_df, clean_limit),
+        "top_value": _df_to_items(value_df, clean_limit),
+        "top_volume": _df_to_items(volume_df, clean_limit),
+        "source": "vnstock_data.Insights.ranking",
+        "elapsed_ms": round((time.perf_counter() - started) * 1000, 1),
+        "errors": errors,
     }
 
-
-def _rows_to_items(rows: list[dict]) -> list[dict]:
-    return [_row_to_item(row) for row in rows]
-
-
-def _sort_float(row: dict, key: str, default: float = 0) -> float:
-    value = _safe_float(row.get(key))
-    return default if value is None else value
+    _cache_set(cache_key, payload)
+    return payload
 
 
-def _sort_int(row: dict, key: str, default: int = 0) -> int:
-    value = _safe_int(row.get(key))
-    return default if value is None else value
+def get_top_movers(index: str = "VNINDEX", limit: int = 8) -> dict[str, Any]:
+    return get_top_movers_from_cache(index=index, limit=limit)
 
 
-def get_top_movers_from_cache(index: str | None = None, limit: int = 8) -> dict:
-    market_index = _normalize_index(index)
-    rows = _apply_quote_overlay(_load_snapshot_rows(market_index))
-
-    safe_limit = max(1, int(limit or 8))
-
-    if not rows:
-        return {
-            "index": market_index,
-            "limit": safe_limit,
-            "gainers": [],
-            "losers": [],
-            "top_value": [],
-            "top_volume": [],
-        }
-
-    gainers = sorted(
-        rows,
-        key=lambda row: (
-            -_sort_float(row, "change_pct"),
-            -_sort_int(row, "volume"),
-            _safe_text(row.get("symbol")) or "",
-        ),
-    )[:safe_limit]
-
-    losers = sorted(
-        rows,
-        key=lambda row: (
-            _sort_float(row, "change_pct"),
-            -_sort_int(row, "volume"),
-            _safe_text(row.get("symbol")) or "",
-        ),
-    )[:safe_limit]
-
-    top_value = sorted(
-        rows,
-        key=lambda row: (
-            -_sort_float(row, "value"),
-            -_sort_float(row, "change_pct"),
-            _safe_text(row.get("symbol")) or "",
-        ),
-    )[:safe_limit]
-
-    top_volume = sorted(
-        rows,
-        key=lambda row: (
-            -_sort_int(row, "volume"),
-            -_sort_float(row, "change_pct"),
-            _safe_text(row.get("symbol")) or "",
-        ),
-    )[:safe_limit]
-
-    return {
-        "index": market_index,
-        "limit": safe_limit,
-        "gainers": _rows_to_items(gainers),
-        "losers": _rows_to_items(losers),
-        "top_value": _rows_to_items(top_value),
-        "top_volume": _rows_to_items(top_volume),
-    }
+def get_dashboard_top_movers(index: str = "VNINDEX", limit: int = 8) -> dict[str, Any]:
+    return get_top_movers_from_cache(index=index, limit=limit)

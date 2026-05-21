@@ -19,10 +19,12 @@ def get_watchlist_notification_state(user_id: str, symbol: str) -> dict | None:
                     last_target1,
                     last_target2,
                     last_target3,
+                    last_target4,
                     last_stop_loss,
                     target1_notified,
                     target2_notified,
                     target3_notified,
+                    target4_notified,
                     stop_loss_notified,
                     updated_at
                 FROM watchlist_notification_state
@@ -49,10 +51,12 @@ def get_watchlist_notification_state(user_id: str, symbol: str) -> dict | None:
         "last_target1": row["last_target1"],
         "last_target2": row["last_target2"],
         "last_target3": row["last_target3"],
+        "last_target4": row["last_target4"],
         "last_stop_loss": row["last_stop_loss"],
         "target1_notified": bool(row["target1_notified"]),
         "target2_notified": bool(row["target2_notified"]),
         "target3_notified": bool(row["target3_notified"]),
+        "target4_notified": bool(row["target4_notified"]),
         "stop_loss_notified": bool(row["stop_loss_notified"]),
         "updated_at": row["updated_at"].isoformat() if row["updated_at"] is not None else None,
     }
@@ -68,10 +72,12 @@ def upsert_watchlist_notification_state(
     last_target1: float | None,
     last_target2: float | None,
     last_target3: float | None,
+    last_target4: float | None = None,
     last_stop_loss: float | None,
     target1_notified: bool,
     target2_notified: bool,
     target3_notified: bool,
+    target4_notified: bool = False,
     stop_loss_notified: bool,
 ) -> None:
     clean_symbol = str(symbol or "").strip().upper()
@@ -89,10 +95,12 @@ def upsert_watchlist_notification_state(
                     last_target1,
                     last_target2,
                     last_target3,
+                    last_target4,
                     last_stop_loss,
                     target1_notified,
                     target2_notified,
                     target3_notified,
+                    target4_notified,
                     stop_loss_notified,
                     updated_at
                 )
@@ -105,10 +113,12 @@ def upsert_watchlist_notification_state(
                     %(last_target1)s,
                     %(last_target2)s,
                     %(last_target3)s,
+                    %(last_target4)s,
                     %(last_stop_loss)s,
                     %(target1_notified)s,
                     %(target2_notified)s,
                     %(target3_notified)s,
+                    %(target4_notified)s,
                     %(stop_loss_notified)s,
                     now()
                 )
@@ -119,10 +129,12 @@ def upsert_watchlist_notification_state(
                     last_target1 = EXCLUDED.last_target1,
                     last_target2 = EXCLUDED.last_target2,
                     last_target3 = EXCLUDED.last_target3,
+                    last_target4 = EXCLUDED.last_target4,
                     last_stop_loss = EXCLUDED.last_stop_loss,
                     target1_notified = EXCLUDED.target1_notified,
                     target2_notified = EXCLUDED.target2_notified,
                     target3_notified = EXCLUDED.target3_notified,
+                    target4_notified = EXCLUDED.target4_notified,
                     stop_loss_notified = EXCLUDED.stop_loss_notified,
                     updated_at = now()
                 """,
@@ -135,10 +147,12 @@ def upsert_watchlist_notification_state(
                     "last_target1": last_target1,
                     "last_target2": last_target2,
                     "last_target3": last_target3,
+                    "last_target4": last_target4,
                     "last_stop_loss": last_stop_loss,
                     "target1_notified": bool(target1_notified),
                     "target2_notified": bool(target2_notified),
                     "target3_notified": bool(target3_notified),
+                    "target4_notified": bool(target4_notified),
                     "stop_loss_notified": bool(stop_loss_notified),
                 },
             )

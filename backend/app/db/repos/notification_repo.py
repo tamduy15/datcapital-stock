@@ -261,3 +261,80 @@ def delete_notifications_older_than_days(days: int = 1) -> int:
         con.commit()
 
     return int(deleted or 0)
+
+def cleanup_runtime_notifications(
+    *,
+    runtime_days: int = 7,
+    read_days: int = 3,
+    keep_latest_per_user: int = 200,
+) -> dict:
+    safe_runtime_days = max(1, int(runtime_days or 7))
+    safe_read_days = max(1, int(read_days or 3))
+    safe_keep_latest = max(50, int(keep_latest_per_user or 200))
+
+    runtime_types = (
+        "signal",
+        "watchlist_signal",
+        "watchlist_target",
+        "watchlist_risk",
+        "market_index",
+        "market_breadth",
+        "market_industry",
+        "market_money_flow",
+    )
+
+    with get_postgres_connection() as con:
+        with con.cursor() as cur:
+            # 1. Xóa runtime notifications đã đọc sau read_days.
+            cur.execute(
+                """
+                DELETE FROM notifications
+                WHERE is_read = TRUE
+                  AND type = ANY(%(types)s)
+                  AND created_at < (now() - (%(days)s || ' days')::interval)
+                """,
+                {"types": list(runtime_types), "days": safe_read_days},
+            )
+            deleted_read = int(cur.rowcount or 0)
+
+            # 2. Xóa runtime notifications quá cũ dù chưa đọc.
+            cur.execute(
+                """
+                DELETE FROM notifications
+                WHERE type = ANY(%(types)s)
+                  AND created_at < (now() - (%(days)s || ' days')::interval)
+                """,
+                {"types": list(runtime_types), "days": safe_runtime_days},
+            )
+            deleted_old = int(cur.rowcount or 0)
+
+            # 3. Giữ tối đa N notification mới nhất mỗi user cho runtime types.
+            cur.execute(
+                """
+                WITH ranked AS (
+                    SELECT
+                        id,
+                        ROW_NUMBER() OVER (
+                            PARTITION BY user_id
+                            ORDER BY created_at DESC
+                        ) AS rn
+                    FROM notifications
+                    WHERE type = ANY(%(types)s)
+                )
+                DELETE FROM notifications n
+                USING ranked r
+                WHERE n.id = r.id
+                  AND r.rn > %(keep_latest)s
+                """,
+                {"types": list(runtime_types), "keep_latest": safe_keep_latest},
+            )
+            deleted_overflow = int(cur.rowcount or 0)
+
+        con.commit()
+
+    return {
+        "deleted_read": deleted_read,
+        "deleted_old": deleted_old,
+        "deleted_overflow": deleted_overflow,
+        "deleted_total": deleted_read + deleted_old + deleted_overflow,
+    }

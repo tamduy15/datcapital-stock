@@ -1,0 +1,3259 @@
+
+====================================================================================================
+0. AUDIT META
+====================================================================================================
+{
+  "time_utc": "2026-05-20T10:59:39.882255+00:00",
+  "root": "/home/datcap/projects/datcapital-stock/backend",
+  "python": "3.11.15 (main, May  4 2026, 21:12:26) [Clang 22.1.3 ]",
+  "APP_ENV": "dev",
+  "REDIS_URL": null
+}
+
+====================================================================================================
+1. GIT / PROCESS / PORTS
+====================================================================================================
+$ git rev-parse --show-toplevel || true
+/home/datcap/projects/datcapital-stock
+[exit=0]
+$ git status --short || true
+M app/api/v1/dashboard.py
+ M app/api/v1/screener.py
+ M app/api/v1/stocks.py
+ M app/db/repos/live_quote_repo.py
+ M app/db/repos/live_signal_repo.py
+ M app/main.py
+ M app/services/dashboard_ranking_cache_service.py
+ M app/services/dashboard_watchlist_service.py
+ M app/services/live_market_insight_service.py
+ M app/services/market_insight_service.py
+ M app/services/notification_service.py
+ M app/services/realtime_market_ingest_service.py
+ M app/services/realtime_stream_db_processor.py
+ M app/services/screener_service.py
+ M app/services/stock_chart_service.py
+ M app/services/stock_search_service.py
+ M app/services/watchlist_notification_service.py
+ M market_data.log
+ M scripts/run_app_realtime_stream.py
+ M scripts/sync_all_market_signals_to_redis.py
+ M temp_articles.csv
+?? ../audit_ingest_flow.txt
+?? ../audit_vnstock_official/
+?? ../audit_wss_shape.tar.gz
+?? ../audit_wss_shape/
+?? --host
+?? --log-level
+?? --port
+?? app/api/v1/live_ohlc.py
+?? app/api/v1/market_insight.py
+?? app/api/v1/ws.py
+?? app/services/dashboard_realtime_signal_service.py
+?? app/services/dashboard_watchlist_service.py.bak.20260514_055556
+?? app/services/dnse_market_normalizer.py
+?? app/services/market_data/
+?? app/services/realtime_signal_view_service.py
+?? app/services/stock_chart_cache_service.py
+?? app/services/stock_chart_db_service.py
+?? app/services/stock_chart_runtime_service.py
+?? app/services/stock_detail_cache_service.py
+?? app/utils/
+?? data/backups/
+?? datcap_runtime_audit_20260520_105939.txt
+?? scripts/audit_company_metadata.py
+?? scripts/audit_foundation_readiness.py
+?? scripts/audit_ohlc_db.py
+?? scripts/audit_screener_technical_snapshot.py
+?? scripts/audit_symbol_static_data.py
+?? scripts/backfill_market_quote_from_ohlc_latest.py
+?? scripts/backfill_market_signal_bars_from_chart.py
+?? scripts/build_realtime_universe.py
+?? scripts/build_screener_signal_snapshot.py
+?? scripts/build_screener_technical_snapshot_from_ohlc.py
+?? scripts/debug_vnstock_market_coverage.py
+?? scripts/ensure_company_detail_cache_schema.py
+?? scripts/ensure_market_index_intraday_schema.py
+?? scripts/ensure_market_index_ohlc_intraday_schema.py
+?? scripts/ensure_market_index_schema.py
+?? scripts/ensure_market_quote_schema.py
+?? scripts/ensure_signal_runtime_schema.py
+?? scripts/ensure_static_company_schema.py
+?? scripts/fix_company_detail_cache_constraints.py
+?? scripts/ingest_realtime_overlay_to_db.py
+?? scripts/local_runtime/
+?? scripts/migrations/
+?? scripts/prewarm_stock_page_cache.py
+?? scripts/probe_dnse_market_ws.py
+?? scripts/probe_vnstock_ohlc_source.py
+?? scripts/probe_vnstock_stream_events.py
+?? scripts/probe_vnstock_stream_payload.py
+?? scripts/rebuild_company_master_from_vnstock_reference.py
+?? scripts/repair_company_metadata_from_vnstock.py
+?? scripts/repair_foundation_cache_from_vnstock_redis.py
+?? scripts/repair_screener_exchange_from_vnstock.py
+?? scripts/resample_ohlc_weekly_monthly_from_daily.py
+?? scripts/run_dnse_index_stream.py
+?? scripts/run_dnse_market_stream.py
+?? scripts/run_dnse_market_stream_v2.py
+?? scripts/run_realtime_mid_d_signal_worker.py
+?? scripts/run_watchlist_notification_worker.py
+?? scripts/seed_dnse_reference_from_vnstock.py
+?? scripts/seed_index_open_from_vnstock.py
+?? scripts/seed_market_index_from_market_quote_breadth.py
+?? scripts/seed_market_quote_from_screener_snapshot.py
+?? scripts/seed_signal_runtime_from_snapshots.py
+?? scripts/snapshot_market_quotes_from_vnstock.py
+?? scripts/sync_company_detail_cache_from_vnstock.py
+?? scripts/sync_company_foundation_from_vnstock.py
+?? scripts/sync_dnse_redis_to_market_state_db.py
+?? scripts/sync_ohlc_history_to_db.py
+?? storage/
+?? ../external_dnse_openapi_sdk/
+?? ../vnstock_stream_probe_fpt_hpg_ssi.txt
+?? ../vnstock_stream_probe_index_recheck.txt
+?? ../vnstock_stream_probe_liquid_15.txt
+[exit=0]
+$ ps aux | grep -E 'uvicorn|run_dnse|realtime_mid|notification_worker|sync_dnse|market_stream' | grep -v grep || true
+datcap    6807 14.8  0.1  74864 42172 pts/9    S    07:49  28:06 python scripts/sync_dnse_redis_to_market_state_db.py --loop --interval 2
+datcap    6808 80.6  0.8 9391848 360064 pts/9  Rl   07:49 153:03 python scripts/run_realtime_mid_d_signal_worker.py --symbols-file storage/runtime/realtime_symbols.txt --interval 30 --ttl 300 --quiet
+datcap    8281  9.7  0.9 6579536 405640 pts/7  Sl+  10:47   1:11 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --log-level debug
+[exit=0]
+$ ss -ltnp | grep -E ':8000|:3000|:6379' || true
+LISTEN 0      2048         0.0.0.0:8000       0.0.0.0:*    users:(("python",pid=8281,fd=7))
+LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*                                    
+LISTEN 0      511            [::1]:6379          [::]:*
+[exit=0]
+
+====================================================================================================
+2. BACKEND ROUTERS / ROUTE REGISTRY
+====================================================================================================
+$ python - <<'PY2'
+from app.main import app
+for r in app.routes:
+    methods = ','.join(sorted(getattr(r, 'methods', []) or []))
+    path = getattr(r, 'path', '')
+    name = getattr(r, 'name', '')
+    if path.startswith('/api') or path in ['/openapi.json','/docs']:
+        print(f'{methods:20s} {path:70s} {name}')
+PY2
+✅ Authentication successful: Tâm Duy Nguyễn
+GET,HEAD             /openapi.json                                                          openapi
+GET,HEAD             /docs                                                                  swagger_ui_html
+GET                  /api/v1/admin/users                                                    list_admin_users
+POST                 /api/v1/admin/users                                                    create_admin_user
+PATCH                /api/v1/admin/users/{user_id}                                          update_admin_user
+POST                 /api/v1/admin/users/{user_id}/reset-password                           reset_admin_user_password
+POST                 /api/v1/admin/users/{user_id}/extend                                   extend_admin_user
+POST                 /api/v1/admin/users/{user_id}/toggle-active                            toggle_admin_user_active
+DELETE               /api/v1/admin/users/{user_id}                                          delete_admin_user
+POST                 /api/v1/auth/login                                                     auth_login
+GET                  /api/v1/auth/me                                                        auth_me
+POST                 /api/v1/auth/change-password                                           auth_change_password
+POST                 /api/v1/auth/logout                                                    auth_logout
+GET                  /api/v1/screener/meta                                                  screener_meta
+GET                  /api/v1/screener                                                       screener
+GET                  /api/v1/watchlists                                                     get_watchlists
+GET                  /api/v1/watchlists/lists                                               get_watchlist_lists
+POST                 /api/v1/watchlists/lists                                               create_watchlist_list
+PATCH                /api/v1/watchlists/lists/{list_id}                                     update_watchlist_list
+DELETE               /api/v1/watchlists/lists/{list_id}                                     delete_watchlist_list
+GET                  /api/v1/watchlists/lists/{list_id}/symbols                             get_watchlist_list_symbols
+POST                 /api/v1/watchlists/lists/{list_id}/symbols/{symbol}                    add_symbol_to_watchlist_list
+DELETE               /api/v1/watchlists/lists/{list_id}/symbols/{symbol}                    remove_symbol_from_watchlist_list
+GET                  /api/v1/watchlists/live                                                get_watchlists_live
+GET                  /api/v1/watchlists/{symbol}                                            get_watchlist_symbol_status
+POST                 /api/v1/watchlists/{symbol}                                            add_watchlist
+DELETE               /api/v1/watchlists/{symbol}                                            delete_watchlist
+GET                  /api/v1/dashboard/overview                                             dashboard_overview
+GET                  /api/v1/dashboard/realtime-signals                                     dashboard_realtime_signals
+GET                  /api/v1/dashboard/market-insight                                       dashboard_market_insight
+GET                  /api/v1/dashboard/top-movers                                           dashboard_top_movers
+GET                  /api/v1/dashboard/top-movers/live                                      dashboard_top_movers_live
+GET                  /api/v1/dashboard/news-events                                          dashboard_news_events
+GET                  /api/v1/dashboard/recent-articles                                      dashboard_recent_articles
+GET                  /api/v1/dashboard/watchlist                                            dashboard_watchlist
+GET                  /api/v1/stocks/search                                                  stock_search
+GET                  /api/v1/stocks/{symbol}/chart-db                                       stock_chart_db
+GET                  /api/v1/stocks/{symbol}                                                stock_detail
+GET                  /api/v1/stocks/{symbol}/chart                                          stock_chart
+GET                  /api/v1/stocks/{symbol}/analysis                                       stock_analysis
+GET                  /api/v1/notifications                                                  list_notifications
+GET                  /api/v1/notifications/unread-count                                     unread_count
+POST                 /api/v1/notifications/{notification_id}/read                           mark_read
+POST                 /api/v1/notifications/read-all                                         mark_all_read
+POST                 /api/v1/admin/notifications/send                                       send_notification
+GET                  /api/v1/admin/notifications/history                                    admin_notification_history
+POST                 /api/v1/realtime-ingest/webhook                                        realtime_webhook
+                     /api/v1/ws                                                             websocket_endpoint
+GET                  /api/v1/live-ohlc/{symbol}                                             get_live_ohlc
+GET                  /api/v1/market/breadth                                                 market_breadth
+GET                  /api/v1/market/industries                                              market_industries
+[stderr]
+📦 Vnstock 4.0.4 is available
+Current: 4.0.2 (Python 3.11 (venv))
+Update: /home/datcap/projects/datcapital-stock/backend/.venv/bin/python -m pip install vnstock --upgrade
+Release: https://vnstocks.com/docs/tai-lieu/lich-su-phien-ban
+📦 Vnii 0.2.1 (subscription)
+Current: 0.1.2 (Python 3.11 (venv))
+Update: /home/datcap/projects/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+📦 Vnstock Installer 3.1.2 (subscription)
+Current: 3.1.1 (Python 3.11 (venv))
+Update: /home/datcap/projects/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnstock-installer
+[exit=0]
+
+====================================================================================================
+3. STATIC CODE MAP: API/SERVICES DATA SOURCES
+====================================================================================================
+$ grep -RIn "get_dashboard_watchlist" app scripts --include='*.py' | head -80 || true
+app/services/dashboard_watchlist_quote_service.py:247:def get_dashboard_watchlist_from_market_quote(user_id: str) -> dict:
+app/services/watchlist_notification_service.py:10:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/services/watchlist_notification_service.py:297:        return asyncio.run(get_dashboard_watchlist(user_id=user_id))
+app/services/dashboard_watchlist_service.py:391:async def get_dashboard_watchlist(
+app/api/v1/watchlists.py:3:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/api/v1/watchlists.py:174:        return await get_dashboard_watchlist(user_id=user_id)
+app/api/v1/dashboard.py:9:from app.services.dashboard_watchlist_service import get_dashboard_watchlist
+app/api/v1/dashboard.py:206:        return await get_dashboard_watchlist(user_id=user_id)
+[exit=0]
+$ grep -RIn "get_many_realtime_signal_views" app scripts --include='*.py' | head -80 || true
+app/services/screener_service.py:10:    get_many_realtime_signal_views,
+app/services/screener_service.py:647:    signal_map = get_many_realtime_signal_views(symbols)
+app/services/realtime_signal_view_service.py:318:def get_many_realtime_signal_views(symbols: list[str]) -> dict[str, dict[str, Any]]:
+app/services/realtime_signal_view_service.py:422:    signal_map = get_many_realtime_signal_views(symbols)
+app/services/dashboard_watchlist_service.py:9:    get_many_realtime_signal_views,
+app/services/dashboard_watchlist_service.py:437:    signal_map = get_many_realtime_signal_views(clean_symbols)
+[exit=0]
+$ grep -RIn "get_many_live_signals" app scripts --include='*.py' | head -80 || true
+app/services/realtime_signal_view_service.py:6:from app.db.repos.live_signal_repo import get_live_signal, get_many_live_signals
+app/services/realtime_signal_view_service.py:330:    payloads = get_many_live_signals(
+app/services/live_watchlist_service.py:10:from app.db.repos.live_signal_repo import get_many_live_signals
+app/services/live_watchlist_service.py:201:    live_signal_map = get_many_live_signals(symbols, mode=mode, timeframe=timeframe)
+app/db/repos/live_signal_repo.py:63:def get_many_live_signals(
+[exit=0]
+$ grep -RIn "get_many_live_quotes" app scripts --include='*.py' | head -80 || true
+app/services/screener_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/screener_service.py:646:    quote_map = get_many_live_quotes(symbols)
+app/services/live_watchlist_service.py:9:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/live_watchlist_service.py:200:    live_quote_map = get_many_live_quotes(symbols)
+app/services/live_market_insight_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes, get_live_index
+app/services/live_market_insight_service.py:147:    quote_map = get_many_live_quotes(symbols)
+app/services/dashboard_watchlist_service.py:6:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_watchlist_service.py:436:    quote_map = get_many_live_quotes(clean_symbols)
+app/services/dashboard_market_cache_service.py:6:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_market_cache_service.py:74:    quote_map = get_many_live_quotes([source for source, _display in INDEX_SOURCES])
+app/db/repos/live_quote_repo.py:78:def get_many_live_quotes(symbols: list[str]) -> dict[str, dict[str, Any]]:
+scripts/build_live_rankings.py:8:from app.db.repos.live_quote_repo import get_many_live_quotes, set_live_ranking
+scripts/build_live_rankings.py:122:    live_map = get_many_live_quotes(symbols)
+[exit=0]
+$ grep -RIn "screener_snapshot_latest" app scripts --include='*.py' | head -80 || true
+app/services/screener_service.py:465:        FROM screener_snapshot_latest s
+app/services/screener_service.py:506:        FROM screener_snapshot_latest s
+app/services/screener_service.py:751:            "signal_source": "screener_snapshot_latest",
+app/services/realtime_market_ingest_service.py:238:    UPDATE screener_snapshot_latest
+app/services/realtime_market_ingest_service.py:270:        -> chỉ overlay các field giao dịch vào PostgreSQL screener_snapshot_latest.
+app/services/realtime_market_ingest_service.py:313:        "note": "DNSE chỉ overlay giá/volume/change vào screener_snapshot_latest; nền Vnstock/Datcap không bị replace.",
+app/services/realtime_stream_db_processor.py:373:                UPDATE screener_snapshot_latest
+app/services/realtime_webhook_ingest_service.py:121:                UPDATE screener_snapshot_latest
+app/services/hot_symbols_service.py:55:                    FROM screener_snapshot_latest
+app/services/market_insight_service.py:134:        LEFT JOIN screener_snapshot_latest s
+app/services/market_insight_service.py:513:        "source": "screener_snapshot_latest",
+app/services/market_insight_service.py:608:        "source": "screener_snapshot_latest",
+app/services/hot_universe_service.py:55:                    FROM screener_snapshot_latest
+app/services/live_watchlist_service.py:103:                FROM screener_snapshot_latest s
+app/services/dashboard_watchlist_service.py:82:      - screener_snapshot_latest: giá nền, ngành, sàn, signal, entry/target/stoploss.
+app/services/dashboard_watchlist_service.py:125:        FROM screener_snapshot_latest s
+app/services/dashboard_watchlist_service.py:315:        # Giá nền từ screener_snapshot_latest.
+app/services/dashboard_watchlist_service.py:341:        "signal_source": "screener_snapshot_latest",
+app/services/dashboard_watchlist_service.py:400:      PostgreSQL watchlist + screener_snapshot_latest + company_master.
+app/db/repos/screener_snapshot_repo.py:359:INSERT INTO screener_snapshot_latest (
+app/db/repos/realtime_quote_overlay_repo.py:185:    UPDATE screener_snapshot_latest
+scripts/seed_market_quote_from_screener_snapshot.py:66:                    'screener_snapshot_latest' AS quote_source,
+scripts/seed_market_quote_from_screener_snapshot.py:70:                FROM screener_snapshot_latest s
+scripts/repair_company_metadata_from_vnstock.py:349:                UPDATE screener_snapshot_latest s
+scripts/repair_company_metadata_from_vnstock.py:395:                FROM screener_snapshot_latest
+scripts/repair_company_metadata_from_vnstock.py:406:                FROM screener_snapshot_latest
+scripts/repair_company_metadata_from_vnstock.py:448:                FROM screener_snapshot_latest
+scripts/repair_company_metadata_from_vnstock.py:460:                FROM screener_snapshot_latest
+scripts/run_app_realtime_stream.py:165:    Lấy mã thanh khoản cao từ screener_snapshot_latest.
+scripts/run_app_realtime_stream.py:178:            FROM screener_snapshot_latest
+scripts/migrations/20260514_add_screener_technical_columns.py:7:ALTER TABLE public.screener_snapshot_latest
+scripts/build_realtime_universe.py:116:                FROM screener_snapshot_latest
+scripts/import_screener_snapshot_duckdb_to_postgres.py:243:            WHERE table_name = 'screener_snapshot_latest'
+scripts/import_screener_snapshot_duckdb_to_postgres.py:256:            WHERE table_name = 'screener_snapshot_latest'
+scripts/import_screener_snapshot_duckdb_to_postgres.py:268:        raise RuntimeError("DuckDB screener_snapshot_latest missing symbol column")
+scripts/import_screener_snapshot_duckdb_to_postgres.py:272:        FROM screener_snapshot_latest
+scripts/import_screener_snapshot_duckdb_to_postgres.py:328:        INSERT INTO screener_snapshot_latest (
+scripts/import_screener_snapshot_duckdb_to_postgres.py:353:        print("DuckDB table screener_snapshot_latest not found")
+scripts/audit_foundation_readiness.py:126:    _print_title("2. TECHNICAL SNAPSHOT: public.screener_snapshot_latest")
+scripts/audit_foundation_readiness.py:128:    if not table_exists("screener_snapshot_latest"):
+scripts/audit_foundation_readiness.py:129:        print({"ok": False, "error": "missing_table_screener_snapshot_latest"})
+scripts/audit_foundation_readiness.py:151:        if not column_exists("screener_snapshot_latest", col)
+scripts/audit_foundation_readiness.py:180:                FROM public.screener_snapshot_latest
+scripts/audit_foundation_readiness.py:190:    _print_title("3. SIGNAL SNAPSHOT: public.screener_snapshot_latest")
+scripts/audit_foundation_readiness.py:192:    if not table_exists("screener_snapshot_latest"):
+scripts/audit_foundation_readiness.py:193:        print({"ok": False, "error": "missing_table_screener_snapshot_latest"})
+scripts/audit_foundation_readiness.py:213:        if not column_exists("screener_snapshot_latest", col)
+scripts/audit_foundation_readiness.py:236:                FROM public.screener_snapshot_latest
+scripts/audit_foundation_readiness.py:254:        FROM public.screener_snapshot_latest
+scripts/audit_foundation_readiness.py:387:        FROM public.screener_snapshot_latest
+scripts/repair_foundation_cache_from_vnstock_redis.py:326:            for table in ["company_master", "screener_snapshot_latest"]:
+scripts/repair_foundation_cache_from_vnstock_redis.py:414:    table = "screener_snapshot_latest"
+scripts/repair_foundation_cache_from_vnstock_redis.py:450:        print({"screener_snapshot_latest": "skip", "reason": "missing symbol column"})
+scripts/sync_dnse_redis_to_market_state_db.py:55:    return source.startswith("vnstock_") or source in {"market_ohlc_bars_latest", "screener_snapshot_latest"}
+scripts/audit_symbol_static_data.py:82:            print_title("screener_snapshot_latest rows")
+scripts/audit_symbol_static_data.py:106:                FROM screener_snapshot_latest
+scripts/audit_symbol_static_data.py:133:                FROM screener_snapshot_latest s
+scripts/audit_symbol_static_data.py:156:            print_title("screener_snapshot_latest metadata coverage")
+scripts/audit_symbol_static_data.py:164:                FROM screener_snapshot_latest
+scripts/audit_symbol_static_data.py:188:                FROM screener_snapshot_latest s
+scripts/rebuild_company_master_from_vnstock_reference.py:316:                UPDATE screener_snapshot_latest s
+scripts/rebuild_company_master_from_vnstock_reference.py:373:                FROM screener_snapshot_latest
+scripts/rebuild_company_master_from_vnstock_reference.py:384:                FROM screener_snapshot_latest
+scripts/rebuild_company_master_from_vnstock_reference.py:410:                FROM screener_snapshot_latest
+scripts/audit_screener_technical_snapshot.py:45:                FROM public.screener_snapshot_latest
+scripts/audit_screener_technical_snapshot.py:62:                    FROM public.screener_snapshot_latest
+scripts/audit_screener_technical_snapshot.py:91:                FROM public.screener_snapshot_latest
+scripts/sync_hot_signals.py:106:                    FROM screener_snapshot_latest
+scripts/sync_hot_signals.py:381:    UPDATE screener_snapshot_latest
+scripts/build_screener_technical_snapshot_from_ohlc.py:354:        INSERT INTO public.screener_snapshot_latest (
+scripts/build_screener_technical_snapshot_from_ohlc.py:363:            FROM public.screener_snapshot_latest
+scripts/build_screener_technical_snapshot_from_ohlc.py:430:    Một số cột boolean trong screener_snapshot_latest đang NOT NULL.
+scripts/build_screener_technical_snapshot_from_ohlc.py:448:        UPDATE public.screener_snapshot_latest
+scripts/repair_screener_exchange_from_vnstock.py:145:                UPDATE screener_snapshot_latest s
+scripts/repair_screener_exchange_from_vnstock.py:160:                FROM screener_snapshot_latest s
+scripts/audit_company_metadata.py:6:TABLES = ["company_master", "screener_snapshot_latest"]
+scripts/audit_company_metadata.py:109:    print("JOIN AUDIT: screener_snapshot_latest + company_master")
+scripts/audit_company_metadata.py:112:    if not has_table(cur, "screener_snapshot_latest") or not has_table(cur, "company_master"):
+scripts/audit_company_metadata.py:126:        FROM public.screener_snapshot_latest s
+scripts/audit_company_metadata.py:139:        FROM public.screener_snapshot_latest s
+[exit=0]
+$ grep -RIn "dc:signal" app scripts --include='*.py' | head -80 || true
+app/services/dashboard_realtime_signal_service.py:33:    for key in r.scan_iter("dc:signal:*:mid:D", count=500):
+app/services/dashboard_watchlist_service.py:404:      dc:signal:* chỉ update signal/action/entry/target/stoploss.
+app/api/v1/ws.py:25:SIGNAL_KEY_PREFIX = "dc:signal:"
+app/db/repos/live_signal_repo.py:10:SIGNAL_KEY_PREFIX = "dc:signal"
+scripts/build_realtime_universe.py:201:        ("dc:signal:*", "dc:signal:"),
+scripts/repair_foundation_cache_from_vnstock_redis.py:266:    return read_json(client, f"dc:signal:{symbol}:{mode}:{timeframe}")
+[exit=0]
+$ grep -RIn "dc:quote" app scripts --include='*.py' | head -80 || true
+app/services/realtime_market_ingest_service.py:123:    - dc:snapshot:quote:* đã merge vào dc:quote:*
+app/services/realtime_market_ingest_service.py:140:    for key in client.scan_iter("dc:quote:*", count=500):
+app/services/realtime_market_ingest_service.py:269:      Redis dc:quote:{symbol}
+app/services/realtime_stream_db_processor.py:215:    return f"dc:quote:{str(symbol).upper().strip()}"
+app/services/dashboard_ranking_cache_service.py:48:        raw = _redis_client().get(f"dc:quote:{symbol}")
+app/services/market_data/dnse_current_candle_service.py:97:    Ưu tiên dc:quote:{symbol} vì quote DNSE thường có open/high/low/price/volume của ngày.
+app/services/market_data/dnse_current_candle_service.py:185:    1. dc:quote:{symbol} vì thường có daily open/high/low/last/volume.
+app/services/market_data/dnse_current_candle_service.py:193:    quote_payload = _get_json(f"dc:quote:{clean_symbol}")
+app/services/realtime_webhook_ingest_service.py:88:        f"dc:quote:{symbol}",
+app/services/realtime_webhook_ingest_service.py:101:        f"dc:quote:{symbol}",
+app/services/dashboard_watchlist_service.py:403:      dc:quote:* chỉ update price/change/change_pct/volume/snapshot_time.
+app/api/v1/ws.py:23:QUOTE_KEY_PREFIX = "dc:quote:"
+app/db/repos/live_quote_repo.py:8:QUOTE_KEY_PREFIX = "dc:quote:"
+app/db/repos/live_quote_repo.py:54:    1. dc:quote:{symbol}             realtime DNSE hoặc seed gần nhất
+app/db/repos/realtime_quote_overlay_repo.py:135:        pipe.setex(f"dc:quote:{symbol}", 300, json.dumps(payload, ensure_ascii=False))
+scripts/run_dnse_market_stream.py:274:        key = f"dc:quote:{symbol}"
+scripts/run_dnse_market_stream.py:322:        key = f"dc:quote:{symbol}"
+scripts/snapshot_market_quotes_from_vnstock.py:201:    quote_key = f"dc:quote:{symbol}"
+scripts/seed_dnse_reference_from_vnstock.py:207:            quote_key = f"dc:quote:{symbol}"
+scripts/build_realtime_universe.py:199:        ("dc:quote:*", "dc:quote:"),
+scripts/repair_foundation_cache_from_vnstock_redis.py:255:    live = read_json(client, f"dc:quote:{symbol}")
+scripts/sync_dnse_redis_to_market_state_db.py:503:            for key in r.scan_iter("dc:quote:*"):
+scripts/run_dnse_market_stream_v2.py:351:        return f"dc:quote:{symbol}"
+scripts/backfill_company_exchange_from_redis_quotes.py:31:    keys = list(client.scan_iter("dc:quote:*"))
+scripts/sync_all_market_signals_to_redis.py:457:    for key in client.scan_iter("dc:quote:*"):
+[exit=0]
+$ grep -RIn "dc:index" app scripts --include='*.py' | head -80 || true
+app/services/realtime_stream_db_processor.py:41:# Mapping đã đối chiếu bằng dc:index hiện hữu và dc:index_stream.
+app/services/realtime_stream_db_processor.py:221:    return f"dc:index:{clean}"
+app/services/realtime_stream_db_processor.py:226:    return f"dc:index_stream:{clean}"
+app/api/v1/ws.py:24:INDEX_KEY_PREFIX = "dc:index:"
+app/api/v1/dashboard.py:73:    - Trong phiên: dc:index:* do DNSE realtime cập nhật.
+app/api/v1/dashboard.py:140:    - Chỉ số: bổ sung từ get_live_index(), đã có fallback dc:index:* -> dc:snapshot:index:*.
+app/db/repos/live_quote_repo.py:11:INDEX_KEY_PREFIX = "dc:index:"
+app/db/repos/live_quote_repo.py:98:    1. dc:index:{symbol}             realtime DNSE + open seed
+scripts/run_dnse_market_stream.py:241:        key = f"dc:index:{symbol}"
+scripts/snapshot_market_quotes_from_vnstock.py:289:    index_key = f"dc:index:{redis_symbol}"
+scripts/sync_dnse_redis_to_market_state_db.py:495:            for key in r.scan_iter("dc:index:*"):
+scripts/run_dnse_market_stream_v2.py:354:        return f"dc:index:{symbol}"
+scripts/seed_index_open_from_vnstock.py:90:        key = f"dc:index:{redis_symbol}"
+scripts/run_dnse_index_stream.py:182:        redis_key = f"dc:index:{symbol}"
+[exit=0]
+$ grep -RIn "market_insight" app scripts --include='*.py' | head -80 || true
+app/services/market_notification_service.py:12:from app.services.market_insight_service import get_market_insight_payload
+app/services/market_notification_service.py:117:    insight = get_market_insight_payload()
+app/services/market_insight_service.py:1106:def get_market_insight_payload() -> dict[str, Any]:
+app/services/market_insight_service.py:1198:        "source": "market_insight_service",
+app/services/live_market_insight_service.py:125:async def get_live_market_insight_payload(limit_symbols: int | None = None) -> dict:
+app/api/v1/market_insight.py:5:from app.services.market_insight_service import (
+app/api/v1/dashboard.py:10:from app.services.market_insight_service import get_market_insight_payload
+app/api/v1/dashboard.py:102:def _build_market_insight_indices() -> list[dict]:
+app/api/v1/dashboard.py:136:def dashboard_market_insight():
+app/api/v1/dashboard.py:139:    - Ngành / độ rộng thị trường: lấy từ market_insight_service, tức dữ liệu nền DB/Vnstock.
+app/api/v1/dashboard.py:144:        payload = get_market_insight_payload()
+app/api/v1/dashboard.py:151:        # Nếu market_insight_service chưa có indices, bổ sung từ index overlay/snapshot.
+app/api/v1/dashboard.py:153:            result["indices"] = _build_market_insight_indices()
+app/main.py:16:from app.api.v1.market_insight import router as market_insight_router
+app/main.py:44:app.include_router(market_insight_router, prefix="/api/v1")
+scripts/sync_industry_insight.py:11:CACHE_KEY = "dc:insights:market_insight"
+[exit=0]
+$ grep -RIn "notification" app scripts --include='*.py' | head -80 || true
+app/services/notification_service.py:5:from app.db.repos.notification_repo import (
+app/services/notification_service.py:6:    count_unread_notifications,
+app/services/notification_service.py:7:    create_notification,
+app/services/notification_service.py:8:    has_unread_notification_by_key,
+app/services/notification_service.py:9:    list_admin_sent_notifications,
+app/services/notification_service.py:10:    list_notifications_for_user,
+app/services/notification_service.py:11:    mark_all_notifications_as_read,
+app/services/notification_service.py:12:    mark_notification_as_read,
+app/services/notification_service.py:41:def get_notifications_payload(user_id: str, limit: int = 20) -> dict:
+app/services/notification_service.py:42:    items = list_notifications_for_user(user_id=user_id, limit=limit)
+app/services/notification_service.py:43:    unread = count_unread_notifications(user_id)
+app/services/notification_service.py:52:        "unread_count": count_unread_notifications(user_id)
+app/services/notification_service.py:56:def read_notification(user_id: str, notification_id: str) -> dict:
+app/services/notification_service.py:57:    mark_notification_as_read(notification_id, user_id)
+app/services/notification_service.py:61:def read_all_notifications(user_id: str) -> dict:
+app/services/notification_service.py:62:    mark_all_notifications_as_read(user_id)
+app/services/notification_service.py:66:def send_admin_notification(
+app/services/notification_service.py:109:        create_notification(
+app/services/notification_service.py:126:def create_account_extended_notification(
+app/services/notification_service.py:138:    create_notification(
+app/services/notification_service.py:148:def get_admin_sent_notifications_payload(actor_user_id: str, limit: int = 50) -> dict:
+app/services/notification_service.py:149:    items = list_admin_sent_notifications(created_by=actor_user_id, limit=limit)
+app/services/notification_service.py:154:def create_account_expiry_notification_if_needed(
+app/services/notification_service.py:178:    already_exists = has_unread_notification_by_key(
+app/services/notification_service.py:187:    create_notification(
+app/services/notification_service.py:199:def create_signal_notification(
+app/services/notification_service.py:234:    already_exists = has_unread_notification_by_key(
+app/services/notification_service.py:243:    create_notification(
+app/services/admin_user_service.py:22:from app.services.notification_service import (
+app/services/admin_user_service.py:23:    create_account_extended_notification,
+app/services/admin_user_service.py:24:    create_notification,
+app/services/admin_user_service.py:211:    create_notification(
+app/services/admin_user_service.py:256:    create_account_extended_notification(
+app/services/admin_user_service.py:283:    create_notification(
+app/services/watchlist_notification_service.py:5:from app.db.repos.watchlist_notification_state_repo import (
+app/services/watchlist_notification_service.py:6:    get_watchlist_notification_state,
+app/services/watchlist_notification_service.py:8:    upsert_watchlist_notification_state,
+app/services/watchlist_notification_service.py:11:from app.services.notification_service import create_notification
+app/services/watchlist_notification_service.py:173:def _create_buy_notification(user_id: str, symbol: str, signal_label: str | None) -> None:
+app/services/watchlist_notification_service.py:174:    create_notification(
+app/services/watchlist_notification_service.py:190:def _create_sell_notification(
+app/services/watchlist_notification_service.py:196:    create_notification(
+app/services/watchlist_notification_service.py:218:def _create_action_changed_notification(
+app/services/watchlist_notification_service.py:224:    create_notification(
+app/services/watchlist_notification_service.py:241:def _create_target_notification(
+app/services/watchlist_notification_service.py:248:    create_notification(
+app/services/watchlist_notification_service.py:268:def _create_stoploss_notification(
+app/services/watchlist_notification_service.py:274:    create_notification(
+app/services/watchlist_notification_service.py:300:        "process_watchlist_notifications_for_user() is sync but was called inside a running event loop"
+app/services/watchlist_notification_service.py:303:def process_watchlist_notifications_for_user(user_id: str) -> dict:
+app/services/watchlist_notification_service.py:333:        state = get_watchlist_notification_state(user_id, symbol)
+app/services/watchlist_notification_service.py:360:            _create_buy_notification(user_id, symbol, event_code)
+app/services/watchlist_notification_service.py:364:            _create_sell_notification(user_id, symbol, event_code, is_holding)
+app/services/watchlist_notification_service.py:368:        # tránh bắn 2 notification cùng lúc cho một tín hiệu.
+app/services/watchlist_notification_service.py:375:            _create_action_changed_notification(
+app/services/watchlist_notification_service.py:385:                _create_target_notification(user_id, symbol, 1, target1, last_price)
+app/services/watchlist_notification_service.py:390:                _create_target_notification(user_id, symbol, 2, target2, last_price)
+app/services/watchlist_notification_service.py:395:                _create_target_notification(user_id, symbol, 3, target3, last_price)
+app/services/watchlist_notification_service.py:400:                _create_stoploss_notification(user_id, symbol, stop_loss, last_price)
+app/services/watchlist_notification_service.py:404:        upsert_watchlist_notification_state(
+app/services/watchlist_notification_service.py:428:def process_watchlist_notifications_for_all_users() -> dict:
+app/services/watchlist_notification_service.py:436:        result = process_watchlist_notifications_for_user(user_id)
+app/services/market_notification_service.py:6:from app.db.repos.market_notification_state_repo import (
+app/services/market_notification_service.py:7:    get_market_notification_state,
+app/services/market_notification_service.py:8:    upsert_market_notification_state,
+app/services/market_notification_service.py:13:from app.services.notification_service import create_notification
+app/services/market_notification_service.py:16:STATE_KEY = "market_notification_state_v1"
+app/services/market_notification_service.py:29:    raw = get_market_notification_state(STATE_KEY)
+app/services/market_notification_service.py:39:    upsert_market_notification_state(STATE_KEY, json.dumps(state, ensure_ascii=False))
+app/services/market_notification_service.py:58:        create_notification(
+app/services/market_notification_service.py:113:def process_market_notifications() -> dict:
+app/api/v1/admin_notifications.py:7:from app.services.notification_service import (
+app/api/v1/admin_notifications.py:8:    get_admin_sent_notifications_payload,
+app/api/v1/admin_notifications.py:9:    send_admin_notification,
+app/api/v1/admin_notifications.py:12:router = APIRouter(prefix="/admin/notifications", tags=["admin-notifications"])
+app/api/v1/admin_notifications.py:32:def send_notification(
+app/api/v1/admin_notifications.py:39:        return send_admin_notification(
+app/api/v1/admin_notifications.py:52:def admin_notification_history(
+app/api/v1/admin_notifications.py:58:        return get_admin_sent_notifications_payload(
+app/api/v1/ws.py:15:from app.services.notification_service import get_notifications_payload
+[exit=0]
+$ grep -RIn "watchlist_notification" app scripts --include='*.py' | head -80 || true
+app/services/watchlist_notification_service.py:5:from app.db.repos.watchlist_notification_state_repo import (
+app/services/watchlist_notification_service.py:6:    get_watchlist_notification_state,
+app/services/watchlist_notification_service.py:8:    upsert_watchlist_notification_state,
+app/services/watchlist_notification_service.py:300:        "process_watchlist_notifications_for_user() is sync but was called inside a running event loop"
+app/services/watchlist_notification_service.py:303:def process_watchlist_notifications_for_user(user_id: str) -> dict:
+app/services/watchlist_notification_service.py:333:        state = get_watchlist_notification_state(user_id, symbol)
+app/services/watchlist_notification_service.py:404:        upsert_watchlist_notification_state(
+app/services/watchlist_notification_service.py:428:def process_watchlist_notifications_for_all_users() -> dict:
+app/services/watchlist_notification_service.py:436:        result = process_watchlist_notifications_for_user(user_id)
+app/db/repos/user_repo.py:320:                DELETE FROM watchlist_notification_state
+app/db/repos/watchlist_notification_state_repo.py:6:def get_watchlist_notification_state(user_id: str, symbol: str) -> dict | None:
+app/db/repos/watchlist_notification_state_repo.py:28:                FROM watchlist_notification_state
+app/db/repos/watchlist_notification_state_repo.py:61:def upsert_watchlist_notification_state(
+app/db/repos/watchlist_notification_state_repo.py:83:                INSERT INTO watchlist_notification_state (
+scripts/run_watchlist_notification_worker.py:17:from app.services.watchlist_notification_service import (
+scripts/run_watchlist_notification_worker.py:18:    process_watchlist_notifications_for_all_users,
+scripts/run_watchlist_notification_worker.py:48:            result = process_watchlist_notifications_for_all_users()
+scripts/run_watchlist_notification_worker.py:51:                    "service": "watchlist_notification_worker",
+scripts/run_watchlist_notification_worker.py:60:                    "service": "watchlist_notification_worker",
+scripts/clear_all_notifications.py:13:            "DELETE FROM watchlist_notification_state RETURNING 1"
+scripts/clear_all_notifications.py:26:            "watchlist_notification_state_deleted": len(watchlist_state_deleted),
+scripts/sync_watchlist_notifications.py:3:from app.services.watchlist_notification_service import (
+scripts/sync_watchlist_notifications.py:4:    process_watchlist_notifications_for_all_users,
+scripts/sync_watchlist_notifications.py:9:    result = process_watchlist_notifications_for_all_users()
+[exit=0]
+
+====================================================================================================
+4. REDIS HOT STATE: KEYS / TTL
+====================================================================================================
+{
+  "ping": true
+}
+{
+  "pattern": "dc:quote:*",
+  "count": 958,
+  "sample": [
+    "dc:quote:STG",
+    "dc:quote:KSS",
+    "dc:quote:CVT",
+    "dc:quote:TCI",
+    "dc:quote:SMT",
+    "dc:quote:MCH",
+    "dc:quote:SCA",
+    "dc:quote:SDX",
+    "dc:quote:ATB",
+    "dc:quote:HAX",
+    "dc:quote:CCI",
+    "dc:quote:DAD",
+    "dc:quote:MAC",
+    "dc:quote:HAS",
+    "dc:quote:FCN",
+    "dc:quote:VIF",
+    "dc:quote:CAN",
+    "dc:quote:BED",
+    "dc:quote:TPH",
+    "dc:quote:V11",
+    "dc:quote:VPH",
+    "dc:quote:ITC",
+    "dc:quote:VID",
+    "dc:quote:PV2",
+    "dc:quote:HTL",
+    "dc:quote:LHC",
+    "dc:quote:PTC",
+    "dc:quote:TJC",
+    "dc:quote:PEN",
+    "dc:quote:PPS"
+  ]
+}
+{
+  "pattern": "dc:index:*",
+  "count": 0,
+  "sample": []
+}
+{
+  "pattern": "dc:ohlc_live:*",
+  "count": 0,
+  "sample": []
+}
+{
+  "pattern": "dc:signal:*",
+  "count": 197,
+  "sample": [
+    "dc:signal:HHN:mid:D",
+    "dc:signal:ICN:mid:D",
+    "dc:signal:KBC:mid:D",
+    "dc:signal:ICG:mid:D",
+    "dc:signal:HVX:mid:D",
+    "dc:signal:HAH:mid:D",
+    "dc:signal:HSP:mid:D",
+    "dc:signal:IMP:mid:D",
+    "dc:signal:HUT:mid:D",
+    "dc:signal:HDC:mid:D",
+    "dc:signal:INN:mid:D",
+    "dc:signal:HHP:mid:D",
+    "dc:signal:HAP:mid:D",
+    "dc:signal:HUG:mid:D",
+    "dc:signal:HDP:mid:D",
+    "dc:signal:HTP:mid:D",
+    "dc:signal:HLB:mid:D",
+    "dc:signal:ISH:mid:D",
+    "dc:signal:ICT:mid:D",
+    "dc:signal:IBC:mid:D",
+    "dc:signal:ILS:mid:D",
+    "dc:signal:HRB:mid:D",
+    "dc:signal:HTH:mid:D",
+    "dc:signal:HWS:mid:D",
+    "dc:signal:HJC:mid:D",
+    "dc:signal:HCM:mid:D",
+    "dc:signal:HCI:mid:D",
+    "dc:signal:HBH:mid:D",
+    "dc:signal:HD2:mid:D",
+    "dc:signal:IME:mid:D"
+  ]
+}
+{
+  "key": "dc:quote:FPT",
+  "exists": true,
+  "ttl": 117832,
+  "value": {
+    "symbol": "FPT",
+    "price": 77.7,
+    "last_price": 77.7,
+    "reference_price": 74.5,
+    "basic_price": 74.5,
+    "open": 74.8,
+    "high": 78.5,
+    "low": 72.8,
+    "volume": 24987500,
+    "change": 3.200000000000003,
+    "change_value": 3.200000000000003,
+    "change_pct": 4.295302013422822,
+    "snapshot_time": "2026-05-20T07:43:42+00:00",
+    "updated_at": "2026-05-20T07:43:42+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false,
+    "exchange": "STO",
+    "board_id": "G1",
+    "isin": "VN000000FPT1",
+    "ceiling_price": null,
+    "floor_price": null,
+    "bid_price_1": 77.6,
+    "bid_volume_1": 111900,
+    "bid_vol_1": 111900,
+    "bid_price_2": 77.5,
+    "bid_volume_2": 109200,
+    "bid_vol_2": 109200,
+    "bid_price_3": 77.4,
+    "bid_volume_3": 1500,
+    "bid_vol_3": 1500,
+    "ask_price_1": 77.7,
+    "ask_volume_1": 65900,
+    "ask_vol_1": 65900,
+    "ask_price_2": 77.8,
+    "ask_volume_2": 207400,
+    "ask_vol_2": 207400,
+    "ask_price_3": 77.9,
+    "ask_volume_3": 153400,
+    "ask_vol_3": 153400,
+    "total_bid_volume": null,
+    "total_ask_volume": null,
+    "source_orderbook": "dnse_quote_ws",
+    "last_volume": 300,
+    "value": 1894.54708,
+    "average_price": null,
+    "side": null,
+    "trading_session_id": "40",
+    "quantity_multiplier": 10
+  }
+}
+{
+  "key": "dc:index:FPT",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:FPT:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:FPT:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:HPG",
+  "exists": true,
+  "ttl": 117832,
+  "value": {
+    "symbol": "HPG",
+    "price": 26.2,
+    "last_price": 26.2,
+    "reference_price": 26.25,
+    "basic_price": 26.25,
+    "open": 26.3,
+    "high": 26.4,
+    "low": 25.75,
+    "volume": 38870800,
+    "change": -0.05000000000000071,
+    "change_value": -0.05000000000000071,
+    "change_pct": -0.19047619047619319,
+    "snapshot_time": "2026-05-20T07:43:42+00:00",
+    "updated_at": "2026-05-20T07:43:42+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false,
+    "exchange": "STO",
+    "board_id": "G1",
+    "isin": "VN000000HPG4",
+    "ceiling_price": null,
+    "floor_price": null,
+    "last_volume": 1000,
+    "value": 1013.803965,
+    "average_price": null,
+    "side": null,
+    "trading_session_id": "40",
+    "quantity_multiplier": 10,
+    "bid_price_1": 26.1,
+    "bid_volume_1": 471400,
+    "bid_vol_1": 471400,
+    "bid_price_2": 26.05,
+    "bid_volume_2": 861900,
+    "bid_vol_2": 861900,
+    "bid_price_3": 26.0,
+    "bid_volume_3": 1179500,
+    "bid_vol_3": 1179500,
+    "ask_price_1": 26.15,
+    "ask_volume_1": 2600,
+    "ask_vol_1": 2600,
+    "ask_price_2": 26.2,
+    "ask_volume_2": 17200,
+    "ask_vol_2": 17200,
+    "ask_price_3": 26.25,
+    "ask_volume_3": 101400,
+    "ask_vol_3": 101400,
+    "total_bid_volume": null,
+    "total_ask_volume": null,
+    "source_orderbook": "dnse_quote_ws"
+  }
+}
+{
+  "key": "dc:index:HPG",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:HPG:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:HPG:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:TCB",
+  "exists": true,
+  "ttl": 117833,
+  "value": {
+    "symbol": "TCB",
+    "price": 32.35,
+    "last_price": 32.35,
+    "reference_price": 32.6,
+    "basic_price": 32.6,
+    "open": 32.2,
+    "high": 32.4,
+    "low": 31.05,
+    "volume": 19493400,
+    "change": -0.25,
+    "change_value": -0.25,
+    "change_pct": -0.7668711656441718,
+    "snapshot_time": "2026-05-20T07:43:43+00:00",
+    "updated_at": "2026-05-20T07:43:43+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false,
+    "exchange": "STO",
+    "board_id": "G1",
+    "isin": "VN000000TCB8",
+    "ceiling_price": null,
+    "floor_price": null,
+    "bid_price_1": 32.05,
+    "bid_volume_1": 32700,
+    "bid_vol_1": 32700,
+    "bid_price_2": 32.0,
+    "bid_volume_2": 247300,
+    "bid_vol_2": 247300,
+    "bid_price_3": 31.95,
+    "bid_volume_3": 169600,
+    "bid_vol_3": 169600,
+    "ask_price_1": 32.1,
+    "ask_volume_1": 500,
+    "ask_vol_1": 500,
+    "ask_price_2": 32.2,
+    "ask_volume_2": 200,
+    "ask_vol_2": 200,
+    "ask_price_3": 32.3,
+    "ask_volume_3": 3900,
+    "ask_vol_3": 3900,
+    "total_bid_volume": null,
+    "total_ask_volume": null,
+    "source_orderbook": "dnse_quote_ws",
+    "last_volume": 100,
+    "value": 621.12657,
+    "average_price": null,
+    "side": null,
+    "trading_session_id": "40",
+    "quantity_multiplier": 10
+  }
+}
+{
+  "key": "dc:index:TCB",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:TCB:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:TCB:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:LPB",
+  "exists": true,
+  "ttl": 117833,
+  "value": {
+    "symbol": "LPB",
+    "price": 52.3,
+    "last_price": 52.3,
+    "reference_price": 51.6,
+    "basic_price": 51.6,
+    "open": 51.6,
+    "high": 52.8,
+    "low": 51.6,
+    "volume": null,
+    "change": 0.6999999999999957,
+    "change_value": 0.6999999999999957,
+    "change_pct": 1.3565891472868135,
+    "snapshot_time": "2026-05-20T07:43:44+00:00",
+    "updated_at": "2026-05-20T07:43:44+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false
+  }
+}
+{
+  "key": "dc:index:LPB",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:LPB:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:LPB:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:VVS",
+  "exists": true,
+  "ttl": 117834,
+  "value": {
+    "symbol": "VVS",
+    "price": 115.8,
+    "last_price": 115.8,
+    "reference_price": 111.7,
+    "basic_price": 111.7,
+    "open": 117.4,
+    "high": 117.9,
+    "low": 112.1,
+    "volume": null,
+    "change": 4.099999999999994,
+    "change_value": 4.099999999999994,
+    "change_pct": 3.6705461056401023,
+    "snapshot_time": "2026-05-20T07:43:44+00:00",
+    "updated_at": "2026-05-20T07:43:44+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false
+  }
+}
+{
+  "key": "dc:index:VVS",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:VVS:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:VVS:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:PVS",
+  "exists": true,
+  "ttl": 118079,
+  "value": {
+    "symbol": "PVS",
+    "price": 41.2,
+    "last_price": 41.2,
+    "reference_price": 40.0,
+    "basic_price": 40.0,
+    "open": 40.0,
+    "high": 41.3,
+    "low": 38.0,
+    "volume": null,
+    "change": 1.2000000000000028,
+    "change_value": 1.2000000000000028,
+    "change_pct": 3.000000000000007,
+    "snapshot_time": "2026-05-20T07:47:49+00:00",
+    "updated_at": "2026-05-20T07:47:49+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false
+  }
+}
+{
+  "key": "dc:index:PVS",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:PVS:mid:D",
+  "exists": true,
+  "ttl": 1869,
+  "value": {
+    "symbol": "PVS",
+    "mode": "mid",
+    "timeframe": "D",
+    "signal": "Mua",
+    "label": "Mua",
+    "status": "MUA",
+    "system_signal": "MUA",
+    "system_signal_label": "Mua",
+    "system_signal_status": "MUA",
+    "signal_side": "BUY",
+    "side": "BUY",
+    "action": "Có thể mua thăm dò",
+    "recommendation": "Có thể mua thăm dò",
+    "event_signal_code": "BUY 1",
+    "event_signal_side": "BUY",
+    "event_signal_date": "2026-05-20",
+    "signal_code": "BUY 1",
+    "last_signal_code": "BUY 1",
+    "last_signal_side": "BUY",
+    "last_signal_time": "2026-05-20",
+    "latest_signal_code": "BUY 1",
+    "latest_signal_side": "BUY",
+    "latest_signal_time": "2026-05-20",
+    "price": 41.2,
+    "last_price": 41.2,
+    "reference_price": 40.0,
+    "change": 1.2000000000000028,
+    "change_value": 1.2000000000000028,
+    "change_pct": 3.000000000000007,
+    "volume": 5473000.0,
+    "entry_price": 41.0,
+    "target1": 45.1,
+    "target2": 47.15,
+    "target3": 51.25,
+    "target4": 57.4,
+    "stop_loss": 38.13,
+    "holding": true,
+    "candle_state": "BUY_HOLD",
+    "candle_is_green": true,
+    "signal_date": "2026-05-20",
+    "signal_snapshot_time": "2026-05-20T10:30:59+00:00",
+    "snapshot_time": "2026-05-20T07:47:49+00:00",
+    "updated_at": "2026-05-20T10:30:59+00:00",
+    "is_provisional": true,
+    "has_current_overlay": false,
+    "current_overlay": {
+      "enabled": false,
+      "source": null,
+      "time": null
+    },
+    "source": "datcap_realtime_mid_d_signal_worker"
+  }
+}
+{
+  "key": "dc:ohlc_live:PVS:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:PVT",
+  "exists": true,
+  "ttl": 118079,
+  "value": {
+    "symbol": "PVT",
+    "price": 23.75,
+    "last_price": 23.75,
+    "reference_price": 23.55,
+    "basic_price": 23.55,
+    "open": 23.1,
+    "high": 23.95,
+    "low": 22.15,
+    "volume": null,
+    "change": 0.1999999999999993,
+    "change_value": 0.1999999999999993,
+    "change_pct": 0.8492569002123113,
+    "snapshot_time": "2026-05-20T07:47:49+00:00",
+    "updated_at": "2026-05-20T07:47:49+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false
+  }
+}
+{
+  "key": "dc:index:PVT",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:PVT:mid:D",
+  "exists": true,
+  "ttl": 1872,
+  "value": {
+    "symbol": "PVT",
+    "mode": "mid",
+    "timeframe": "D",
+    "signal": "Mua",
+    "label": "Mua",
+    "status": "MUA",
+    "system_signal": "MUA",
+    "system_signal_label": "Mua",
+    "system_signal_status": "MUA",
+    "signal_side": "BUY",
+    "side": "BUY",
+    "action": "Có thể mua thăm dò",
+    "recommendation": "Có thể mua thăm dò",
+    "event_signal_code": "BUY 1",
+    "event_signal_side": "BUY",
+    "event_signal_date": "2026-05-20",
+    "signal_code": "BUY 1",
+    "last_signal_code": "BUY 1",
+    "last_signal_side": "BUY",
+    "last_signal_time": "2026-05-20",
+    "latest_signal_code": "BUY 1",
+    "latest_signal_side": "BUY",
+    "latest_signal_time": "2026-05-20",
+    "price": 23.75,
+    "last_price": 23.75,
+    "reference_price": 23.55,
+    "change": 0.1999999999999993,
+    "change_value": 0.1999999999999993,
+    "change_pct": 0.8492569002123113,
+    "volume": 7569600.0,
+    "entry_price": 23.75,
+    "target1": 26.125,
+    "target2": 27.3125,
+    "target3": 29.6875,
+    "target4": 33.25,
+    "stop_loss": 22.0875,
+    "holding": true,
+    "candle_state": "BUY_HOLD",
+    "candle_is_green": true,
+    "signal_date": "2026-05-20",
+    "signal_snapshot_time": "2026-05-20T10:31:02+00:00",
+    "snapshot_time": "2026-05-20T07:47:49+00:00",
+    "updated_at": "2026-05-20T10:31:02+00:00",
+    "is_provisional": true,
+    "has_current_overlay": false,
+    "current_overlay": {
+      "enabled": false,
+      "source": null,
+      "time": null
+    },
+    "source": "datcap_realtime_mid_d_signal_worker"
+  }
+}
+{
+  "key": "dc:ohlc_live:PVT:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:SSI",
+  "exists": true,
+  "ttl": 117832,
+  "value": {
+    "symbol": "SSI",
+    "price": 27.25,
+    "last_price": 27.25,
+    "reference_price": 27.8,
+    "basic_price": 27.8,
+    "open": 27.8,
+    "high": 27.9,
+    "low": 26.5,
+    "volume": 23605800,
+    "change": -0.5500000000000007,
+    "change_value": -0.5500000000000007,
+    "change_pct": -1.978417266187053,
+    "snapshot_time": "2026-05-20T07:43:43+00:00",
+    "updated_at": "2026-05-20T07:43:43+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false,
+    "exchange": "STO",
+    "board_id": "G1",
+    "isin": "VN000000SSI1",
+    "ceiling_price": null,
+    "floor_price": null,
+    "bid_price_1": 27.2,
+    "bid_volume_1": 88300,
+    "bid_vol_1": 88300,
+    "bid_price_2": 27.15,
+    "bid_volume_2": 50300,
+    "bid_vol_2": 50300,
+    "bid_price_3": 27.1,
+    "bid_volume_3": 73200,
+    "bid_vol_3": 73200,
+    "ask_price_1": 27.25,
+    "ask_volume_1": 11000,
+    "ask_vol_1": 11000,
+    "ask_price_2": 27.3,
+    "ask_volume_2": 146700,
+    "ask_vol_2": 146700,
+    "ask_price_3": 27.35,
+    "ask_volume_3": 20300,
+    "ask_vol_3": 20300,
+    "total_bid_volume": null,
+    "total_ask_volume": null,
+    "source_orderbook": "dnse_quote_ws",
+    "last_volume": 700,
+    "value": 641.58094,
+    "average_price": null,
+    "side": null,
+    "trading_session_id": "40",
+    "quantity_multiplier": 10
+  }
+}
+{
+  "key": "dc:index:SSI",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:SSI:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:SSI:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:VIX",
+  "exists": true,
+  "ttl": 117832,
+  "value": {
+    "symbol": "VIX",
+    "price": 18.75,
+    "last_price": 18.75,
+    "reference_price": 19.25,
+    "basic_price": 19.25,
+    "open": 19.1,
+    "high": 19.4,
+    "low": 18.0,
+    "volume": 49607500,
+    "change": -0.5,
+    "change_value": -0.5,
+    "change_pct": -2.5974025974025974,
+    "snapshot_time": "2026-05-20T07:43:43+00:00",
+    "updated_at": "2026-05-20T07:43:43+00:00",
+    "source": "vnstock_market_quote_snapshot",
+    "quote_is_live": false,
+    "exchange": "STO",
+    "board_id": "G1",
+    "isin": "VN000000VIX5",
+    "ceiling_price": null,
+    "floor_price": null,
+    "bid_price_1": 18.7,
+    "bid_volume_1": 280900,
+    "bid_vol_1": 280900,
+    "bid_price_2": 18.65,
+    "bid_volume_2": 165800,
+    "bid_vol_2": 165800,
+    "bid_price_3": 18.6,
+    "bid_volume_3": 573200,
+    "bid_vol_3": 573200,
+    "ask_price_1": 18.75,
+    "ask_volume_1": 5100,
+    "ask_vol_1": 5100,
+    "ask_price_2": 18.8,
+    "ask_volume_2": 19200,
+    "ask_vol_2": 19200,
+    "ask_price_3": 18.85,
+    "ask_volume_3": 23100,
+    "ask_vol_3": 23100,
+    "total_bid_volume": null,
+    "total_ask_volume": null,
+    "source_orderbook": "dnse_quote_ws",
+    "last_volume": 200,
+    "value": 930.07979,
+    "average_price": null,
+    "side": null,
+    "trading_session_id": "40",
+    "quantity_multiplier": 10
+  }
+}
+{
+  "key": "dc:index:VIX",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:VIX:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:VIX:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:VNINDEX",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:index:VNINDEX",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:VNINDEX:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:VNINDEX:1",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:quote:VN30",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:index:VN30",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:signal:VN30:mid:D",
+  "exists": false,
+  "ttl": -2
+}
+{
+  "key": "dc:ohlc_live:VN30:1",
+  "exists": false,
+  "ttl": -2
+}
+
+====================================================================================================
+5. LIVE SIGNAL REPO / VIEW SERVICE CONSISTENCY
+====================================================================================================
+$ python - <<'PY2'
+from app.db.repos.live_signal_repo import get_live_signal, get_many_live_signals
+from app.services.realtime_signal_view_service import get_realtime_signal_view, get_many_realtime_signal_views
+symbols=['FPT','HPG','TCB','LPB','VVS','PVS','PVT','SSI','VIX']
+print('raw_keys', list(get_many_live_signals(symbols, mode='mid', timeframe='D').keys()))
+print('view_keys', list(get_many_realtime_signal_views(symbols).keys()))
+for s in symbols:
+    raw=get_live_signal(s, mode='mid', timeframe='D')
+    view=get_realtime_signal_view(s)
+    print('\n---', s, '---')
+    print('raw', None if not raw else {k:raw.get(k) for k in ['source','signal','status','system_signal','signal_code','event_signal_code','event_signal_side','latest_signal_code','updated_at']})
+    print('view', None if not view else {k:view.get(k) for k in ['source','signal','signal_status','system_signal','signal_code','event_signal_code','event_signal_side','latest_signal_code','action','updated_at']})
+PY2
+raw_keys ['PVS', 'PVT']
+view_keys ['PVS', 'PVT']
+
+--- FPT ---
+raw None
+view None
+
+--- HPG ---
+raw None
+view None
+
+--- TCB ---
+raw None
+view None
+
+--- LPB ---
+raw None
+view None
+
+--- VVS ---
+raw None
+view None
+
+--- PVS ---
+raw {'source': 'datcap_realtime_mid_d_signal_worker', 'signal': 'Mua', 'status': 'MUA', 'system_signal': 'MUA', 'signal_code': 'BUY 1', 'event_signal_code': 'BUY 1', 'event_signal_side': 'BUY', 'latest_signal_code': 'BUY 1', 'updated_at': '2026-05-20T10:30:59+00:00'}
+view {'source': 'datcap_realtime_mid_d_signal_worker', 'signal': 'Mua', 'signal_status': 'MUA', 'system_signal': 'MUA', 'signal_code': 'BUY 1', 'event_signal_code': 'BUY 1', 'event_signal_side': 'BUY', 'latest_signal_code': 'BUY 1', 'action': 'Có thể mua thăm dò', 'updated_at': '2026-05-20T10:30:59+00:00'}
+
+--- PVT ---
+raw {'source': 'datcap_realtime_mid_d_signal_worker', 'signal': 'Mua', 'status': 'MUA', 'system_signal': 'MUA', 'signal_code': 'BUY 1', 'event_signal_code': 'BUY 1', 'event_signal_side': 'BUY', 'latest_signal_code': 'BUY 1', 'updated_at': '2026-05-20T10:31:02+00:00'}
+view {'source': 'datcap_realtime_mid_d_signal_worker', 'signal': 'Mua', 'signal_status': 'MUA', 'system_signal': 'MUA', 'signal_code': 'BUY 1', 'event_signal_code': 'BUY 1', 'event_signal_side': 'BUY', 'latest_signal_code': 'BUY 1', 'action': 'Có thể mua thăm dò', 'updated_at': '2026-05-20T10:31:02+00:00'}
+
+--- SSI ---
+raw None
+view None
+
+--- VIX ---
+raw None
+view None
+[exit=0]
+
+====================================================================================================
+6. POSTGRES STATIC/SNAPSHOT TABLES
+====================================================================================================
+$ python - <<'PY2'
+from app.db.postgres_sync import get_postgres_connection
+queries = [
+ ('tables', "select table_name from information_schema.tables where table_schema='public' order by table_name"),
+ ('screener_count', "select count(*) as c from screener_snapshot_latest"),
+ ('screener_sample', "select symbol, price, signal, signal_code, signal_side, action, holding, signal_snapshot_time, snapshot_time from screener_snapshot_latest where upper(symbol) in ('FPT','HPG','TCB','LPB','VVS','PVS','PVT') order by symbol"),
+]
+with get_postgres_connection() as con:
+    with con.cursor() as cur:
+        for name, sql in queries:
+            print('\n##', name)
+            try:
+                cur.execute(sql)
+                rows=cur.fetchall()
+                for row in rows[:50]: print(dict(row))
+            except Exception as e:
+                print('ERROR', repr(e))
+PY2
+## tables
+{'table_name': 'alembic_version'}
+{'table_name': 'article_cache'}
+{'table_name': 'company_events_cache'}
+{'table_name': 'company_master'}
+{'table_name': 'company_news_cache'}
+{'table_name': 'company_officers_cache'}
+{'table_name': 'company_profile_cache'}
+{'table_name': 'company_shareholders_cache'}
+{'table_name': 'company_subsidiaries_cache'}
+{'table_name': 'market_index_intraday'}
+{'table_name': 'market_index_latest'}
+{'table_name': 'market_index_ohlc_intraday'}
+{'table_name': 'market_notification_state'}
+{'table_name': 'market_ohlc_bars'}
+{'table_name': 'market_ohlc_current_overlay'}
+{'table_name': 'market_ohlc_sync_state'}
+{'table_name': 'market_quote_latest'}
+{'table_name': 'market_ranking_snapshot_latest'}
+{'table_name': 'market_signal_bars'}
+{'table_name': 'news_article_cache'}
+{'table_name': 'notifications'}
+{'table_name': 'screener_snapshot_latest'}
+{'table_name': 'signal_runtime_latest'}
+{'table_name': 'signal_snapshot_latest'}
+{'table_name': 'user_sessions'}
+{'table_name': 'users'}
+{'table_name': 'watchlist_items'}
+{'table_name': 'watchlist_lists'}
+{'table_name': 'watchlist_notification_state'}
+
+## screener_count
+{'c': 10143}
+
+## screener_sample
+{'symbol': 'FPT', 'price': 72.9, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 56, 53, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 7, 53, 164353, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'FPT', 'price': 72.9, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Giảm tỷ trọng', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 51, 16, 807995, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 22, 36, 185534, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'FPT', 'price': 72.9, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 23, 30, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 17, 59, 948562, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'FPT', 'price': 72.9, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 13, 50, 41, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 12, 54, 52, 475673, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'FPT', 'price': 72.9, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 24, 49, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 8, 47, 538675, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'FPT', 'price': 72.9, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 23, 32, 16, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 9, 52, 622155, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'HPG', 'price': 26.55, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Có thể mua thăm dò', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 51, 15, 153390, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 23, 42, 400614, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'HPG', 'price': 26.55, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 23, 37, 17, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 10, 58, 77378, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'HPG', 'price': 26.55, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 27, 44, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 10, 0, 226997, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'HPG', 'price': 26.55, 'signal': 'HOLD', 'signal_code': 'BUY2', 'signal_side': 'BUY', 'action': 'Tiếp tục nắm giữ', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 59, 14, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 8, 39, 706352, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'HPG', 'price': 26.55, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 13, 53, 38, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 12, 56, 5, 288440, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'HPG', 'price': 26.55, 'signal': 'HOLD', 'signal_code': 'BUY2', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 25, 38, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 18, 46, 508258, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'LPB', 'price': 51.5, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 28, 8, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 19, 49, 197229, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'LPB', 'price': 51.5, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 2, 6, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 9, 43, 320123, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'LPB', 'price': 51.5, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 31, 16, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 11, 27, 496146, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'LPB', 'price': 51.5, 'signal': 'HOLD', 'signal_code': 'BUY3', 'signal_side': 'BUY', 'action': 'Tiếp tục nắm giữ', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 23, 43, 47, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 12, 15, 754140, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'LPB', 'price': 51.5, 'signal': 'HOLD', 'signal_code': 'BUY3', 'signal_side': 'BUY', 'action': 'Có thể mua khi xác nhận', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 51, 18, 281830, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 25, 1, 485639, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'LPB', 'price': 51.5, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Tiếp tục nắm giữ', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 13, 57, 6, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 12, 57, 31, 27612, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVS', 'price': 41.0, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 37, 7, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 13, 55, 950224, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVS', 'price': 41.0, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 20, 51, 36, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 14, 29, 282801, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVS', 'price': 41.0, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 32, 44, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 21, 42, 554832, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVS', 'price': 41.0, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 6, 50, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 11, 35, 898441, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVS', 'price': 41.0, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Giảm tỷ trọng', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 53, 11, 46130, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 27, 13, 749602, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVS', 'price': 41.0, 'signal': 'HOLD', 'signal_code': 'BUY1MA20', 'signal_side': 'BUY', 'action': 'Tiếp tục nắm giữ', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 2, 56, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 12, 59, 57, 54933, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVT', 'price': 24.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 20, 51, 36, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 14, 29, 707441, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVT', 'price': 24.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 37, 9, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 13, 56, 423486, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVT', 'price': 24.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 32, 45, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 21, 43, 96156, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVT', 'price': 24.05, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 6, 51, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 11, 36, 374545, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVT', 'price': 24.05, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Giảm tỷ trọng', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 52, 46, 775833, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 27, 14, 187293, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'PVT', 'price': 24.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Tiếp tục nắm giữ', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 2, 58, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 12, 59, 57, 616444, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'TCB', 'price': 34.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 36, 35, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 23, 5, 681315, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'TCB', 'price': 34.05, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 41, 52, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 15, 53, 261231, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'TCB', 'price': 34.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 10, 33, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 16, 12, 57, 841894, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'TCB', 'price': 34.05, 'signal': 'HOLD', 'signal_code': 'BUY3', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 20, 49, 56, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 16, 16, 179006, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'TCB', 'price': 34.05, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Có thể mua thăm dò', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 51, 12, 439797, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 28, 58, 821227, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'TCB', 'price': 34.05, 'signal': 'HOLD', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 7, 45, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 13, 1, 53, 798793, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'VVS', 'price': 111.0, 'signal': 'HOLD', 'signal_code': 'BUY1', 'signal_side': 'BUY', 'action': 'Nắm giữ thận trọng', 'holding': True, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 48, 44, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 14, 12, 7, 38, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'VVS', 'price': 105.0, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Giảm tỷ trọng', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 11, 13, 51, 5, 567046, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 31, 29, 864846, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'VVS', 'price': None, 'signal': 'SELL', 'signal_code': 'SELLIDLE', 'signal_side': 'SELL', 'action': 'Quan sát', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 16, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': None}
+{'symbol': 'VVS', 'price': 111.0, 'signal': 'SELL', 'signal_code': 'SELL1', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 14, 14, 48, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 14, 12, 7, 38, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'VVS', 'price': 105.0, 'signal': 'SELL', 'signal_code': 'SELL2', 'signal_side': 'SELL', 'action': 'Hạn chế mua mới', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 14, 20, 47, 28, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': datetime.datetime(2026, 5, 16, 10, 18, 49, 78195, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))}
+{'symbol': 'VVS', 'price': None, 'signal': 'SELL', 'signal_code': 'SELLIDLE', 'signal_side': 'SELL', 'action': 'Quan sát', 'holding': False, 'signal_snapshot_time': datetime.datetime(2026, 5, 16, 15, 41, 29, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), 'snapshot_time': None}
+[exit=0]
+
+====================================================================================================
+7. API ENDPOINT TESTS WITHOUT AUTH
+====================================================================================================
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/dashboard/overview' | python -m json.tool | head -160
+{
+    "indices": [
+        {
+            "symbol": "VNINDEX",
+            "name": "VNINDEX",
+            "last_price": 1913.23,
+            "price": 1913.23,
+            "change": 0.2999999999999545,
+            "change_value": 0.2999999999999545,
+            "change_pct": 0.015682748453940003,
+            "open": 1897.31,
+            "high": 1919.39,
+            "low": 1859.22,
+            "reference_price": 1912.93,
+            "volume": 1188840109,
+            "value": null,
+            "snapshot_time": "2026-05-20T07:49:52+00:00",
+            "source": "vnstock_market_index_snapshot",
+            "source_open": "vnstock_market_quote_snapshot",
+            "quote_is_live": false
+        },
+        {
+            "symbol": "VN30",
+            "name": "VN30",
+            "last_price": 2028.94,
+            "price": 2028.94,
+            "change": 1.490000000000009,
+            "change_value": 1.490000000000009,
+            "change_pct": 0.07349133147549923,
+            "open": 2024.02,
+            "high": 2038.02,
+            "low": 1976.41,
+            "reference_price": 2027.45,
+            "volume": 552314149,
+            "value": null,
+            "snapshot_time": "2026-05-20T07:49:52+00:00",
+            "source": "vnstock_market_index_snapshot",
+            "source_open": "vnstock_market_quote_snapshot",
+            "quote_is_live": false
+        },
+        {
+            "symbol": "HNX",
+            "name": "HNX",
+            "last_price": 261.33,
+            "price": 261.33,
+            "change": 1.829999999999984,
+            "change_value": 1.829999999999984,
+            "change_pct": 0.7052023121387222,
+            "open": 262.18,
+            "high": 262.88,
+            "low": 256.22,
+            "reference_price": 259.5,
+            "volume": 89607793,
+            "value": null,
+            "snapshot_time": "2026-05-20T07:49:52+00:00",
+            "source": "vnstock_market_index_snapshot",
+            "source_open": "vnstock_market_quote_snapshot",
+            "quote_is_live": false
+        },
+        {
+            "symbol": "UPCOM",
+            "name": "UPCOM",
+            "last_price": 125.4,
+            "price": 125.4,
+            "change": -0.789999999999992,
+            "change_value": -0.789999999999992,
+            "change_pct": -0.6260400982645155,
+            "open": 126.14,
+            "high": 126.46,
+            "low": 124.6,
+            "reference_price": 126.19,
+            "volume": 82270315,
+            "value": null,
+            "snapshot_time": "2026-05-20T07:49:52+00:00",
+            "source": "vnstock_market_index_snapshot",
+            "source_open": "vnstock_market_quote_snapshot",
+            "quote_is_live": false
+        }
+    ],
+    "top_gainers": [],
+    "top_losers": [],
+    "top_value": [],
+    "top_volume": [],
+    "foreign_buy": [],
+    "foreign_sell": [],
+    "block_trades": [],
+    "market_news": [],
+    "events": []
+}
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/dashboard/realtime-signals?limit=20' | python -m json.tool | head -160
+{
+    "source": "redis_realtime_signal_view",
+    "mode": "mid",
+    "timeframe": "D",
+    "summary": {
+        "total": 107,
+        "buy": 2,
+        "sell": 0,
+        "holding": 44
+    },
+    "items": [
+        {
+            "symbol": "KDC",
+            "mode": "mid",
+            "timeframe": "D",
+            "system_signal": "N\u1eaeM GI\u1eee",
+            "system_signal_label": "N\u1eafm gi\u1eef",
+            "system_signal_status": "N\u1eaeM GI\u1eee",
+            "signal": "N\u1eafm gi\u1eef",
+            "signal_status": "N\u1eaeM GI\u1eee",
+            "signal_side": null,
+            "event_signal_code": null,
+            "event_signal_side": null,
+            "event_signal_date": "2026-05-20",
+            "latest_signal_code": "SELL 1",
+            "latest_signal_side": "SELL",
+            "latest_signal_time": "2026-05-20",
+            "signal_code": "SELL 1",
+            "last_signal_code": "SELL 1",
+            "last_signal_side": "SELL",
+            "last_signal_time": "2026-05-20",
+            "recommendation": "Ti\u1ebfp t\u1ee5c n\u1eafm gi\u1eef",
+            "action": "Ti\u1ebfp t\u1ee5c n\u1eafm gi\u1eef",
+            "candle_is_green": true,
+            "label": "N\u1eafm gi\u1eef",
+            "status": "N\u1eaeM GI\u1eee",
+            "side": null,
+            "price": 48.3,
+            "last_price": 48.3,
+            "reference_price": 48.5,
+            "change": -0.20000000000000284,
+            "change_value": -0.20000000000000284,
+            "change_pct": -0.41237113402062436,
+            "volume": 456100.0,
+            "entry_price": 48.6,
+            "target1": 53.46,
+            "target2": 55.89,
+            "target3": 60.75,
+            "target4": 68.04,
+            "stop_loss": 45.198,
+            "holding": true,
+            "candle_state": "BUY_HOLD",
+            "signal_date": "2026-05-20",
+            "signal_snapshot_time": "2026-05-20T10:59:49+00:00",
+            "updated_at": "2026-05-20T10:59:49+00:00",
+            "is_today": true,
+            "is_realtime": true,
+            "is_provisional": true,
+            "source": "datcap_realtime_mid_d_signal_worker"
+        },
+        {
+            "symbol": "KCB",
+            "mode": "mid",
+            "timeframe": "D",
+            "system_signal": "THEO D\u00d5I",
+            "system_signal_label": "Theo d\u00f5i",
+            "system_signal_status": "THEO D\u00d5I",
+            "signal": "Theo d\u00f5i",
+            "signal_status": "THEO D\u00d5I",
+            "signal_side": null,
+            "event_signal_code": null,
+            "event_signal_side": null,
+            "event_signal_date": "2026-05-20",
+            "latest_signal_code": "SELL2",
+            "latest_signal_side": "SELL",
+            "latest_signal_time": "2026-05-20",
+            "signal_code": "SELL2",
+            "last_signal_code": "SELL2",
+            "last_signal_side": "SELL",
+            "last_signal_time": "2026-05-20",
+            "recommendation": "Ti\u1ebfp t\u1ee5c theo d\u00f5i",
+            "action": "Ti\u1ebfp t\u1ee5c theo d\u00f5i",
+            "candle_is_green": false,
+            "label": "Theo d\u00f5i",
+            "status": "THEO D\u00d5I",
+            "side": null,
+            "price": 11.5,
+            "last_price": 11.5,
+            "reference_price": 11.7,
+            "change": -0.1999999999999993,
+            "change_value": -0.1999999999999993,
+            "change_pct": -1.7094017094017033,
+            "volume": 18600.0,
+            "entry_price": 13.7,
+            "target1": 15.07,
+            "target2": 15.755,
+            "target3": 17.125,
+            "target4": 19.18,
+            "stop_loss": 12.741,
+            "holding": false,
+            "candle_state": "SELL_IDLE",
+            "signal_date": "2026-05-20",
+            "signal_snapshot_time": "2026-05-20T10:59:45+00:00",
+            "updated_at": "2026-05-20T10:59:45+00:00",
+            "is_today": true,
+            "is_realtime": true,
+            "is_provisional": true,
+            "source": "datcap_realtime_mid_d_signal_worker"
+        },
+        {
+            "symbol": "KBC",
+            "mode": "mid",
+            "timeframe": "D",
+            "system_signal": "N\u1eaeM GI\u1eee",
+            "system_signal_label": "N\u1eafm gi\u1eef",
+            "system_signal_status": "N\u1eaeM GI\u1eee",
+            "signal": "N\u1eafm gi\u1eef",
+            "signal_status": "N\u1eaeM GI\u1eee",
+            "signal_side": null,
+            "event_signal_code": null,
+            "event_signal_side": null,
+            "event_signal_date": "2026-05-20",
+            "latest_signal_code": "SELL1",
+            "latest_signal_side": "SELL",
+            "latest_signal_time": "2026-05-20",
+            "signal_code": "SELL1",
+            "last_signal_code": "SELL1",
+            "last_signal_side": "SELL",
+            "last_signal_time": "2026-05-20",
+            "recommendation": "Ti\u1ebfp t\u1ee5c n\u1eafm gi\u1eef",
+            "action": "Ti\u1ebfp t\u1ee5c n\u1eafm gi\u1eef",
+            "candle_is_green": true,
+            "label": "N\u1eafm gi\u1eef",
+            "status": "N\u1eaeM GI\u1eee",
+            "side": null,
+            "price": 30.95,
+            "last_price": 30.95,
+            "reference_price": 31.65,
+            "change": -0.6999999999999993,
+            "change_value": -0.6999999999999993,
+            "change_pct": -2.211690363349129,
+            "volume": 3433800.0,
+            "entry_price": 33.25,
+            "target1": 36.575,
+            "target2": 38.2375,
+            "target3": 41.5625,
+            "target4": 46.55,
+            "stop_loss": 30.9225,
+            "holding": true,
+            "candle_state": "BUY_HOLD",
+            "signal_date": "2026-05-20",
+            "signal_snapshot_time": "2026-05-20T10:59:44+00:00",
+            "updated_at": "2026-05-20T10:59:44+00:00",
+            "is_today": true,
+            "is_realtime": true,
+            "is_provisional": true,
+            "source": "datcap_realtime_mid_d_signal_worker"
+        },
+        {
+            "symbol": "JVC",
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/screener?keyword=FPT&page_size=10' | python -m json.tool | head -160
+{
+    "source": "postgres_base_redis_overlay",
+    "summary": {
+        "total": 5,
+        "buy": 0,
+        "hold": 2,
+        "sell": 3,
+        "failed": 0
+    },
+    "pagination": {
+        "page": 1,
+        "page_size": 10,
+        "total": 5,
+        "total_items": 5,
+        "total_pages": 1,
+        "has_next": false,
+        "has_prev": false,
+        "has_previous": false
+    },
+    "items": [
+        {
+            "symbol": "FOX",
+            "company_name": "C\u00f4ng ty C\u1ed5 ph\u1ea7n Vi\u1ec5n th\u00f4ng FPT",
+            "industry": "Vi\u1ec5n th\u00f4ng c\u1ed1 \u0111\u1ecbnh",
+            "exchange": "UPCOM",
+            "price": 84.5,
+            "reference_price": 87.8,
+            "change_value": -3.299999999999997,
+            "change_pct": -3.7585421412300652,
+            "signal": "HOLD",
+            "signal_code": "BUY1",
+            "signal_side": "BUY",
+            "signal_status": "HOLD",
+            "action": "Ti\u1ebfp t\u1ee5c n\u1eafm gi\u1eef",
+            "entry_price": 81.5,
+            "target1": 89.65,
+            "target2": 93.725,
+            "target3": 101.875,
+            "target4": 114.1,
+            "stop_loss": 75.795,
+            "holding": true,
+            "last_signal_label": "BUY1",
+            "last_signal_time": "2026-05-13 00:00:00+07:00",
+            "signal_snapshot_time": "2026-05-14 23:32:12+07:00",
+            "last_volume": 294500.0,
+            "volume": 294500.0,
+            "snapshot_time": "2026-05-20T07:45:39+00:00",
+            "quote_is_live": false,
+            "quote_source": "vnstock_market_quote_snapshot",
+            "signal_is_live": false,
+            "signal_source": "screener_snapshot_latest",
+            "has_buy_today": false,
+            "has_buy_5": false,
+            "has_buy_10": false,
+            "has_buy_20": false,
+            "has_buy_60": false,
+            "has_sell_today": false,
+            "has_sell_5": false,
+            "has_sell_10": false,
+            "has_sell_20": false,
+            "has_sell_60": false
+        },
+        {
+            "symbol": "FOC",
+            "company_name": "C\u00f4ng ty C\u1ed5 ph\u1ea7n D\u1ecbch v\u1ee5 Tr\u1ef1c tuy\u1ebfn FPT",
+            "industry": "D\u1ecbch v\u1ee5 truy\u1ec1n th\u00f4ng",
+            "exchange": "UPCOM",
+            "price": 66.8,
+            "reference_price": 68.0,
+            "change_value": -1.2000000000000028,
+            "change_pct": -1.7647058823529453,
+            "signal": "HOLD",
+            "signal_code": "BUY1",
+            "signal_side": "BUY",
+            "signal_status": "HOLD",
+            "action": "Ti\u1ebfp t\u1ee5c n\u1eafm gi\u1eef",
+            "entry_price": 67.8,
+            "target1": 74.58,
+            "target2": 77.97,
+            "target3": 84.75,
+            "target4": 94.92,
+            "stop_loss": 63.054,
+            "holding": true,
+            "last_signal_label": "BUY1",
+            "last_signal_time": "2026-05-13 00:00:00+07:00",
+            "signal_snapshot_time": "2026-05-14 23:32:09+07:00",
+            "last_volume": 3800.0,
+            "volume": 3800.0,
+            "snapshot_time": "2026-05-20T07:45:39+00:00",
+            "quote_is_live": false,
+            "quote_source": "vnstock_market_quote_snapshot",
+            "signal_is_live": false,
+            "signal_source": "screener_snapshot_latest",
+            "has_buy_today": false,
+            "has_buy_5": false,
+            "has_buy_10": false,
+            "has_buy_20": false,
+            "has_buy_60": false,
+            "has_sell_today": false,
+            "has_sell_5": false,
+            "has_sell_10": false,
+            "has_sell_20": false,
+            "has_sell_60": false
+        },
+        {
+            "symbol": "FRT",
+            "company_name": "C\u00f4ng ty C\u1ed5 ph\u1ea7n B\u00e1n l\u1ebb K\u1ef9 thu\u1eadt s\u1ed1 FPT",
+            "industry": "Ph\u00e2n ph\u1ed1i h\u00e0ng chuy\u00ean d\u1ee5ng",
+            "exchange": "HOSE",
+            "price": 132.0,
+            "reference_price": 132.7,
+            "change_value": -0.6999999999999886,
+            "change_pct": -0.5275056518462612,
+            "signal": "SELL",
+            "signal_code": "SELL2",
+            "signal_side": "SELL",
+            "signal_status": "SELL",
+            "action": "H\u1ea1n ch\u1ebf mua m\u1edbi",
+            "entry_price": null,
+            "target1": null,
+            "target2": null,
+            "target3": null,
+            "target4": null,
+            "stop_loss": null,
+            "holding": false,
+            "last_signal_label": "SELL2",
+            "last_signal_time": "2026-04-20 00:00:00+07:00",
+            "signal_snapshot_time": "2026-05-14 23:32:21+07:00",
+            "last_volume": 368200.0,
+            "volume": 368200.0,
+            "snapshot_time": "2026-05-20T07:45:40+00:00",
+            "quote_is_live": false,
+            "quote_source": "vnstock_market_quote_snapshot",
+            "signal_is_live": false,
+            "signal_source": "screener_snapshot_latest",
+            "has_buy_today": false,
+            "has_buy_5": false,
+            "has_buy_10": false,
+            "has_buy_20": false,
+            "has_buy_60": false,
+            "has_sell_today": false,
+            "has_sell_5": false,
+            "has_sell_10": false,
+            "has_sell_20": false,
+            "has_sell_60": false
+        },
+        {
+            "symbol": "FTS",
+            "company_name": "C\u00f4ng ty C\u1ed5 ph\u1ea7n Ch\u1ee9ng kho\u00e1n FPT",
+            "industry": "M\u00f4i gi\u1edbi ch\u1ee9ng kho\u00e1n",
+            "exchange": "HOSE",
+            "price": 26.4,
+            "reference_price": 26.8,
+            "change_value": -0.40000000000000213,
+            "change_pct": -1.4925373134328437,
+            "signal": "SELL",
+            "signal_code": "SELL2",
+            "signal_side": "SELL",
+            "signal_status": "SELL",
+            "action": "H\u1ea1n ch\u1ebf mua m\u1edbi",
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/screener?keyword=HPG&page_size=10' | python -m json.tool | head -160
+{
+    "source": "postgres_base_redis_overlay",
+    "summary": {
+        "total": 1,
+        "buy": 0,
+        "hold": 1,
+        "sell": 0,
+        "failed": 0
+    },
+    "pagination": {
+        "page": 1,
+        "page_size": 10,
+        "total": 1,
+        "total_items": 1,
+        "total_pages": 1,
+        "has_next": false,
+        "has_prev": false,
+        "has_previous": false
+    },
+    "items": [
+        {
+            "symbol": "HPG",
+            "company_name": "C\u00f4ng ty C\u1ed5 ph\u1ea7n T\u1eadp \u0111o\u00e0n H\u00f2a Ph\u00e1t",
+            "industry": "Th\u00e9p v\u00e0 s\u1ea3n ph\u1ea9m th\u00e9p",
+            "exchange": "HOSE",
+            "price": 26.2,
+            "reference_price": 26.25,
+            "change_value": -0.05000000000000071,
+            "change_pct": -0.19047619047619319,
+            "signal": "HOLD",
+            "signal_code": "BUY1",
+            "signal_side": "BUY",
+            "signal_status": "HOLD",
+            "action": "N\u1eafm gi\u1eef th\u1eadn tr\u1ecdng",
+            "entry_price": 26.76,
+            "target1": 29.436,
+            "target2": 30.774,
+            "target3": 33.45,
+            "target4": 37.464,
+            "stop_loss": 24.8868,
+            "holding": true,
+            "last_signal_label": "BUY1",
+            "last_signal_time": "2026-05-13 00:00:00+07:00",
+            "signal_snapshot_time": "2026-05-14 23:37:17+07:00",
+            "last_volume": 38870800.0,
+            "volume": 38870800.0,
+            "snapshot_time": "2026-05-20T07:43:42+00:00",
+            "quote_is_live": false,
+            "quote_source": "vnstock_market_quote_snapshot",
+            "signal_is_live": false,
+            "signal_source": "screener_snapshot_latest",
+            "has_buy_today": false,
+            "has_buy_5": false,
+            "has_buy_10": false,
+            "has_buy_20": false,
+            "has_buy_60": false,
+            "has_sell_today": false,
+            "has_sell_5": false,
+            "has_sell_10": false,
+            "has_sell_20": false,
+            "has_sell_60": false
+        }
+    ],
+    "errors": [],
+    "filters": {
+        "page": 1,
+        "page_size": 10,
+        "signal": null,
+        "signal_code": null,
+        "exchange": null,
+        "industry": null,
+        "holding": null,
+        "keyword": "HPG",
+        "lookback": 20,
+        "system_side": null,
+        "price_rule": null,
+        "volume_rule": null,
+        "ma_rule": null,
+        "macd_rule": null,
+        "bb_rule": null,
+        "rsi_rule": null,
+        "psar_rule": null,
+        "ichimoku_rule": null,
+        "sort_by": "recent_signal"
+    },
+    "meta": {
+        "industries": [
+            "B\u00e1n l\u1ebb ph\u1ee9c h\u1ee3p",
+            "B\u1ea3o hi\u1ec3m nh\u00e2n th\u1ecd",
+            "B\u1ea3o hi\u1ec3m phi nh\u00e2n th\u1ecd",
+            "B\u1ea5t \u0111\u1ed9ng s\u1ea3n",
+            "Chuy\u1ec3n ph\u00e1t nhanh",
+            "Ch\u0103m s\u00f3c y t\u1ebf",
+            "Ch\u1ea5t th\u1ea3i & M\u00f4i tr\u01b0\u1eddng",
+            "Containers & \u0110\u00f3ng g\u00f3i",
+            "C\u00f4ng nghi\u1ec7p ph\u1ee9c h\u1ee3p",
+            "C\u00f4ng ngh\u1ec7 sinh h\u1ecdc",
+            "D\u01b0\u1ee3c ph\u1ea9m",
+            "D\u1ecbch v\u1ee5 M\u00e1y t\u00ednh",
+            "D\u1ecbch v\u1ee5 gi\u1ea3i tr\u00ed",
+            "D\u1ecbch v\u1ee5 ti\u00eau d\u00f9ng chuy\u00ean ng\u00e0nh",
+            "D\u1ecbch v\u1ee5 truy\u1ec1n th\u00f4ng",
+            "D\u1ecbch v\u1ee5 v\u1eadn t\u1ea3i",
+            "D\u1ee5ng c\u1ee5 y t\u1ebf",
+            "Gi\u1ea3i tr\u00ed & Truy\u1ec1n th\u00f4ng",
+            "Gi\u1ea7y d\u00e9p",
+            "H\u00e0ng May m\u1eb7c",
+            "H\u00e0ng c\u00e1 nh\u00e2n",
+            "H\u00e0ng kh\u00f4ng",
+            "H\u00e0ng \u0111i\u1ec7n & \u0111i\u1ec7n t\u1eed",
+            "Internet",
+            "Khai kho\u00e1ng",
+            "Khai th\u00e1c Than",
+            "Khai th\u00e1c v\u00e0ng",
+            "Kho b\u00e3i, h\u1eadu c\u1ea7n v\u00e0 b\u1ea3o d\u01b0\u1ee1ng",
+            "Kh\u00e1ch s\u1ea1n",
+            "Kim Lo\u1ea1i m\u00e0u",
+            "L\u00e2m s\u1ea3n v\u00e0 Ch\u1ebf bi\u1ebfn g\u1ed7",
+            "L\u1ed1p xe",
+            "M\u00e1y c\u00f4ng nghi\u1ec7p",
+            "M\u00f4i gi\u1edbi ch\u1ee9ng kho\u00e1n",
+            "Ng\u00e2n h\u00e0ng",
+            "Nh\u00e0 cung c\u1ea5p thi\u1ebft b\u1ecb",
+            "Nh\u00e0 h\u00e0ng v\u00e0 qu\u00e1n bar",
+            "Nh\u00f4m",
+            "Nh\u1ef1a, cao su & s\u1ee3i",
+            "Nu\u00f4i tr\u1ed3ng n\u00f4ng & h\u1ea3i s\u1ea3n",
+            "N\u01b0\u1edbc",
+            "Ph\u00e2n ph\u1ed1i h\u00e0ng chuy\u00ean d\u1ee5ng",
+            "Ph\u00e2n ph\u1ed1i th\u1ef1c ph\u1ea9m",
+            "Ph\u00e2n ph\u1ed1i x\u0103ng d\u1ea7u & kh\u00ed \u0111\u1ed1t",
+            "Ph\u1ea7n c\u1ee9ng",
+            "Ph\u1ea7n m\u1ec1m",
+            "Ph\u1ee5 t\u00f9ng \u00f4 t\u00f4",
+            "Qu\u1ea3n l\u00fd t\u00e0i s\u1ea3n",
+            "Qu\u1ef9 \u0111\u1ea7u t\u01b0",
+            "S\u00e1ch, \u1ea5n b\u1ea3n & s\u1ea3n ph\u1ea9m v\u0103n h\u00f3a",
+            "S\u1ea3n ph\u1ea9m h\u00f3a d\u1ea7u, N\u00f4ng d\u01b0\u1ee3c & H\u00f3a ch\u1ea5t kh\u00e1c",
+            "S\u1ea3n xu\u1ea5t & Ph\u00e2n ph\u1ed1i \u0110i\u1ec7n",
+            "S\u1ea3n xu\u1ea5t bia",
+            "S\u1ea3n xu\u1ea5t gi\u1ea5y",
+            "S\u1ea3n xu\u1ea5t v\u00e0 Khai th\u00e1c d\u1ea7u kh\u00ed",
+            "S\u1ea3n xu\u1ea5t \u00f4 t\u00f4",
+            "Thi\u1ebft b\u1ecb gia d\u1ee5ng",
+            "Thi\u1ebft b\u1ecb vi\u1ec5n th\u00f4ng",
+            "Thi\u1ebft b\u1ecb v\u00e0 D\u1ecbch v\u1ee5 D\u1ea7u kh\u00ed",
+            "Thi\u1ebft b\u1ecb v\u0103n ph\u00f2ng",
+            "Thi\u1ebft b\u1ecb y t\u1ebf",
+            "Thi\u1ebft b\u1ecb \u0111i\u1ec7n",
+            "Thu\u1ed1c l\u00e1",
+            "Th\u00e9p v\u00e0 s\u1ea3n ph\u1ea9m th\u00e9p",
+            "Th\u1ef1c ph\u1ea9m",
+            "Ti\u1ec7n \u00edch kh\u00e1c",
+            "T\u00e0i ch\u00ednh c\u00e1 nh\u00e2n",
+            "T\u00e0i ch\u00ednh \u0111\u1eb7c bi\u1ec7t",
+            "T\u00e1i b\u1ea3o hi\u1ec3m",
+            "T\u01b0 V\u1ea5n, \u0110\u1ecbnh gi\u00e1, M\u00f4i gi\u1edbi B\u1ea5t \u0111\u1ed9ng s\u1ea3n",
+            "T\u01b0 v\u1ea5n & H\u1ed7 tr\u1ee3 KD",
+            "Vang & R\u01b0\u1ee3u m\u1ea1nh",
+            "Vi\u1ec5n th\u00f4ng c\u1ed1 \u0111\u1ecbnh",
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/stocks/FPT/chart?mode=mid&timeframe=D&bars_limit=5' | python -m json.tool | head -160
+{
+    "symbol": "FPT",
+    "mode": "mid",
+    "timeframe": "D",
+    "source": "vnstock_data_market",
+    "runtime_source": "vnstock_first_dnse_overlay",
+    "has_current_overlay": true,
+    "current_overlay": {
+        "enabled": true,
+        "source": "vnstock_market_quote_snapshot",
+        "time": "2026-05-20"
+    },
+    "bars": [
+        {
+            "time": "2026-05-14",
+            "open": 71.1,
+            "high": 75.3,
+            "low": 71.0,
+            "close": 73.9,
+            "volume": 21565500.0,
+            "candle_color": "#dc2626",
+            "signal_label": null,
+            "signal_side": null,
+            "is_holding": false,
+            "entry_date": "2026-02-09",
+            "entry_price": 99.0,
+            "exit_date": "2026-02-25",
+            "exit_price": 89.1,
+            "bars_held": 60,
+            "stop_loss": 92.07,
+            "target1": 108.9,
+            "target2": 113.85,
+            "target3": 123.75,
+            "target4": 138.6
+        },
+        {
+            "time": "2026-05-15",
+            "open": 74.2,
+            "high": 74.2,
+            "low": 72.7,
+            "close": 72.9,
+            "volume": 6386100.0,
+            "candle_color": "#dc2626",
+            "signal_label": null,
+            "signal_side": null,
+            "is_holding": false,
+            "entry_date": "2026-02-09",
+            "entry_price": 99.0,
+            "exit_date": "2026-02-25",
+            "exit_price": 89.1,
+            "bars_held": 61,
+            "stop_loss": 92.07,
+            "target1": 108.9,
+            "target2": 113.85,
+            "target3": 123.75,
+            "target4": 138.6
+        },
+        {
+            "time": "2026-05-18",
+            "open": 72.9,
+            "high": 75.3,
+            "low": 72.0,
+            "close": 74.9,
+            "volume": 18323700.0,
+            "candle_color": "#dc2626",
+            "signal_label": null,
+            "signal_side": null,
+            "is_holding": false,
+            "entry_date": "2026-02-09",
+            "entry_price": 99.0,
+            "exit_date": "2026-02-25",
+            "exit_price": 89.1,
+            "bars_held": 62,
+            "stop_loss": 92.07,
+            "target1": 108.9,
+            "target2": 113.85,
+            "target3": 123.75,
+            "target4": 138.6
+        },
+        {
+            "time": "2026-05-19",
+            "open": 75.0,
+            "high": 75.8,
+            "low": 74.3,
+            "close": 74.5,
+            "volume": 11279900.0,
+            "candle_color": "#dc2626",
+            "signal_label": null,
+            "signal_side": null,
+            "is_holding": false,
+            "entry_date": "2026-02-09",
+            "entry_price": 99.0,
+            "exit_date": "2026-02-25",
+            "exit_price": 89.1,
+            "bars_held": 63,
+            "stop_loss": 92.07,
+            "target1": 108.9,
+            "target2": 113.85,
+            "target3": 123.75,
+            "target4": 138.6
+        },
+        {
+            "time": "2026-05-20",
+            "open": 74.8,
+            "high": 78.5,
+            "low": 72.8,
+            "close": 77.7,
+            "volume": 24987500.0,
+            "candle_color": "#22c55e",
+            "signal_label": "BUY 1",
+            "signal_side": "BUY",
+            "is_holding": true,
+            "entry_date": "2026-05-20",
+            "entry_price": 77.7,
+            "exit_date": null,
+            "exit_price": null,
+            "bars_held": 0,
+            "stop_loss": 72.261,
+            "target1": 85.47,
+            "target2": 89.355,
+            "target3": 97.125,
+            "target4": 108.78
+        }
+    ],
+    "ma_lines": {
+        "ma10": [
+            {
+                "time": "2016-01-15",
+                "value": 8.721
+            },
+            {
+                "time": "2016-01-18",
+                "value": 8.666999999999998
+            },
+            {
+                "time": "2016-01-19",
+                "value": 8.617
+            },
+            {
+                "time": "2016-01-20",
+                "value": 8.561
+            },
+            {
+                "time": "2016-01-21",
+                "value": 8.522
+            },
+            {
+                "time": "2016-01-22",
+                "value": 8.494
+            },
+            {
+                "time": "2016-01-25",
+                "value": 8.516
+            },
+            {
+                "time": "2016-01-26",
+                "value": 8.497
+            },
+            {
+                "time": "2016-01-27",
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/live-ohlc/FPT?resolution=1' | python -m json.tool | head -160
+{
+    "symbol": "FPT",
+    "resolution": "1",
+    "found": false,
+    "item": null,
+    "quote": {
+        "symbol": "FPT",
+        "price": 77.7,
+        "last_price": 77.7,
+        "reference_price": 74.5,
+        "basic_price": 74.5,
+        "open": 74.8,
+        "high": 78.5,
+        "low": 72.8,
+        "volume": 24987500,
+        "change": 3.200000000000003,
+        "change_value": 3.200000000000003,
+        "change_pct": 4.295302013422822,
+        "snapshot_time": "2026-05-20T07:43:42+00:00",
+        "updated_at": "2026-05-20T07:43:42+00:00",
+        "source": "vnstock_market_quote_snapshot",
+        "quote_is_live": false,
+        "exchange": "STO",
+        "board_id": "G1",
+        "isin": "VN000000FPT1",
+        "ceiling_price": null,
+        "floor_price": null,
+        "bid_price_1": 77.6,
+        "bid_volume_1": 111900,
+        "bid_vol_1": 111900,
+        "bid_price_2": 77.5,
+        "bid_volume_2": 109200,
+        "bid_vol_2": 109200,
+        "bid_price_3": 77.4,
+        "bid_volume_3": 1500,
+        "bid_vol_3": 1500,
+        "ask_price_1": 77.7,
+        "ask_volume_1": 65900,
+        "ask_vol_1": 65900,
+        "ask_price_2": 77.8,
+        "ask_volume_2": 207400,
+        "ask_vol_2": 207400,
+        "ask_price_3": 77.9,
+        "ask_volume_3": 153400,
+        "ask_vol_3": 153400,
+        "total_bid_volume": null,
+        "total_ask_volume": null,
+        "source_orderbook": "dnse_quote_ws",
+        "last_volume": 300,
+        "value": 1894.54708,
+        "average_price": null,
+        "side": null,
+        "trading_session_id": "40",
+        "quantity_multiplier": 10,
+        "realtime_source": null
+    }
+}
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/market/recent-events' | python -m json.tool | head -160
+{
+    "detail": "Not Found"
+}
+[exit=0]
+$ curl -s --max-time 30 'http://127.0.0.1:8000/api/v1/market/event-count/board' | python -m json.tool | head -160
+{
+    "detail": "Not Found"
+}
+[exit=0]
+
+====================================================================================================
+8. WATCHLIST / NOTIFICATION SERVICES DIRECT
+====================================================================================================
+$ python - <<'PY2'
+from app.db.repos.watchlist_notification_state_repo import list_all_watchlist_users
+print('watchlist_users', list_all_watchlist_users())
+PY2
+watchlist_users ['19ed8251-7945-4b51-9bdf-85d877aedeca', '615777ea-afbd-4b62-a345-911af2b49cb2', 'admin-demo', 'b9c898cd-d9d5-4e3b-8ff8-b1dc8d4c071f', 'cd20556c-4d40-4518-90d1-18118a9cda1d', 'test-user-local']
+[exit=0]
+$ python - <<'PY2'
+from app.services.dashboard_watchlist_service import _build_summary
+sample=[
+ {'symbol':'A','system_signal_status':'MUA'},
+ {'symbol':'B','system_signal_status':'NẮM GIỮ'},
+ {'symbol':'C','system_signal_status':'THEO DÕI'},
+ {'symbol':'D','system_signal_status':'BÁN'},
+]
+print(_build_summary(sample))
+PY2
+{'total': 4, 'buy': 1, 'hold': 1, 'sell': 1, 'watch': 1, 'failed': 0}
+[exit=0]
+
+====================================================================================================
+9. RUNTIME SCRIPTS CONTENT
+====================================================================================================
+
+====================================================================================================
+FILE: scripts/local_runtime/start_dnse_full_market.sh
+====================================================================================================
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd ~/projects/datcapital-stock/backend
+source .venv/bin/activate
+
+pkill -f "probe_dnse_market_ws.py" || true
+pkill -f "run_dnse_market_stream.py" || true
+pkill -f "run_dnse_market_stream_v2.py" || true
+pkill -f "run_dnse_index_stream.py" || true
+pkill -f "sync_market_indices_to_redis.py" || true
+pkill -f "run_app_realtime_stream.py" || true
+pkill -f "run_realtime_mid_d_signal_worker.py" || true
+
+export PYTHONPATH=.
+
+pkill -f "run_watchlist_notification_worker.py" || true
+
+python scripts/run_watchlist_notification_worker.py \
+  --interval 30 &
+  
+python scripts/build_realtime_universe.py \
+  --include LPB,VVS,VN30F1M \
+  --screener-limit 1200 \
+  --ranking-limit 50
+
+python scripts/snapshot_market_quotes_from_vnstock.py \
+  --quote-ttl 129600 \
+  --snapshot-ttl 129600
+
+pkill -f "sync_dnse_redis_to_market_state_db.py" || true
+
+python scripts/sync_dnse_redis_to_market_state_db.py \
+  --loop \
+  --interval 2 &
+  
+python scripts/run_realtime_mid_d_signal_worker.py \
+  --symbols-file storage/runtime/realtime_symbols.txt \
+  --interval 120 \
+  --ttl 600 \
+  --quiet &
+  
+SYMBOLS="$(cat storage/runtime/realtime_symbols.txt)"
+
+if [ -z "$SYMBOLS" ]; then
+  echo "No realtime symbols found."
+  exit 1
+fi
+
+echo "Starting DNSE stream with symbol count:"
+python - <<'PY'
+from pathlib import Path
+symbols = Path("storage/runtime/realtime_symbols.txt").read_text().strip().split(",")
+symbols = [s for s in symbols if s]
+print(len(symbols))
+print(",".join(symbols[:30]))
+PY
+
+export PYTHONPATH=../external_dnse_openapi_sdk/python:.
+
+python scripts/run_dnse_market_stream_v2.py \
+  --symbols "$SYMBOLS" \
+  --ohlc-symbols FPT,HPG,SSI,VIX,MBB,TCB,VND,VIC,LPB,VVS,VNINDEX,VN30,HNX,UPCOM,VN30F1M \
+  --indices VNINDEX,VN30,HNX,UPCOM \
+  --seconds 0
+
+
+====================================================================================================
+FILE: scripts/run_realtime_mid_d_signal_worker.py
+====================================================================================================
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import signal
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+
+from app.db.repos.live_quote_repo import get_live_quote
+from app.db.repos.live_signal_repo import set_live_signal
+from app.services.stock_chart_runtime_service import get_stock_chart_payload_runtime
+
+
+MODE = "mid"
+TIMEFRAME = "D"
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def normalize_symbol(value: Any) -> str:
+    return str(value or "").strip().upper()
+
+
+def safe_float(value: Any) -> float | None:
+    if value is None:
+        return None
+
+    try:
+        number = float(value)
+    except Exception:
+        return None
+
+    if number != number:
+        return None
+
+    return number
+
+
+def safe_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+
+    if isinstance(value, str):
+        return value.strip().lower() in {"1", "true", "yes", "y", "on"}
+
+    return bool(value)
+
+
+def safe_text(value: Any) -> str | None:
+    if value is None:
+        return None
+
+    text = str(value).strip()
+    return text or None
+
+
+def load_env() -> None:
+    env_path = BACKEND_DIR / ".env"
+    if env_path.exists():
+        load_dotenv(env_path)
+
+    load_dotenv()
+
+
+def parse_symbols(value: str) -> list[str]:
+    out: list[str] = []
+    seen: set[str] = set()
+
+    for raw in str(value or "").replace("\n", ",").split(","):
+        symbol = normalize_symbol(raw)
+
+        if not symbol or symbol in seen:
+            continue
+
+        seen.add(symbol)
+        out.append(symbol)
+
+    return out
+
+
+def load_symbols(symbols_arg: str | None, symbols_file: str | None) -> list[str]:
+    if symbols_arg:
+        return parse_symbols(symbols_arg)
+
+    if symbols_file:
+        path = Path(symbols_file).expanduser()
+    else:
+        path = BACKEND_DIR / "storage" / "runtime" / "realtime_symbols.txt"
+
+    if not path.exists():
+        return []
+
+    return parse_symbols(path.read_text(encoding="utf-8"))
+
+
+def latest_bar(payload: dict[str, Any]) -> dict[str, Any] | None:
+    bars = payload.get("bars")
+
+    if not isinstance(bars, list) or not bars:
+        return None
+
+    for item in reversed(bars):
+        if isinstance(item, dict):
+            return item
+
+    return None
+
+
+def latest_marker_for_bar(
+    payload: dict[str, Any],
+    bar_time: str | None,
+) -> dict[str, Any] | None:
+    markers = payload.get("markers")
+
+    if not isinstance(markers, list) or not markers:
+        return None
+
+    if bar_time:
+        for item in reversed(markers):
+            if isinstance(item, dict) and str(item.get("time")) == str(bar_time):
+                return item
+
+    for item in reversed(markers):
+        if isinstance(item, dict):
+            return item
+
+    return None
+
+
+def normalize_signal_side(value: Any) -> str | None:
+    text = safe_text(value)
+    if not text:
+        return None
+
+    upper = text.upper()
+
+    if upper.startswith("BUY") or upper == "MUA":
+        return "BUY"
+
+    if upper.startswith("SELL") or upper == "BÁN":
+        return "SELL"
+
+    return upper
+
+
+def vietnamese_signal(side: str | None, holding: bool) -> str:
+    clean = normalize_signal_side(side)
+
+    if clean == "BUY":
+        return "Mua"
+
+    if clean == "SELL":
+        return "Bán"
+
+    if holding:
+        return "Nắm giữ"
+
+    return "Theo dõi"
+
+def normalize_signal_code(value: Any) -> str | None:
+    text = safe_text(value)
+    if not text:
+        return None
+
+    # Chuẩn hoá "BUY 1" -> "BUY1", "SELL 2" -> "SELL2" để so sánh.
+    return text.upper().replace(" ", "")
+
+
+def display_signal_code(value: Any) -> str | None:
+    text = safe_text(value)
+    if not text:
+        return None
+
+    upper = text.upper().replace(" ", "")
+
+    if upper.startswith("BUY") and len(upper) > 3:
+        return f"BUY {upper[3:]}"
+
+    if upper.startswith("SELL") and len(upper) > 4:
+        return f"SELL {upper[4:]}"
+
+    return text.upper()
+
+
+def marker_side(marker: dict[str, Any] | None) -> str | None:
+    if not marker:
+        return None
+
+    return normalize_signal_side(
+        marker.get("side")
+        or marker.get("signal_side")
+        or marker.get("signal")
+        or marker.get("type")
+    )
+
+
+def marker_code(marker: dict[str, Any] | None) -> str | None:
+    if not marker:
+        return None
+
+    raw = (
+        marker.get("signal_code")
+        or marker.get("label")
+        or marker.get("text")
+        or marker.get("code")
+    )
+
+    return display_signal_code(raw)
+
+
+def _is_signal_marker(marker: dict[str, Any]) -> bool:
+    side = marker_side(marker)
+    code = normalize_signal_code(
+        marker.get("signal_code")
+        or marker.get("label")
+        or marker.get("text")
+        or marker.get("code")
+    )
+
+    return bool(
+        side in {"BUY", "SELL"}
+        or (code and (code.startswith("BUY") or code.startswith("SELL")))
+    )
+
+
+def find_marker_on_date(
+    payload: dict[str, Any],
+    bar_time: str | None,
+) -> dict[str, Any] | None:
+    """
+    Marker phát sinh đúng trong phiên hiện tại.
+    Đây là cơ sở duy nhất để kết luận trạng thái MUA/BÁN hôm nay.
+    """
+    if not bar_time:
+        return None
+
+    markers = payload.get("markers")
+    if not isinstance(markers, list):
+        return None
+
+    for item in reversed(markers):
+        if not isinstance(item, dict):
+            continue
+
+        if str(item.get("time")) != str(bar_time):
+            continue
+
+        if _is_signal_marker(item):
+            return item
+
+    return None
+
+
+def find_latest_signal_marker(payload: dict[str, Any]) -> dict[str, Any] | None:
+    """
+    Marker BUY/SELL gần nhất trong toàn bộ lịch sử chart.
+    Đây là card tín hiệu gần nhất: BUY1 / BUY2 / SELL1...
+    """
+    markers = payload.get("markers")
+    if not isinstance(markers, list):
+        return None
+
+    for item in reversed(markers):
+        if not isinstance(item, dict):
+            continue
+
+        if _is_signal_marker(item):
+            return item
+
+    return None
+
+
+def is_green_system_candle(
+    bar: dict[str, Any],
+    current_position: dict[str, Any],
+) -> bool:
+    """
+    Nến hệ thống xanh/đỏ phải ưu tiên trạng thái do engine sinh ra.
+    Không dùng màu nến giá thường để thay thế khi engine đã có candle_state.
+    """
+    texts = [
+        bar.get("candle_state"),
+        bar.get("candle_color"),
+        bar.get("system_state"),
+        current_position.get("candle_state"),
+        current_position.get("status"),
+    ]
+
+    joined = " ".join(str(x or "").upper() for x in texts)
+
+    if any(token in joined for token in ["RED", "ĐỎ", "DO", "BEAR", "SELL"]):
+        return False
+
+    if any(token in joined for token in ["GREEN", "XANH", "BUY_HOLD", "HOLD", "BULL", "BUY"]):
+        return True
+
+    return safe_bool(current_position.get("holding"))
+
+
+def build_system_state(
+    *,
+    today_side: str | None,
+    today_code: str | None,
+    is_green_candle: bool,
+) -> tuple[str, str, str]:
+    """
+    Return:
+      label, status, recommendation
+    """
+    clean_code = normalize_signal_code(today_code)
+
+    if today_side == "BUY":
+        if clean_code == "BUY1":
+            return "Mua", "MUA", "Có thể mua thăm dò"
+        if clean_code == "BUY2":
+            return "Mua", "MUA", "Có thể mua"
+        if clean_code == "BUY3":
+            return "Mua", "MUA", "Có thể mua khi xác nhận"
+        return "Mua", "MUA", "Có thể mua"
+
+    if today_side == "SELL":
+        return "Bán", "BÁN", "Có thể bán / thoát vị thế"
+
+    if is_green_candle:
+        return "Nắm giữ", "NẮM GIỮ", "Tiếp tục nắm giữ"
+
+    return "Theo dõi", "THEO DÕI", "Tiếp tục theo dõi"
+
+def build_live_signal_payload(symbol: str) -> dict[str, Any] | None:
+    chart = get_stock_chart_payload_runtime(
+        symbol=symbol,
+        mode=MODE,
+        timeframe=TIMEFRAME,
+        limit=None,
+        include_current_overlay=True,
+        allow_legacy_fallback=True,
+    )
+
+    if not isinstance(chart, dict) or not chart:
+        return None
+
+    bar = latest_bar(chart)
+    if not bar:
+        return None
+
+    bar_time = safe_text(bar.get("time"))
+
+    current_position = chart.get("current_position")
+    if not isinstance(current_position, dict):
+        current_position = {}
+
+    target_levels = chart.get("target_levels")
+    if not isinstance(target_levels, dict):
+        target_levels = {}
+
+    today_marker = find_marker_on_date(chart, bar_time)
+    today_side = marker_side(today_marker)
+    today_code = marker_code(today_marker)
+
+    latest_marker = find_latest_signal_marker(chart)
+    latest_side = marker_side(latest_marker)
+    latest_code = marker_code(latest_marker)
+    latest_time = safe_text(latest_marker.get("time")) if latest_marker else None
+
+    holding = safe_bool(
+        bar.get("is_holding")
+        if bar.get("is_holding") is not None
+        else current_position.get("holding")
+    )
+
+    green_candle = is_green_system_candle(bar, current_position)
+
+    system_label, system_status, recommendation = build_system_state(
+        today_side=today_side,
+        today_code=today_code,
+        is_green_candle=green_candle,
+    )
+
+    event_signal_date = bar_time if today_side in {"BUY", "SELL"} else None
+
+    quote = get_live_quote(symbol) or {}
+
+    price = (
+        safe_float(quote.get("last_price"))
+        or safe_float(quote.get("price"))
+        or safe_float(bar.get("close"))
+    )
+
+    reference_price = (
+        safe_float(quote.get("reference_price"))
+        or safe_float(quote.get("basic_price"))
+    )
+
+    change = safe_float(quote.get("change_value"))
+    if change is None:
+        change = safe_float(quote.get("change"))
+
+    if change is None and price is not None and reference_price is not None:
+        change = price - reference_price
+
+    change_pct = safe_float(quote.get("change_pct"))
+    if (
+        change_pct is None
+        and change is not None
+        and reference_price not in (None, 0)
+    ):
+        change_pct = change / reference_price * 100.0
+
+    volume = (
+        safe_float(quote.get("volume"))
+        or safe_float(quote.get("total_volume"))
+        or safe_float(bar.get("volume"))
+    )
+
+    entry_price = safe_float(
+        current_position.get("entry_price")
+        if current_position.get("entry_price") is not None
+        else bar.get("entry_price")
+    )
+
+    target1 = safe_float(
+        target_levels.get("target1")
+        if target_levels.get("target1") is not None
+        else bar.get("target1")
+    )
+    target2 = safe_float(
+        target_levels.get("target2")
+        if target_levels.get("target2") is not None
+        else bar.get("target2")
+    )
+    target3 = safe_float(
+        target_levels.get("target3")
+        if target_levels.get("target3") is not None
+        else bar.get("target3")
+    )
+    target4 = safe_float(
+        target_levels.get("target4")
+        if target_levels.get("target4") is not None
+        else bar.get("target4")
+    )
+    stop_loss = safe_float(
+        target_levels.get("stop_loss")
+        if target_levels.get("stop_loss") is not None
+        else bar.get("stop_loss")
+    )
+
+    candle_state = (
+        safe_text(current_position.get("candle_state"))
+        or safe_text(bar.get("candle_state"))
+        or safe_text(bar.get("candle_color"))
+    )
+
+    now = now_iso()
+    source = "datcap_realtime_mid_d_signal_worker"
+
+    return {
+        "symbol": symbol,
+        "mode": MODE,
+        "timeframe": TIMEFRAME,
+
+        "signal": system_label,
+        "label": system_label,
+        "status": system_status,
+        "system_signal": system_status,
+        "system_signal_label": system_label,
+        "system_signal_status": system_status,
+
+        "signal_side": today_side,
+        "side": today_side,
+
+        "action": recommendation,
+        "recommendation": recommendation,
+
+        "
+
+====================================================================================================
+FILE: scripts/run_watchlist_notification_worker.py
+====================================================================================================
+from __future__ import annotations
+
+import argparse
+import signal
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from dotenv import load_dotenv
+
+from app.services.watchlist_notification_service import (
+    process_watchlist_notifications_for_all_users,
+)
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Datcap watchlist notification worker")
+    parser.add_argument("--interval", type=float, default=30.0)
+    parser.add_argument("--once", action="store_true")
+    args = parser.parse_args()
+
+    load_dotenv(BACKEND_DIR / ".env")
+    load_dotenv()
+
+    stop = False
+
+    def _stop(*_: Any) -> None:
+        nonlocal stop
+        stop = True
+
+    signal.signal(signal.SIGINT, _stop)
+    signal.signal(signal.SIGTERM, _stop)
+
+    while True:
+        started = time.time()
+
+        try:
+            result = process_watchlist_notifications_for_all_users()
+            print(
+                {
+                    "service": "watchlist_notification_worker",
+                    "result": result,
+                    "updated_at": now_iso(),
+                },
+                flush=True,
+            )
+        except Exception as exc:
+            print(
+                {
+                    "service": "watchlist_notification_worker",
+                    "error": repr(exc),
+                    "updated_at": now_iso(),
+                },
+                flush=True,
+            )
+
+        if args.once or stop:
+            break
+
+        time.sleep(max(args.interval - (time.time() - started), 5.0))
+
+
+if __name__ == "__main__":
+    main()
+
+====================================================================================================
+FILE: scripts/sync_dnse_redis_to_market_state_db.py
+====================================================================================================
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from datetime import datetime
+from typing import Any
+
+import redis
+
+from app.db.postgres_sync import get_postgres_connection
+
+
+INDEX_SYMBOLS = {"VNINDEX", "VN30", "HNX", "UPCOM", "HNXINDEX", "UPINDEX", "UPCOMINDEX"}
+
+
+def safe_float(value: Any) -> float | None:
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except Exception:
+        return None
+    if number != number:
+        return None
+    return number
+
+
+def safe_int(value: Any) -> int | None:
+    if value is None:
+        return None
+    try:
+        return int(float(value))
+    except Exception:
+        return None
+
+
+def safe_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
+
+def is_dnse_live_payload(payload: dict[str, Any]) -> bool:
+    source = str(payload.get("source") or "")
+
+    # quote_is_live dùng cho GIÁ khớp/last price.
+    # Orderbook live không có nghĩa là last_price cũng live.
+    return source.startswith("dnse_trade")
+
+
+def is_snapshot_payload(payload: dict[str, Any]) -> bool:
+    source = str(payload.get("source") or "")
+    return source.startswith("vnstock_") or source in {"market_ohlc_bars_latest", "screener_snapshot_latest"}
+
+
+def normalize_stock_price(value: Any, *, source: str | None = None) -> float | None:
+    number = safe_float(value)
+
+    if number is None:
+        return None
+
+    # Với snapshot intraday, price=0 thường là không có giá khớp hợp lệ,
+    # không phải cổ phiếu giảm 100%.
+    if number <= 0:
+        return None
+
+    return number
+
+def norm_symbol(value: Any) -> str | None:
+    text = safe_text(value)
+    return text.upper() if text else None
+
+
+def norm_index_symbol(symbol: str) -> str:
+    upper = symbol.upper()
+    if upper in {"HNXINDEX"}:
+        return "HNX"
+    if upper in {"UPINDEX", "UPCOMINDEX"}:
+        return "UPCOM"
+    return upper
+
+
+def norm_exchange(value: Any) -> str | None:
+    text = safe_text(value)
+    if not text:
+        return None
+
+    upper = text.upper()
+    if upper in {"HOSE", "HSX", "STO"}:
+        return "HOSE"
+    if upper in {"HNX", "STX"}:
+        return "HNX"
+    if upper in {"UPCOM", "UPC", "UPX"}:
+        return "UPCOM"
+    return upper
+
+
+def normalize_index_value(value: Any) -> float | None:
+    number = safe_float(value)
+    if number is None:
+        return None
+
+    # DNSE grossTradeAmount của index thường là tỷ đồng.
+    # DB/UI đang dùng VND cho money_flow/value.
+    if 0 < abs(number) < 1_000_000_000:
+        return number * 1_000_000_000
+
+    return number
+
+
+def parse_json(raw: str | None) -> dict[str, Any]:
+    if not raw:
+        return {}
+    try:
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else {}
+    except Exception:
+        return {}
+
+
+def get_redis() -> redis.Redis:
+    return redis.from_url(
+        os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0"),
+        decode_responses=True,
+    )
+
+
+def compute_change(
+    *,
+    price: float | None,
+    reference_price: float | None,
+    change_value: Any,
+    change_pct: Any,
+) -> tuple[float | None, float | None]:
+    existing_change = safe_float(change_value)
+    existing_pct = safe_float(change_pct)
+
+    if existing_change is not None or existing_pct is not None:
+        return existing_change, existing_pct
+
+    if price is not None and reference_price not in (None, 0):
+        change = price - reference_price
+        return change, change / reference_price * 100
+
+    return None, None
+
+
+def upsert_index(cur, payload: dict[str, Any]) -> bool:
+    symbol = norm_symbol(payload.get("symbol") or payload.get("indexName"))
+    if not symbol:
+        return False
+
+    symbol = norm_index_symbol(symbol)
+    if symbol not in {"VNINDEX", "VN30", "HNX", "UPCOM"}:
+        return False
+
+    last_price = safe_float(payload.get("last_price") or payload.get("price"))
+    reference_price = safe_float(payload.get("reference_price") or payload.get("priorValueIndexes"))
+    change_value, change_pct = compute_change(
+        price=last_price,
+        reference_price=reference_price,
+        change_value=payload.get("change_value") if payload.get("change_value") is not None else payload.get("change"),
+        change_pct=payload.get("change_pct"),
+    )
+
+    cur.execute(
+        """
+        INSERT INTO market_index_latest (
+            symbol,
+            name,
+            last_price,
+            reference_price,
+            open,
+            high,
+            low,
+            change_value,
+            change_pct,
+            volume,
+            value,
+            advancers,
+            decliners,
+            unchanged,
+            ceiling,
+            floor,
+            source,
+            is_live,
+            snapshot_time,
+            updated_at
+        )
+        VALUES (
+            %(symbol)s,
+            %(name)s,
+            %(last_price)s,
+            %(reference_price)s,
+            %(open)s,
+            %(high)s,
+            %(low)s,
+            %(change_value)s,
+            %(change_pct)s,
+            %(volume)s,
+            %(value)s,
+            %(advancers)s,
+            %(decliners)s,
+            %(unchanged)s,
+            %(ceiling)s,
+            %(floor)s,
+            %(source)s,
+            true,
+            %(snapshot_time)s,
+            now()
+        )
+        ON CONFLICT (symbol)
+        DO UPDATE SET
+            name = COALESCE(EXCLUDED.name, market_index_latest.name),
+            last_price = COALESCE(EXCLUDED.last_price, market_index_latest.last_price),
+            reference_price = COALESCE(EXCLUDED.reference_price, market_index_latest.reference_price),
+            open = COALESCE(EXCLUDED.open, market_index_latest.open),
+            high = COALESCE(EXCLUDED.high, market_index_latest.high),
+            low = COALESCE(EXCLUDED.low, market_index_latest.low),
+            change_value = COALESCE(EXCLUDED.change_value, market_index_latest.change_value),
+            change_pct = COALESCE(EXCLUDED.change_pct, market_index_latest.change_pct),
+            volume = COALESCE(EXCLUDED.volume, market_index_latest.volume),
+            value = COALESCE(EXCLUDED.value, market_index_latest.value),
+            advancers = COALESCE(EXCLUDED.advancers, market_index_latest.advancers),
+            decliners = COALESCE(EXCLUDED.decliners, market_index_latest.decliners),
+            unchanged = COALESCE(EXCLUDED.unchanged, market_index_latest.unchanged),
+            ceiling = COALESCE(EXCLUDED.ceiling, market_index_latest.ceiling),
+            floor = COALESCE(EXCLUDED.floor, market_index_latest.floor),
+            source = COALESCE(EXCLUDED.source, market_index_latest.source),
+            is_live = true,
+            snapshot_time = COALESCE(EXCLUDED.snapshot_time, market_index_latest.snapshot_time),
+            updated_at = now()
+        """,
+        {
+            "symbol": symbol,
+            "name": payload.get("name") or symbol,
+            "last_price": last_price,
+            "reference_price": reference_price,
+            "open": safe_float(payload.get("open")),
+            "high": safe_float(payload.get("high")),
+            "low": safe_float(payload.get("low")),
+            "change_value": change_value,
+            "change_pct": change_pct,
+            "volume": safe_float(payload.get("volume")),
+            "value": normalize_index_value(payload.get("value")),
+            "advancers": safe_int(payload.get("advancers") if payload.get("advancers") is not None else payload.get("advances")),
+            "decliners": safe_int(payload.get("decliners") if payload.get("decliners") is not None else payload.get("declines")),
+            "unchanged": safe_int(payload.get("unchanged")),
+            "ceiling": safe_int(payload.get("ceiling") if payload.get("ceiling") is not None else payload.get("ceilings")),
+            "floor": safe_int(payload.get("floor") if payload.get("floor") is not None else payload.get("floors")),
+            "source": payload.get("source") or "dnse_redis_index",
+            "snapshot_time": payload.get("snapshot_time"),
+        },
+    )
+    
+
+
+    return True
+
+
+def upsert_quote(cur, payload: dict[str, Any]) -> bool:
+    symbol = norm_symbol(payload.get("symbol"))
+    if not symbol:
+        return False
+
+    if symbol in INDEX_SYMBOLS:
+        return False
+
+    quote_source = (
+        payload.get("source")
+        or payload.get("source_orderbook")
+        or payload.get("source_security")
+        or "dnse_redis_quote"
+    )
+
+    price = normalize_stock_price(
+        payload.get("last_price") if payload.get("last_price") is not None else payload.get("price"),
+        source=str(quote_source),
+    )
+    reference_price = safe_float(payload.get("reference_price") or payload.get("basic_price"))
+    change_value, change_pct = compute_change(
+        price=price,
+        reference_price=reference_price,
+        change_value=payload.get("change_value") if payload.get("change_value") is not None else payload.get("change"),
+        change_pct=payload.get("change_pct"),
+    )
+
+    volume = safe_float(payload.get("volume"))
+    value = safe_float(payload.get("value"))
+
+    # Với cổ phiếu, price thường là nghìn đồng, volume là cổ phiếu.
+    computed_value = price * 1000 * volume if price is not None and volume is not None else None
+    if computed_value is not None and (value is None or value <= 0 or value < computed_value * 0.05):
+        value = computed_value
+
+    exchange = norm_exchange(payload.get("exchange") or payload.get("market_id") or payload.get("marketId"))
+
+    cur.execute(
+        """
+        WITH meta AS (
+            SELECT company_name, exchange, industry, sector
+            FROM company_master
+            WHERE UPPER(symbol)=UPPER(%(symbol)s)
+            LIMIT 1
+        )
+        INSERT INTO market_quote_latest (
+            symbol,
+            company_name,
+            exchange,
+            industry,
+            sector,
+            price,
+            reference_price,
+            open,
+            high,
+            low,
+            ceiling_price,
+            floor_price,
+            change_value,
+            change_pct,
+            volume,
+            value,
+            bid_price_1,
+            bid_volume_1,
+            ask_price_1,
+            ask_volume_1,
+            quote_source,
+            quote_is_live,
+            snapshot_time,
+            updated_at
+        )
+        SELECT
+            %(symbol)s,
+            meta.company_name,
+            COALESCE(%(exchange)s, meta.exchange),
+            meta.industry,
+            meta.sector,
+            %(price)s,
+            %(reference_price)s,
+            %(open)s,
+            %(high)s,
+            %(low)s,
+            %(ceiling_price)s,
+            %(floor_price)s,
+            %(change_value)s,
+            %(change_pct)s,
+            %(volume)s,
+            %(value)s,
+            %(bid_price_1)s,
+            %(bid_volume_1)s,
+            %(ask_price_1)s,
+            %(ask_volume_1)s,
+            %(quote_source)s,
+            %(quote_is_live)s,
+            %(snapshot_time)s,
+            now()
+        FROM meta
+        RIGHT JOIN (SELECT 1) dummy ON true
+        ON CONFLICT (symbol)
+        DO UPDATE SET
+            company_name = COALESCE(EXCLUDED.company_name, market_quote_latest.company_name),
+            exchange = COALESCE(EXCLUDED.exchange, market_quote_latest.exchange),
+            industry = COALESCE(EXCLUDED.industry, market_quote_latest.industry),
+            sector = COALESCE(EXCLUDED.sector, market_quote_latest.sector),
+            price = COALESCE(EXCLUDED.price, market_quote_latest.price),
+            reference_price = COALESCE(EXCLUDED.reference_price, market_quote_latest.reference_price),
+            open = COALESCE(EXCLUDED.open, market_quote_latest.open),
+            high = COALESCE(EXCLUDED.high, market_quote_latest.high),
+            low = COALESCE(EXCLUDED.low, market_quote_latest.low),
+            ceiling_price = COALESCE(EXCLUDED.ceiling_price, market_quote_latest.ceilin
+
+====================================================================================================
+10. AUDIT DONE
+====================================================================================================
+{
+  "output_file": "/home/datcap/projects/datcapital-stock/backend/datcap_runtime_audit_20260520_105939.txt"
+}

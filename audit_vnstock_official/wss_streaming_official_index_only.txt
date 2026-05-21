@@ -1,0 +1,3314 @@
+/home/datcap/projects/datcapital-stock/backend/.venv/lib/python3.11/site-packages/vnstock/__init__.py:36: UserWarning: 
+  ╭────────────────────────────────────────────────────────────────────╮
+  │          🚀 PHÁT HIỆN NGƯỜI DÙNG ĐÃ CÀI THƯ VIỆN SPONSOR           │
+  │                                                                    │
+  │  Để mở khóa các quyền lợi trong gói tài trợ (rate limit, APIs, vv) │
+  │  hãy thay đổi cách gọi thư viện trong code của bạn:                │
+  │                                                                    │
+  │  Hiện tại (Old): from vnstock import ...                           │
+  │  Nên dùng (New): from vnstock_data import ...                      │
+  │                                                                    │
+  │  Ghi chú: Chỉ nhập API key trên bản free sẽ KHÔNG mở khóa được     │
+  │  các giới hạn của hệ thống (bản free và sponsor là 2 gói riêng).   │
+  ╰────────────────────────────────────────────────────────────────────╯
+
+  check_sponsor_package()
+📦 Vnii 0.2.1 (subscription)
+Current: 0.1.2 (Python 3.11 (venv))
+Update: /home/datcap/projects/datcapital-stock/backend/.venv/bin/python -m pip install --upgrade --extra-index-url https://vnstocks.com/api/simple vnii
+✅ Authentication successful: Tâm Duy Nguyễn
+2026-05-12 06:16:21,043 - INFO - [TRADING] Trading in full swing! Money printer go brrrr!
+
+Vietnam Market Schedule (HOSE):
+  Pre-market:     Before 9:00 AM
+  ATO:            9:00 AM - 9:15 AM
+  Continuous:     9:15 AM - 11:30 AM
+  Lunch Break:    11:30 AM - 1:00 PM
+  Continuous:     1:00 PM - 2:30 PM
+  ATC:            2:30 PM - 2:45 PM
+  Post-close:     2:45 PM - 3:00 PM
+  Post-market:    After 3:00 PM
+
+Lunch break reconnection will be handled automatically.
+Press Ctrl+C to exit.
+
+Data will be stored in: ../audit_vnstock_official/data_index
+Only processing data types: index
+
+2026-05-12 06:16:21,043 - vnstock_pipeline.stream.utils.market_hours - INFO - [TRADING] Trading in full swing! Money printer go brrrr!
+2026-05-12 06:16:21,043 - vnstock_pipeline.stream_example - INFO - Current market status: {'is_trading_hour': True, 'trading_session': 'continuous', 'data_status': 'real_time', 'time': '13:16:21', 'market': 'HOSE'}
+2026-05-12 06:16:26,148 - WSSClient - INFO - Added subscription for symbols: ACB,ANV,BCM,BID,BMP,BSI,BSR,BVH,BWE,CII,CMG,CTD,CTG,CTR,CTS,DBC,DCM,DGC,DGW,DIG,DPM,DSE,DXG,DXS,EIB,EVF,FPT,FRT,FTS,GAS,GEE,GEX,GMD,GVR,HAG,HCM,HDB,HDC,HDG,HHV,HPG,HSG,HT1,IMP,KBC,KDC,KDH,KOS,LPB,MBB,MSB,MSN,MWG,NAB,NKG,NLG,NT2,NVL,OCB,PAN,PC1,PDR,PHR,PLX,PNJ,POW,PVD,PVT,REE,SAB,SBT,SCS,SHB,SIP,SJS,SSB,SSI,STB,SZC,TCB,TCH,TPB,VCB,VCG,VCI,VGC,VHC,VHM,VIB,VIC,VIX,VJC,VND,VNM,VPB,VPI,VPL,VRE,VSC,VTP
+2026-05-12 06:16:26,148 - WSSClient - INFO - Added subscription for symbols: 41I1G5000,41I1G6000,41I1G9000,41I1GC000,41I2G5000,41I2G6000,41I2G9000,41I2GC000,41B5G6000,41B5G9000,41B5GC000,41BAG6000,41BAG9000,41BAGC000
+2026-05-12 06:16:26,148 - vnstock_pipeline.stream_example - INFO - Only processing data types: index
+2026-05-12 06:16:26,148 - FilteredProcessor - INFO - Created filtered processor for data types: index
+2026-05-12 06:16:26,267 - DuckDBProcessor - INFO - DuckDB initialized: ../audit_vnstock_official/data_index/market_data.db
+2026-05-12 06:16:26,268 - FilteredProcessor - INFO - Created filtered processor for data types: index
+2026-05-12 06:16:26,268 - vnstock_pipeline.stream_example - INFO - Starting VPS WebSocket client with session management...
+2026-05-12 06:16:26,268 - vnstock_pipeline.stream_example - INFO - Starting session manager monitoring...
+2026-05-12 06:16:26,269 - vnstock_pipeline.stream.utils.session_manager - INFO - Starting market session monitoring for HOSE
+2026-05-12 06:16:26,269 - vnstock_pipeline.stream.utils.session_manager - INFO - Market session changed: continuous (Data: real_time)
+2026-05-12 06:16:26,269 - vnstock_pipeline.stream.utils.session_manager - INFO - Trading session active but not connected - reconnecting
+2026-05-12 06:16:26,269 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Trading session active
+2026-05-12 06:16:26,269 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:26,270 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:26,464 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:26,537 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"ycDQrzASkWqAPJkhA_OO","upgrades":[],"ping...
+2026-05-12 06:16:26,537 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:26,576 - WSSClient - INFO - Received connect response: 40{"sid":"cqk7HRBm17LaZFX1A_OP"}...
+2026-05-12 06:16:26,576 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:26,577 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:26,577 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:26,577 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:26,577 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:26,608 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:26,609 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:26",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:26,681 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3250,"symbol":"FTS","fBVol":"7130","fBValue":"1890165.0
+2026-05-12 06:16:26,681 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:26",
+  "event_type": "board",
+  "symbol": null,
+  "stock_id": 3250,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": null,
+  "volume_4": null,
+  "time_server": null
+}
+2026-05-12 06:16:26,711 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:26,711 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:26,712 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:26,712 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:26,712 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:28,714 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:28,715 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:28,715 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:28,864 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:28,932 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"_5qNmwJc9R2V66c3A_OS","upgrades":[],"ping...
+2026-05-12 06:16:28,933 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:28,965 - WSSClient - INFO - Received connect response: 40{"sid":"plo-et4TYG1Z5unBA_OV"}...
+2026-05-12 06:16:28,965 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:28,965 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:28,966 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:28,966 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:28,966 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:28,993 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:28,993 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:28",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:29,096 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:29,096 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:29,097 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:29,097 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:29,097 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:31,099 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:31,100 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:31,100 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:31,250 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:31,250 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"OgqZhHmtk2NBaL4nA_OY","upgrades":[],"ping...
+2026-05-12 06:16:31,251 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:31,286 - WSSClient - INFO - Received connect response: 40{"sid":"rxiezTl02cRE1kwKA_OZ"}...
+2026-05-12 06:16:31,287 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:31,287 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:31,287 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:31,288 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:31,288 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:31,319 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:31,319 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:31",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:31,416 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:31,416 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:31,416 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:31,416 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:31,417 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:33,419 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:33,420 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:33,420 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:33,582 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:33,656 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"XHr70cNdCizw2h3wA_Oe","upgrades":[],"ping...
+2026-05-12 06:16:33,656 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:33,691 - WSSClient - INFO - Received connect response: 40{"sid":"fzIeqLhcbiyKNNMZA_Of"}...
+2026-05-12 06:16:33,691 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:33,691 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:33,691 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:33,691 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:33,692 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:33,724 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:33,724 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:33",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:34,020 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"VND","side":"B","g1":"16.4|38990|d","g2":"1
+2026-05-12 06:16:34,020 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:34",
+  "event_type": "board",
+  "symbol": "VND",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:31",
+  "price_1": 16.4,
+  "volume_1": 38990,
+  "flag_1": "d",
+  "price_2": 16.35,
+  "volume_2": 23110,
+  "flag_2": "d",
+  "price_3": 16.3,
+  "volume_3": 25780,
+  "flag_3": "d"
+}
+2026-05-12 06:16:34,053 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:34,053 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:34,053 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:34,053 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:34,053 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:36,056 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:36,056 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:36,057 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:36,202 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:36,273 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"L9mVB4u8vx1RIJX2A_Ol","upgrades":[],"ping...
+2026-05-12 06:16:36,274 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:36,312 - WSSClient - INFO - Received connect response: 40{"sid":"DpCLXeDVAF-NlQ4FA_On"}...
+2026-05-12 06:16:36,313 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:36,313 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:36,313 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:36,313 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:36,314 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:36,343 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:36,343 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:36",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:36,442 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:36,442 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:36,443 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:36,443 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:36,443 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:38,445 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:38,446 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:38,446 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:38,602 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:38,679 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"7zGVB7jQ6p4f_ZwLA_Or","upgrades":[],"ping...
+2026-05-12 06:16:38,679 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:38,714 - WSSClient - INFO - Received connect response: 40{"sid":"-4RFiwFDwZND2gpAA_Ot"}...
+2026-05-12 06:16:38,714 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:38,715 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:38,715 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:38,715 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:38,715 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:38,748 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:38,748 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:38",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:38,823 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3250,"symbol":"HCM","fBVol":"53100","fBValue":"1.471083
+2026-05-12 06:16:38,824 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:38",
+  "event_type": "board",
+  "symbol": null,
+  "stock_id": 3250,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": null,
+  "volume_4": null,
+  "time_server": null
+}
+2026-05-12 06:16:38,855 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:38,855 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:38,855 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:38,855 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:38,855 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:40,858 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:40,859 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:40,859 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:40,999 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:40,999 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"9AO9Nut8nfnC7E7gA_O0","upgrades":[],"ping...
+2026-05-12 06:16:41,000 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:41,030 - WSSClient - INFO - Received connect response: 40{"sid":"MkRstJtR4sgWM9Z0A_O1"}...
+2026-05-12 06:16:41,030 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:41,031 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:41,031 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:41,032 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:41,032 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:41,060 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:41,061 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:41",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:41,162 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:41,162 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:41,162 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:41,162 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:41,163 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:43,165 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:43,166 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:43,166 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:43,324 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:43,324 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"UCqJzPb5k1Tz67kHA_O9","upgrades":[],"ping...
+2026-05-12 06:16:43,324 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:43,360 - WSSClient - INFO - Received connect response: 40{"sid":"GjFY8CwI78ZjTh7MA_O-"}...
+2026-05-12 06:16:43,360 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:43,361 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:43,361 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:43,361 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:43,362 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:43,393 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:43,393 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:43,446 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"POW","side":"S","g1":"14.1|33880|i","g2":"1
+2026-05-12 06:16:43,446 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "board",
+  "symbol": "POW",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:16:41",
+  "price_1": 14.1,
+  "volume_1": 33880,
+  "flag_1": "i",
+  "price_2": 14.15,
+  "volume_2": 40690,
+  "flag_2": "i",
+  "price_3": 14.2,
+  "volume_3": 62950,
+  "flag_3": "i"
+}
+2026-05-12 06:16:43,447 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"VHM","side":"B","g1":"157.1|50|d","g2":"157
+2026-05-12 06:16:43,447 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "board",
+  "symbol": "VHM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:41",
+  "price_1": 157.1,
+  "volume_1": 50,
+  "flag_1": "d",
+  "price_2": 157.0,
+  "volume_2": 5250,
+  "flag_2": "d",
+  "price_3": 156.9,
+  "volume_3": 180,
+  "flag_3": "d"
+}
+2026-05-12 06:16:43,447 - WSSClient - INFO - [MSG #4] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"VIX","lastPrice":18.9
+2026-05-12 06:16:43,447 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "stock",
+  "symbol": "VIX",
+  "stock_id": 3220,
+  "last_price": 18.95,
+  "last_volume": 140,
+  "change": "0.40",
+  "change_percent": "2.07",
+  "total_volume": 2278620,
+  "high_price": 19.5,
+  "low_price": 18.85,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 19.11,
+  "ceiling_actual": "i",
+  "session_id": null,
+  "side": "B",
+  "open_price": 19.4
+}
+2026-05-12 06:16:43,448 - WSSClient - INFO - [MSG #5] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"BSR","lastPrice":29,"
+2026-05-12 06:16:43,448 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "stock",
+  "symbol": "BSR",
+  "stock_id": 3220,
+  "last_price": 29,
+  "last_volume": 10,
+  "change": "1.25",
+  "change_percent": "4.50",
+  "total_volume": 1564100,
+  "high_price": 29.05,
+  "low_price": 27.55,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 28.19,
+  "ceiling_actual": "i",
+  "session_id": null,
+  "side": "S",
+  "open_price": 28.2
+}
+2026-05-12 06:16:43,448 - WSSClient - INFO - [MSG #6] 42["board",{"data":{"id":3210,"sym":"HDB","side":"S","g1":"27.3|19190|i","g2":"2
+2026-05-12 06:16:43,449 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "board",
+  "symbol": "HDB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:16:41",
+  "price_1": 27.3,
+  "volume_1": 19190,
+  "flag_1": "i",
+  "price_2": 27.35,
+  "volume_2": 14910,
+  "flag_2": "i",
+  "price_3": 27.4,
+  "volume_3": 14010,
+  "flag_3": "i"
+}
+2026-05-12 06:16:43,449 - WSSClient - INFO - [MSG #7] 42["board",{"data":{"id":3210,"sym":"MBB","side":"B","g1":"25.95|480|d","g2":"25
+2026-05-12 06:16:43,449 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "board",
+  "symbol": "MBB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:41",
+  "price_1": 25.95,
+  "volume_1": 480,
+  "flag_1": "d",
+  "price_2": 25.9,
+  "volume_2": 101000,
+  "flag_2": "d",
+  "price_3": 25.85,
+  "volume_3": 130840,
+  "flag_3": "d"
+}
+2026-05-12 06:16:43,473 - WSSClient - INFO - [MSG #8] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"SHB","lastPrice":14,"
+2026-05-12 06:16:43,473 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "stock",
+  "symbol": "SHB",
+  "stock_id": 3220,
+  "last_price": 14,
+  "last_volume": 500,
+  "change": "0.15",
+  "change_percent": "1.06",
+  "total_volume": 1988760,
+  "high_price": 14.15,
+  "low_price": 14,
+  "change_flag": "e",
+  "low_flag": "d",
+  "average_price": 14.04,
+  "ceiling_actual": "d",
+  "session_id": null,
+  "side": "S",
+  "open_price": 14.1
+}
+2026-05-12 06:16:43,473 - WSSClient - INFO - [MSG #9] 42["board",{"data":{"id":3210,"sym":"FPT","side":"B","g1":"70.3|4560|i","g2":"70
+2026-05-12 06:16:43,473 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:43",
+  "event_type": "board",
+  "symbol": "FPT",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:41",
+  "price_1": 70.3,
+  "volume_1": 4560,
+  "flag_1": "i",
+  "price_2": 70.2,
+  "volume_2": 7890,
+  "flag_2": "i",
+  "price_3": 70.1,
+  "volume_3": 11050,
+  "flag_3": "i"
+}
+2026-05-12 06:16:43,505 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:43,505 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:43,505 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:43,505 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:43,505 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:45,508 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:45,509 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:45,509 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:45,664 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:45,738 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"NfBFlkT8zw_D5zWbA_PE","upgrades":[],"ping...
+2026-05-12 06:16:45,739 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:45,770 - WSSClient - INFO - Received connect response: 40{"sid":"hUcEEQLsKdb2eMdMA_PH"}...
+2026-05-12 06:16:45,771 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:45,771 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:45,771 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:45,772 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:45,772 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:45,801 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:45,801 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:45",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:45,902 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:45,902 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:45,903 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:45,903 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:45,904 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:47,906 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:47,907 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:47,907 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:48,049 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:48,122 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"RcquHX2d2xM5inAHA_PN","upgrades":[],"ping...
+2026-05-12 06:16:48,123 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:48,155 - WSSClient - INFO - Received connect response: 40{"sid":"5_vURizTAsWLW0rOA_PP"}...
+2026-05-12 06:16:48,155 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:48,155 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:48,156 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:48,156 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:48,157 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:48,186 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:48,187 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:48",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:48,286 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:48,286 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:48,286 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:48,286 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:48,286 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:50,289 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:50,290 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:50,290 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:50,448 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:50,526 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"N7L-pufEFZ9W5qodA_PU","upgrades":[],"ping...
+2026-05-12 06:16:50,526 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:50,562 - WSSClient - INFO - Received connect response: 40{"sid":"KI4xBrEoni98oFtRA_PW"}...
+2026-05-12 06:16:50,563 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:50,563 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:50,564 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:50,564 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:50,565 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:50,598 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:50,599 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:50,612 - WSSClient - INFO - [MSG #2] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"VIX","lastPrice":18.9
+2026-05-12 06:16:50,613 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "stock",
+  "symbol": "VIX",
+  "stock_id": 3220,
+  "last_price": 18.95,
+  "last_volume": 20,
+  "change": "0.40",
+  "change_percent": "2.07",
+  "total_volume": 2306120,
+  "high_price": 19.5,
+  "low_price": 18.85,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 19.11,
+  "ceiling_actual": "i",
+  "session_id": null,
+  "side": "B",
+  "open_price": 19.4
+}
+2026-05-12 06:16:50,613 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"VND","side":"S","g1":"16.45|9700|e","g2":"1
+2026-05-12 06:16:50,613 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": "VND",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:16:48",
+  "price_1": 16.45,
+  "volume_1": 9700,
+  "flag_1": "e",
+  "price_2": 16.5,
+  "volume_2": 15200,
+  "flag_2": "i",
+  "price_3": 16.55,
+  "volume_3": 15620,
+  "flag_3": "i"
+}
+2026-05-12 06:16:50,614 - WSSClient - INFO - [MSG #4] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"TCB","lastPrice":33.7
+2026-05-12 06:16:50,614 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "stock",
+  "symbol": "TCB",
+  "stock_id": 3220,
+  "last_price": 33.7,
+  "last_volume": 100,
+  "change": "0.10",
+  "change_percent": "0.30",
+  "total_volume": 394530,
+  "high_price": 33.85,
+  "low_price": 33.65,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 33.72,
+  "ceiling_actual": "e",
+  "session_id": null,
+  "side": "S",
+  "open_price": 33.8
+}
+2026-05-12 06:16:50,614 - WSSClient - INFO - [MSG #5] 42["board",{"data":{"id":3210,"sym":"POW","side":"S","g1":"14.1|33930|i","g2":"1
+2026-05-12 06:16:50,614 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": "POW",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:16:48",
+  "price_1": 14.1,
+  "volume_1": 33930,
+  "flag_1": "i",
+  "price_2": 14.15,
+  "volume_2": 40700,
+  "flag_2": "i",
+  "price_3": 14.2,
+  "volume_3": 62590,
+  "flag_3": "i"
+}
+2026-05-12 06:16:50,614 - WSSClient - INFO - [MSG #6] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"CTG","lastPrice":35.0
+2026-05-12 06:16:50,615 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "stock",
+  "symbol": "CTG",
+  "stock_id": 3220,
+  "last_price": 35.05,
+  "last_volume": 100,
+  "change": "0.55",
+  "change_percent": "1.54",
+  "total_volume": 551750,
+  "high_price": 35.65,
+  "low_price": 35.05,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 35.28,
+  "ceiling_actual": "i",
+  "session_id": null,
+  "side": "S",
+  "open_price": 35.65
+}
+2026-05-12 06:16:50,617 - WSSClient - INFO - [MSG #7] 42["board",{"data":{"id":3210,"sym":"VHM","side":"B","g1":"157.0|5290|d","g2":"1
+2026-05-12 06:16:50,618 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": "VHM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:48",
+  "price_1": 157.0,
+  "volume_1": 5290,
+  "flag_1": "d",
+  "price_2": 156.9,
+  "volume_2": 180,
+  "flag_2": "d",
+  "price_3": 156.8,
+  "volume_3": 360,
+  "flag_3": "d"
+}
+2026-05-12 06:16:50,618 - WSSClient - INFO - [MSG #8] 42["board",{"data":{"id":3210,"sym":"MWG","side":"B","g1":"82.9|2580|d","g2":"82
+2026-05-12 06:16:50,619 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": "MWG",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:48",
+  "price_1": 82.9,
+  "volume_1": 2580,
+  "flag_1": "d",
+  "price_2": 82.8,
+  "volume_2": 11590,
+  "flag_2": "d",
+  "price_3": 82.7,
+  "volume_3": 15030,
+  "flag_3": "d"
+}
+2026-05-12 06:16:50,619 - WSSClient - INFO - [MSG #9] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"VRE","lastPrice":34.4
+2026-05-12 06:16:50,620 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "stock",
+  "symbol": "VRE",
+  "stock_id": 3220,
+  "last_price": 34.45,
+  "last_volume": 640,
+  "change": "0.85",
+  "change_percent": "2.53",
+  "total_volume": 779490,
+  "high_price": 35.55,
+  "low_price": 33.2,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 34.38,
+  "ceiling_actual": "d",
+  "session_id": null,
+  "side": "S",
+  "open_price": 33.3
+}
+2026-05-12 06:16:50,620 - WSSClient - INFO - [MSG #10] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1434228,"hashValue":"
+2026-05-12 06:16:50,620 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "soddlot",
+  "symbol": "REE",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1434228,
+  "hash_value": "REE",
+  "trans_id": "X:1434228:VN000000REE2:9100",
+  "ceiling_price": 65.3,
+  "floor_price": 56.9,
+  "reference_price": 61.1,
+  "last_price": 61.2,
+  "last_volume": 48,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 61.5,
+  "bid_volume_1": 8,
+  "bid_price_2": 61.3,
+  "bid_volume_2": 1,
+  "bid_price_3": 61.2,
+  "bid_volume_3": 142,
+  "ask_price_1": 61.7,
+  "ask_volume_1": 34,
+  "ask_price_2": 61.8,
+  "ask_volume_2": 20,
+  "ask_price_3": 61.9,
+  "ask_volume_3": 100
+}
+2026-05-12 06:16:50,621 - WSSClient - INFO - [MSG #11] 42["board",{"data":{"id":3250,"symbol":"PLX","fBVol":"5111","fBValue":"1901848.9
+2026-05-12 06:16:50,621 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": null,
+  "stock_id": 3250,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": null,
+  "volume_4": null,
+  "time_server": null
+}
+2026-05-12 06:16:50,646 - WSSClient - INFO - [MSG #12] 42["stock",{"data":{"id":3220,"tradingSession":"40","sym":"VRE","lastPrice":34.4
+2026-05-12 06:16:50,646 - WSSClient - INFO - [PARSED] event_type=stock
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "stock",
+  "symbol": "VRE",
+  "stock_id": 3220,
+  "last_price": 34.4,
+  "last_volume": 430,
+  "change": "0.80",
+  "change_percent": "2.38",
+  "total_volume": 779920,
+  "high_price": 35.55,
+  "low_price": 33.2,
+  "change_flag": "i",
+  "low_flag": "d",
+  "average_price": 34.38,
+  "ceiling_actual": "d",
+  "session_id": null,
+  "side": "S",
+  "open_price": 33.3
+}
+2026-05-12 06:16:50,647 - WSSClient - INFO - [MSG #13] 42["board",{"data":{"id":3210,"sym":"GEX","side":"S","g1":"34.25|80|i","g2":"34.
+2026-05-12 06:16:50,647 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": "GEX",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:16:48",
+  "price_1": 34.25,
+  "volume_1": 80,
+  "flag_1": "i",
+  "price_2": 34.35,
+  "volume_2": 3840,
+  "flag_2": "i",
+  "price_3": 34.4,
+  "volume_3": 2120,
+  "flag_3": "i"
+}
+2026-05-12 06:16:50,647 - WSSClient - INFO - [MSG #14] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1434249,"hashValue":"
+2026-05-12 06:16:50,648 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "soddlot",
+  "symbol": "EIB",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1434249,
+  "hash_value": "EIB",
+  "trans_id": "X:1434249:VN000000EIB7:9100",
+  "ceiling_price": 24.3,
+  "floor_price": 21.2,
+  "reference_price": 22.75,
+  "last_price": 22.6,
+  "last_volume": 8,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 22.6,
+  "bid_volume_1": 12,
+  "bid_price_2": 22.5,
+  "bid_volume_2": 258,
+  "bid_price_3": 22.45,
+  "bid_volume_3": 187,
+  "ask_price_1": 22.7,
+  "ask_volume_1": 20,
+  "ask_price_2": 22.75,
+  "ask_volume_2": 149,
+  "ask_price_3": 22.8,
+  "ask_volume_3": 199
+}
+2026-05-12 06:16:50,648 - WSSClient - INFO - [MSG #15] 42["board",{"data":{"id":3210,"sym":"TCB","side":"B","g1":"33.7|10930|d","g2":"3
+2026-05-12 06:16:50,648 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:50",
+  "event_type": "board",
+  "symbol": "TCB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:48",
+  "price_1": 33.7,
+  "volume_1": 10930,
+  "flag_1": "d",
+  "price_2": 33.65,
+  "volume_2": 53260,
+  "flag_2": "d",
+  "price_3": 33.6,
+  "volume_3": 64240,
+  "flag_3": "d"
+}
+2026-05-12 06:16:50,679 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:50,680 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:50,680 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:50,680 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:50,680 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:52,682 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:52,683 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:52,683 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:52,880 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:52,880 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"bp1Ds7xhdKYvBQj6A_Pd","upgrades":[],"ping...
+2026-05-12 06:16:52,880 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:52,946 - WSSClient - INFO - Received connect response: 40{"sid":"SPTYE4WckIRBrK27A_Pf"}...
+2026-05-12 06:16:52,946 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:52,947 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:52,947 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:52,947 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:52,948 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:52,976 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:52,977 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:52",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:53,085 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:53,085 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:53,086 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:53,086 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:53,086 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:55,088 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:55,089 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:55,089 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:55,227 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:55,228 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"r0LQMuBoUcGflH9GA_Pj","upgrades":[],"ping...
+2026-05-12 06:16:55,228 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:55,258 - WSSClient - INFO - Received connect response: 40{"sid":"P_XYfzJBTWCUO84YA_Pm"}...
+2026-05-12 06:16:55,258 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:55,259 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:55,259 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:55,260 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:55,260 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:55,287 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:55,288 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:55",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:55,355 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"SSI","side":"B","g1":"28.15|22850|d","g2":"
+2026-05-12 06:16:55,356 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:55",
+  "event_type": "board",
+  "symbol": "SSI",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:53",
+  "price_1": 28.15,
+  "volume_1": 22850,
+  "flag_1": "d",
+  "price_2": 28.1,
+  "volume_2": 47630,
+  "flag_2": "d",
+  "price_3": 28.05,
+  "volume_3": 26180,
+  "flag_3": "d"
+}
+2026-05-12 06:16:55,356 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"LPB","side":"B","g1":"53.9|4250|i","g2":"53
+2026-05-12 06:16:55,356 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:55",
+  "event_type": "board",
+  "symbol": "LPB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:53",
+  "price_1": 53.9,
+  "volume_1": 4250,
+  "flag_1": "i",
+  "price_2": 53.8,
+  "volume_2": 540,
+  "flag_2": "i",
+  "price_3": 53.7,
+  "volume_3": 3890,
+  "flag_3": "i"
+}
+2026-05-12 06:16:55,356 - WSSClient - INFO - [MSG #4] 42["board",{"data":{"id":3210,"sym":"VIX","side":"B","g1":"18.9|9460|d","g2":"18
+2026-05-12 06:16:55,357 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:55",
+  "event_type": "board",
+  "symbol": "VIX",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:16:53",
+  "price_1": 18.9,
+  "volume_1": 9460,
+  "flag_1": "d",
+  "price_2": 18.85,
+  "volume_2": 29580,
+  "flag_2": "d",
+  "price_3": 18.8,
+  "volume_3": 112150,
+  "flag_3": "d"
+}
+2026-05-12 06:16:55,357 - WSSClient - INFO - [MSG #5] 42["board",{"data":{"id":3210,"sym":"PVD","side":"S","g1":"31.6|1500|i","g2":"31
+2026-05-12 06:16:55,357 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:16:55",
+  "event_type": "board",
+  "symbol": "PVD",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:16:53",
+  "price_1": 31.6,
+  "volume_1": 1500,
+  "flag_1": "i",
+  "price_2": 31.65,
+  "volume_2": 540,
+  "flag_2": "i",
+  "price_3": 31.7,
+  "volume_3": 2390,
+  "flag_3": "i"
+}
+2026-05-12 06:16:55,384 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:55,385 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:55,385 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:55,385 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:55,385 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:57,387 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:57,388 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:57,388 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:57,545 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:57,545 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"Yov7-iiPnBh-H-t7A_Pq","upgrades":[],"ping...
+2026-05-12 06:16:57,545 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:57,577 - WSSClient - INFO - Received connect response: 40{"sid":"OZyiGmugR_i6cxOiA_Ps"}...
+2026-05-12 06:16:57,578 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:57,578 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:57,578 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:57,578 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:57,579 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:16:57,607 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:16:57,607 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:16:57",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:16:57,711 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:16:57,711 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:16:57,711 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:16:57,711 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:16:57,711 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:16:59,713 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:16:59,714 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:16:59,714 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:16:59,866 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:16:59,939 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"HDqO_6B4JKp9IUHfA_P0","upgrades":[],"ping...
+2026-05-12 06:16:59,939 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:16:59,972 - WSSClient - INFO - Received connect response: 40{"sid":"FKl4dY52sSUaUlijA_P2"}...
+2026-05-12 06:16:59,973 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:16:59,973 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:16:59,974 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:16:59,974 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:16:59,975 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:00,004 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:00,005 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:00",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:00,110 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:00,110 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:00,111 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:00,112 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:00,112 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:02,114 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:02,115 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:02,115 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:02,264 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:02,344 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"pwFsj4BxK-stt3ZJA_P8","upgrades":[],"ping...
+2026-05-12 06:17:02,345 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:02,377 - WSSClient - INFO - Received connect response: 40{"sid":"V-EuTCKqVcB3uWmjA_P-"}...
+2026-05-12 06:17:02,377 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:02,378 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:02,378 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:02,379 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:02,380 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:02,407 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:02,407 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:02",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:02,477 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"HHV","side":"B","g1":"12.2|6060|i","g2":"12
+2026-05-12 06:17:02,477 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:02",
+  "event_type": "board",
+  "symbol": "HHV",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:00",
+  "price_1": 12.2,
+  "volume_1": 6060,
+  "flag_1": "i",
+  "price_2": 12.15,
+  "volume_2": 31310,
+  "flag_2": "e",
+  "price_3": 12.1,
+  "volume_3": 44510,
+  "flag_3": "d"
+}
+2026-05-12 06:17:02,478 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"VHM","side":"B","g1":"157.0|2450|d","g2":"1
+2026-05-12 06:17:02,478 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:02",
+  "event_type": "board",
+  "symbol": "VHM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:00",
+  "price_1": 157.0,
+  "volume_1": 2450,
+  "flag_1": "d",
+  "price_2": 156.9,
+  "volume_2": 160,
+  "flag_2": "d",
+  "price_3": 156.8,
+  "volume_3": 970,
+  "flag_3": "d"
+}
+2026-05-12 06:17:02,479 - WSSClient - INFO - [MSG #4] 42["board",{"data":{"id":3210,"sym":"GEX","side":"S","g1":"34.2|440|i","g2":"34.
+2026-05-12 06:17:02,479 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:02",
+  "event_type": "board",
+  "symbol": "GEX",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:00",
+  "price_1": 34.2,
+  "volume_1": 440,
+  "flag_1": "i",
+  "price_2": 34.25,
+  "volume_2": 100,
+  "flag_2": "i",
+  "price_3": 34.35,
+  "volume_3": 3340,
+  "flag_3": "i"
+}
+2026-05-12 06:17:02,505 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:02,506 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:02,506 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:02,506 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:02,506 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:04,508 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:04,509 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:04,509 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:04,649 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:04,720 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"BOS7x4pNZBNxlaB9A_QE","upgrades":[],"ping...
+2026-05-12 06:17:04,721 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:04,752 - WSSClient - INFO - Received connect response: 40{"sid":"bQgwtjc6Km58yRmUA_QG"}...
+2026-05-12 06:17:04,753 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:04,753 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:04,753 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:04,753 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:04,754 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:04,782 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:04,783 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:04",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:04,853 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3250,"symbol":"BVH","fBVol":"17400","fBValue":"1.121736
+2026-05-12 06:17:04,854 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:04",
+  "event_type": "board",
+  "symbol": null,
+  "stock_id": 3250,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": null,
+  "volume_4": null,
+  "time_server": null
+}
+2026-05-12 06:17:04,881 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:04,882 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:04,882 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:04,882 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:04,882 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:06,885 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:06,885 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:06,885 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:07,038 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:07,038 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"SzhVn2oobhpIWaRHA_QM","upgrades":[],"ping...
+2026-05-12 06:17:07,039 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:07,082 - WSSClient - INFO - Received connect response: 40{"sid":"Yv8hmQ_h9HyZfXGxA_QN"}...
+2026-05-12 06:17:07,083 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:07,083 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:07,083 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:07,083 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:07,084 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:07,117 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:07,117 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:07,117 - WSSClient - INFO - [MSG #2] 42["index",{"data":{"id":1101,"mc":"34","vol":6583875,"value":354837.213,"time":
+2026-05-12 06:17:07,117 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "34",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 2354.44,
+  "open_index": 2371.14,
+  "change": -16.699999999999818,
+  "percent_change": -0.7043025717587245,
+  "volume": 6583875,
+  "value": 354837.213,
+  "status": "O",
+  "acc_vol": 9100,
+  "time": "13:17:05",
+  "abs_change": 16.7,
+  "percent_change_text": "0.70%",
+  "value_ot": 354837.213,
+  "advances": 12,
+  "declines": 14,
+  "unchanged": 3
+}
+2026-05-12 06:17:07,118 - WSSClient - INFO - [MSG #3] 42["index",{"data":{"id":1101,"mc":"40","vol":65037321,"value":2648708.348,"time
+2026-05-12 06:17:07,118 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "40",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 3260.6,
+  "open_index": 3282.84,
+  "change": -22.240000000000236,
+  "percent_change": -0.6774621973657027,
+  "volume": 65037321,
+  "value": 2648708.348,
+  "status": "O",
+  "acc_vol": 47089,
+  "time": "13:17:05",
+  "abs_change": 22.24,
+  "percent_change_text": "0.68%",
+  "value_ot": 2648708.348,
+  "advances": 4,
+  "declines": 14,
+  "unchanged": 2
+}
+2026-05-12 06:17:07,118 - WSSClient - INFO - [MSG #4] 42["index",{"data":{"id":1101,"mc":"26","vol":153549056,"value":3471730.867,"tim
+2026-05-12 06:17:07,119 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "26",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 2955.29,
+  "open_index": 2962.01,
+  "change": -6.720000000000255,
+  "percent_change": -0.22687296801834747,
+  "volume": 153549056,
+  "value": 3471730.867,
+  "status": "O",
+  "acc_vol": 67562,
+  "time": "13:17:05",
+  "abs_change": 6.72,
+  "percent_change_text": "0.23%",
+  "value_ot": 3471730.867,
+  "advances": 5,
+  "declines": 16,
+  "unchanged": 2
+}
+2026-05-12 06:17:07,119 - WSSClient - INFO - [MSG #5] 42["index",{"data":{"id":1101,"mc":"30","vol":158382130,"value":3565535.449,"tim
+2026-05-12 06:17:07,119 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "30",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 2266.48,
+  "open_index": 2265.15,
+  "change": 1.3299999999999272,
+  "percent_change": 0.058715758338296675,
+  "volume": 158382130,
+  "value": 3565535.449,
+  "status": "O",
+  "acc_vol": 72162,
+  "time": "13:17:05",
+  "abs_change": 1.33,
+  "percent_change_text": "0.06%",
+  "value_ot": 3565535.449,
+  "advances": 12,
+  "declines": 24,
+  "unchanged": 6
+}
+2026-05-12 06:17:07,192 - WSSClient - INFO - [MSG #6] 42["board",{"data":{"id":3210,"sym":"VIX","side":"S","g1":"18.95|10020|d","g2":"
+2026-05-12 06:17:07,193 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "board",
+  "symbol": "VIX",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:05",
+  "price_1": 18.95,
+  "volume_1": 10020,
+  "flag_1": "d",
+  "price_2": 19.0,
+  "volume_2": 25260,
+  "flag_2": "d",
+  "price_3": 19.05,
+  "volume_3": 26940,
+  "flag_3": "d"
+}
+2026-05-12 06:17:07,193 - WSSClient - INFO - [MSG #7] 42["board",{"data":{"id":3210,"sym":"GVR","side":"S","g1":"34.6|840|d","g2":"34.
+2026-05-12 06:17:07,194 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "board",
+  "symbol": "GVR",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:05",
+  "price_1": 34.6,
+  "volume_1": 840,
+  "flag_1": "d",
+  "price_2": 34.65,
+  "volume_2": 200,
+  "flag_2": "d",
+  "price_3": 34.7,
+  "volume_3": 1030,
+  "flag_3": "d"
+}
+2026-05-12 06:17:07,194 - WSSClient - INFO - [MSG #8] 42["board",{"data":{"id":3210,"sym":"VNM","side":"S","g1":"60.1|5040|d","g2":"60
+2026-05-12 06:17:07,195 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:07",
+  "event_type": "board",
+  "symbol": "VNM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:05",
+  "price_1": 60.1,
+  "volume_1": 5040,
+  "flag_1": "d",
+  "price_2": 60.2,
+  "volume_2": 4440,
+  "flag_2": "d",
+  "price_3": 60.3,
+  "volume_3": 3070,
+  "flag_3": "d"
+}
+2026-05-12 06:17:07,230 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:07,231 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:07,231 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:07,231 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:07,231 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:09,233 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:09,233 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:09,233 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:09,454 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:09,546 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"Uz23mb_VFSrB-ey-A_QU","upgrades":[],"ping...
+2026-05-12 06:17:09,547 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:09,578 - WSSClient - INFO - Received connect response: 40{"sid":"Zvx_Zh2YF1uO-dkbA_QV"}...
+2026-05-12 06:17:09,578 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:09,578 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:09,579 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:09,579 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:09,579 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:09,613 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:09,614 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:09",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:09,691 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"HDB","side":"B","g1":"27.25|1570|i","g2":"2
+2026-05-12 06:17:09,691 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:09",
+  "event_type": "board",
+  "symbol": "HDB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:07",
+  "price_1": 27.25,
+  "volume_1": 1570,
+  "flag_1": "i",
+  "price_2": 27.2,
+  "volume_2": 12830,
+  "flag_2": "i",
+  "price_3": 27.15,
+  "volume_3": 38170,
+  "flag_3": "i"
+}
+2026-05-12 06:17:09,692 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"DXG","side":"S","g1":"16.4|23920|i","g2":"1
+2026-05-12 06:17:09,692 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:09",
+  "event_type": "board",
+  "symbol": "DXG",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:07",
+  "price_1": 16.4,
+  "volume_1": 23920,
+  "flag_1": "i",
+  "price_2": 16.45,
+  "volume_2": 88940,
+  "flag_2": "i",
+  "price_3": 16.5,
+  "volume_3": 203340,
+  "flag_3": "i"
+}
+2026-05-12 06:17:09,692 - WSSClient - INFO - [MSG #4] 42["board",{"data":{"id":3210,"sym":"SHB","side":"B","g1":"14.0|310860|d","g2":"
+2026-05-12 06:17:09,692 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:09",
+  "event_type": "board",
+  "symbol": "SHB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:07",
+  "price_1": 14.0,
+  "volume_1": 310860,
+  "flag_1": "d",
+  "price_2": 13.95,
+  "volume_2": 225910,
+  "flag_2": "d",
+  "price_3": 13.9,
+  "volume_3": 320970,
+  "flag_3": "d"
+}
+2026-05-12 06:17:09,721 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:09,721 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:09,721 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:09,721 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:09,722 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:11,725 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:11,725 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:11,725 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:11,877 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:11,878 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"OV-HM_rS_cByoeoNA_Qc","upgrades":[],"ping...
+2026-05-12 06:17:11,878 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:11,912 - WSSClient - INFO - Received connect response: 40{"sid":"o8XxnGTzqNL3CVWdA_Qd"}...
+2026-05-12 06:17:11,912 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:11,913 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:11,913 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:11,913 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:11,914 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:11,945 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:11,945 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:11",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:11,948 - WSSClient - INFO - [MSG #2] 42["index",{"data":{"id":1101,"mc":"21","vol":295849939,"value":8940422.601,"tim
+2026-05-12 06:17:11,949 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:17:11",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "21",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 3452.3,
+  "open_index": 3467.79,
+  "change": -15.489999999999782,
+  "percent_change": -0.4466821808702309,
+  "volume": 295849939,
+  "value": 8940422.601,
+  "status": "O",
+  "acc_vol": 247352,
+  "time": "13:17:10",
+  "abs_change": 15.49,
+  "percent_change_text": "0.45%",
+  "value_ot": 8940422.601,
+  "advances": 20,
+  "declines": 26,
+  "unchanged": 4
+}
+2026-05-12 06:17:12,048 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:12,049 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:12,049 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:12,049 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:12,049 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:14,051 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:14,052 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:14,052 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:14,195 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:14,195 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"1dpcYd6iJDyc24q0A_Qk","upgrades":[],"ping...
+2026-05-12 06:17:14,196 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:14,229 - WSSClient - INFO - Received connect response: 40{"sid":"3escm-QJ2Lc_QSzjA_Ql"}...
+2026-05-12 06:17:14,229 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:14,230 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:14,230 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:14,231 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:14,232 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:14,257 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:14,258 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:14",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:14,329 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"PLX","side":"S","g1":"37.55|130|i","g2":"37
+2026-05-12 06:17:14,329 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:14",
+  "event_type": "board",
+  "symbol": "PLX",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:12",
+  "price_1": 37.55,
+  "volume_1": 130,
+  "flag_1": "i",
+  "price_2": 37.6,
+  "volume_2": 1020,
+  "flag_2": "i",
+  "price_3": 37.65,
+  "volume_3": 680,
+  "flag_3": "i"
+}
+2026-05-12 06:17:14,359 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:14,359 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:14,360 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:14,360 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:14,360 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:16,362 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:16,363 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:16,363 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:16,529 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:16,605 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"FqoudyWACK25BCIcA_Qs","upgrades":[],"ping...
+2026-05-12 06:17:16,606 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:16,652 - WSSClient - INFO - Received connect response: 40{"sid":"vtkFONHOVcCyUphGA_Qt"}...
+2026-05-12 06:17:16,652 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:16,652 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:16,653 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:16,653 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:16,654 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:16,686 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:16,687 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:16",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:16,794 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:16,795 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:16,795 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:16,795 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:16,795 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:18,797 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:18,798 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:18,798 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:18,965 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:19,041 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"XpkWBKXcHsXfn6eOA_Q2","upgrades":[],"ping...
+2026-05-12 06:17:19,041 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:19,078 - WSSClient - INFO - Received connect response: 40{"sid":"6noeimHJTsMrxfgDA_Q3"}...
+2026-05-12 06:17:19,079 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:19,079 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:19,080 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:19,080 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:19,081 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:19,114 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:19,115 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:19",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:19,187 - WSSClient - INFO - [MSG #2] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1439607,"hashValue":"
+2026-05-12 06:17:19,188 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:19",
+  "event_type": "soddlot",
+  "symbol": "MSB",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1439607,
+  "hash_value": "MSB",
+  "trans_id": "X:1439607:VN000000MSB9:9100",
+  "ceiling_price": 14.4,
+  "floor_price": 12.6,
+  "reference_price": 13.5,
+  "last_price": 13.3,
+  "last_volume": 1,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 13.25,
+  "bid_volume_1": 124,
+  "bid_price_2": 13.2,
+  "bid_volume_2": 131,
+  "bid_price_3": 13.1,
+  "bid_volume_3": 1,
+  "ask_price_1": 13.3,
+  "ask_volume_1": 8,
+  "ask_price_2": 13.35,
+  "ask_volume_2": 568,
+  "ask_price_3": 13.4,
+  "ask_volume_3": 361
+}
+2026-05-12 06:17:19,221 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:19,221 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:19,221 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:19,221 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:19,222 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:21,224 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:21,224 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:21,224 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:21,380 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:21,380 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"2ERoPe8QzF6x1fX2A_Q-","upgrades":[],"ping...
+2026-05-12 06:17:21,380 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:21,414 - WSSClient - INFO - Received connect response: 40{"sid":"ZRVJX4ap4TWixmXaA_Q_"}...
+2026-05-12 06:17:21,415 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:21,415 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:21,416 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:21,416 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:21,417 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:21,449 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:21,450 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:21",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:21,525 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"HDB","side":"S","g1":"27.3|20360|i","g2":"2
+2026-05-12 06:17:21,525 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:21",
+  "event_type": "board",
+  "symbol": "HDB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:19",
+  "price_1": 27.3,
+  "volume_1": 20360,
+  "flag_1": "i",
+  "price_2": 27.35,
+  "volume_2": 13120,
+  "flag_2": "i",
+  "price_3": 27.4,
+  "volume_3": 14690,
+  "flag_3": "i"
+}
+2026-05-12 06:17:21,525 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3250,"symbol":"POW","fBVol":"81413","fBValue":"1.145838
+2026-05-12 06:17:21,526 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:21",
+  "event_type": "board",
+  "symbol": null,
+  "stock_id": 3250,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": null,
+  "volume_4": null,
+  "time_server": null
+}
+2026-05-12 06:17:21,526 - WSSClient - INFO - [MSG #4] 42["board",{"data":{"id":3210,"sym":"HCM","side":"S","g1":"27.65|1650|i","g2":"2
+2026-05-12 06:17:21,526 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:21",
+  "event_type": "board",
+  "symbol": "HCM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:19",
+  "price_1": 27.65,
+  "volume_1": 1650,
+  "flag_1": "i",
+  "price_2": 27.7,
+  "volume_2": 250,
+  "flag_2": "i",
+  "price_3": 27.75,
+  "volume_3": 3450,
+  "flag_3": "i"
+}
+2026-05-12 06:17:21,527 - WSSClient - INFO - [MSG #5] 42["board",{"data":{"id":3210,"sym":"SHB","side":"S","g1":"14.05|82530|d","g2":"
+2026-05-12 06:17:21,527 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:21",
+  "event_type": "board",
+  "symbol": "SHB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:19",
+  "price_1": 14.05,
+  "volume_1": 82530,
+  "flag_1": "d",
+  "price_2": 14.1,
+  "volume_2": 115070,
+  "flag_2": "d",
+  "price_3": 14.15,
+  "volume_3": 166440,
+  "flag_3": "e"
+}
+2026-05-12 06:17:21,527 - WSSClient - INFO - [MSG #6] 42["board",{"data":{"id":3210,"sym":"VCB","side":"S","g1":"59.7|3240|d","g2":"59
+2026-05-12 06:17:21,528 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:21",
+  "event_type": "board",
+  "symbol": "VCB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:19",
+  "price_1": 59.7,
+  "volume_1": 3240,
+  "flag_1": "d",
+  "price_2": 59.8,
+  "volume_2": 1200,
+  "flag_2": "d",
+  "price_3": 59.9,
+  "volume_3": 1780,
+  "flag_3": "d"
+}
+2026-05-12 06:17:21,558 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:21,558 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:21,559 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:21,559 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:21,559 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:23,561 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:23,562 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:23,562 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:23,729 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:23,729 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"rxoTLqYavMET5-rEA_RG","upgrades":[],"ping...
+2026-05-12 06:17:23,730 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:23,764 - WSSClient - INFO - Received connect response: 40{"sid":"IgJpJWidU-0HHUcxA_RH"}...
+2026-05-12 06:17:23,764 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:23,765 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:23,765 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:23,765 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:23,766 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:24,060 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:24,060 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:24",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:24,117 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"VRE","side":"S","g1":"34.35|190|i","g2":"34
+2026-05-12 06:17:24,117 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:24",
+  "event_type": "board",
+  "symbol": "VRE",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:21",
+  "price_1": 34.35,
+  "volume_1": 190,
+  "flag_1": "i",
+  "price_2": 34.4,
+  "volume_2": 6900,
+  "flag_2": "i",
+  "price_3": 34.45,
+  "volume_3": 200,
+  "flag_3": "i"
+}
+2026-05-12 06:17:24,230 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:24,230 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:24,230 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:24,231 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:24,231 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:26,233 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:26,234 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:26,234 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:26,384 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:26,458 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"CLNve11sm1pOTKnaA_RO","upgrades":[],"ping...
+2026-05-12 06:17:26,458 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:26,490 - WSSClient - INFO - Received connect response: 40{"sid":"IFYSCC7peX1x1k9PA_RR"}...
+2026-05-12 06:17:26,490 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:26,491 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:26,491 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:26,491 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:26,492 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:26,521 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:26,521 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:26",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:26,594 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"VND","side":"S","g1":"16.45|10740|e","g2":"
+2026-05-12 06:17:26,594 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:26",
+  "event_type": "board",
+  "symbol": "VND",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:24",
+  "price_1": 16.45,
+  "volume_1": 10740,
+  "flag_1": "e",
+  "price_2": 16.5,
+  "volume_2": 28240,
+  "flag_2": "i",
+  "price_3": 16.55,
+  "volume_3": 15520,
+  "flag_3": "i"
+}
+2026-05-12 06:17:26,594 - WSSClient - INFO - [MSG #3] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1440918,"hashValue":"
+2026-05-12 06:17:26,595 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:26",
+  "event_type": "soddlot",
+  "symbol": "DBC",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1440918,
+  "hash_value": "DBC",
+  "trans_id": "X:1440918:VN000000DBC2:9100",
+  "ceiling_price": 24,
+  "floor_price": 20.9,
+  "reference_price": 22.45,
+  "last_price": 22.45,
+  "last_volume": 1,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 22.5,
+  "bid_volume_1": 1,
+  "bid_price_2": 22.45,
+  "bid_volume_2": 154,
+  "bid_price_3": 22.4,
+  "bid_volume_3": 105,
+  "ask_price_1": 22.6,
+  "ask_volume_1": 36,
+  "ask_price_2": 22.65,
+  "ask_volume_2": 80,
+  "ask_price_3": 22.8,
+  "ask_volume_3": 50
+}
+2026-05-12 06:17:26,623 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:26,623 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:26,624 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:26,624 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:26,624 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:28,627 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:28,627 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:28,627 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:28,779 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:28,779 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"w7xEUqiaQ47MKD-LA_RW","upgrades":[],"ping...
+2026-05-12 06:17:28,780 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:28,813 - WSSClient - INFO - Received connect response: 40{"sid":"Ct-8sRh9LK4Gd547A_RY"}...
+2026-05-12 06:17:28,813 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:28,813 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:28,814 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:28,814 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:28,815 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:28,845 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:28,846 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:28",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:28,947 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:28,948 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:28,948 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:28,948 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:28,949 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:30,951 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:30,952 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:30,952 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:31,116 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:31,196 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"34EGQFNMG91UQar-A_Re","upgrades":[],"ping...
+2026-05-12 06:17:31,197 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:31,241 - WSSClient - INFO - Received connect response: 40{"sid":"wnf8PUSoqgz3YPKbA_Rg"}...
+2026-05-12 06:17:31,241 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:31,242 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:31,242 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:31,242 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:31,242 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:31,274 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:31,275 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:31",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:31,375 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:31,376 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:31,376 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:31,376 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:31,376 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:33,378 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:33,378 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:33,378 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:33,540 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:33,618 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"oqMScJduYyVAeZW6A_Rm","upgrades":[],"ping...
+2026-05-12 06:17:33,618 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:33,656 - WSSClient - INFO - Received connect response: 40{"sid":"RhCnPL6JzcYGUelSA_Ro"}...
+2026-05-12 06:17:33,656 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:33,657 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:33,657 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:33,657 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:33,657 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:33,691 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:33,691 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:33",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:33,766 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"TCB","side":"B","g1":"33.7|24550|d","g2":"3
+2026-05-12 06:17:33,766 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:33",
+  "event_type": "board",
+  "symbol": "TCB",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:31",
+  "price_1": 33.7,
+  "volume_1": 24550,
+  "flag_1": "d",
+  "price_2": 33.65,
+  "volume_2": 53360,
+  "flag_2": "d",
+  "price_3": 33.6,
+  "volume_3": 64170,
+  "flag_3": "d"
+}
+2026-05-12 06:17:34,037 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:34,037 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:34,038 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:34,038 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:34,038 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:36,041 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:36,041 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:36,041 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:36,178 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:36,251 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"b1eHgkbDxEGxOGO9A_Rv","upgrades":[],"ping...
+2026-05-12 06:17:36,251 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:36,283 - WSSClient - INFO - Received connect response: 40{"sid":"2MbVu_smMXruNKgYA_Ry"}...
+2026-05-12 06:17:36,284 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:36,284 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:36,284 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:36,284 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:36,285 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:36,314 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:36,314 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:36",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:36,385 - WSSClient - INFO - [MSG #2] 42["soddlot",{"data":{"id":9100,"boardId":"G4","marketId":"STO","sequence":14426
+2026-05-12 06:17:36,386 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:36",
+  "event_type": "soddlot",
+  "symbol": "VSC",
+  "stock_id": 9100,
+  "market_id": "STO",
+  "sequence": 1442641,
+  "hash_value": "VSC",
+  "trans_id": "X:1442641:VN000000VSC8:9100",
+  "ceiling_price": 24.15,
+  "floor_price": 21.05,
+  "reference_price": 22.6,
+  "last_price": 22.05,
+  "last_volume": 4,
+  "lot": null,
+  "market_code": "10",
+  "bid_price_1": 22.05,
+  "bid_volume_1": 4,
+  "bid_price_2": 22,
+  "bid_volume_2": 664,
+  "bid_price_3": 21.95,
+  "bid_volume_3": 260,
+  "ask_price_1": 22.25,
+  "ask_volume_1": 126,
+  "ask_price_2": 22.3,
+  "ask_volume_2": 50,
+  "ask_price_3": 22.35,
+  "ask_volume_3": 68
+}
+2026-05-12 06:17:36,416 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:36,416 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:36,417 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:36,417 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:36,417 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:38,419 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:38,420 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:38,420 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:38,574 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:38,646 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"4RCFMpOz_LnWXJn7A_R4","upgrades":[],"ping...
+2026-05-12 06:17:38,647 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:38,684 - WSSClient - INFO - Received connect response: 40{"sid":"XHNrmAmfW6r2xO0qA_R6"}...
+2026-05-12 06:17:38,685 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:38,685 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:38,685 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:38,685 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:38,686 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:38,716 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:38,716 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:38",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:38,821 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:38,822 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:38,822 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:38,823 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:38,823 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:40,826 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:40,826 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:40,826 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:40,964 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:41,036 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"YpXMX8zdS9f3dio6A_SA","upgrades":[],"ping...
+2026-05-12 06:17:41,036 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:41,068 - WSSClient - INFO - Received connect response: 40{"sid":"ABE_FazoQnzXKCkRA_SC"}...
+2026-05-12 06:17:41,068 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:41,069 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:41,069 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:41,069 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:41,070 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:41,098 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:41,098 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:41",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:41,169 - WSSClient - INFO - [MSG #2] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1443388,"hashValue":"
+2026-05-12 06:17:41,170 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:41",
+  "event_type": "soddlot",
+  "symbol": "POW",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1443388,
+  "hash_value": "POW",
+  "trans_id": "X:1443388:VN000000POW7:9100",
+  "ceiling_price": 14.9,
+  "floor_price": 13,
+  "reference_price": 13.95,
+  "last_price": 14.05,
+  "last_volume": 20,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 14.05,
+  "bid_volume_1": 145,
+  "bid_price_2": 14,
+  "bid_volume_2": 385,
+  "bid_price_3": 13.95,
+  "bid_volume_3": 424,
+  "ask_price_1": 14.1,
+  "ask_volume_1": 633,
+  "ask_price_2": 14.15,
+  "ask_volume_2": 807,
+  "ask_price_3": 14.2,
+  "ask_volume_3": 2123
+}
+2026-05-12 06:17:41,171 - WSSClient - INFO - [MSG #3] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1443397,"hashValue":"
+2026-05-12 06:17:41,171 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:41",
+  "event_type": "soddlot",
+  "symbol": "GEE",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1443397,
+  "hash_value": "GEE",
+  "trans_id": "X:1443397:VN000000GEE5:9100",
+  "ceiling_price": 142.3,
+  "floor_price": 123.7,
+  "reference_price": 133,
+  "last_price": 126.2,
+  "last_volume": 1,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 126.2,
+  "bid_volume_1": 144,
+  "bid_price_2": 126,
+  "bid_volume_2": 45,
+  "bid_price_3": 125.8,
+  "bid_volume_3": 6643,
+  "ask_price_1": 128.9,
+  "ask_volume_1": 87,
+  "ask_price_2": 129,
+  "ask_volume_2": 101,
+  "ask_price_3": 129.5,
+  "ask_volume_3": 297
+}
+2026-05-12 06:17:41,196 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:41,196 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:41,196 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:41,196 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:41,196 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:43,199 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:43,200 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:43,200 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:43,347 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:43,417 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"nLTJQqFqfj9ZGR_BA_SI","upgrades":[],"ping...
+2026-05-12 06:17:43,417 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:43,449 - WSSClient - INFO - Received connect response: 40{"sid":"n4pU3FbOAHJxSWu4A_SK"}...
+2026-05-12 06:17:43,450 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:43,450 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:43,451 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:43,451 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:43,452 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:43,482 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:43,483 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:43",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:43,553 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"NLG","side":"S","g1":"26.65|80|i","g2":"26.
+2026-05-12 06:17:43,553 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:43",
+  "event_type": "board",
+  "symbol": "NLG",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:41",
+  "price_1": 26.65,
+  "volume_1": 80,
+  "flag_1": "i",
+  "price_2": 26.7,
+  "volume_2": 1420,
+  "flag_2": "i",
+  "price_3": 26.75,
+  "volume_3": 560,
+  "flag_3": "i"
+}
+2026-05-12 06:17:43,554 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"NVL","side":"B","g1":"16.7|23890|d","g2":"1
+2026-05-12 06:17:43,554 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:43",
+  "event_type": "board",
+  "symbol": "NVL",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:41",
+  "price_1": 16.7,
+  "volume_1": 23890,
+  "flag_1": "d",
+  "price_2": 16.65,
+  "volume_2": 22120,
+  "flag_2": "d",
+  "price_3": 16.6,
+  "volume_3": 27280,
+  "flag_3": "d"
+}
+2026-05-12 06:17:43,585 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:43,585 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:43,586 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:43,586 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:43,586 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:45,590 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:45,590 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:45,590 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:45,738 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:45,809 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"H2y6FBpReq5b_RjeA_SS","upgrades":[],"ping...
+2026-05-12 06:17:45,810 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:45,841 - WSSClient - INFO - Received connect response: 40{"sid":"ioo8tQBJ1yTDNgtgA_SU"}...
+2026-05-12 06:17:45,842 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:45,842 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:45,842 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:45,842 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:45,843 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:45,873 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:45,874 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:45",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:45,975 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:45,975 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:45,975 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:45,976 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:45,976 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:47,979 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:47,979 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:47,980 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:48,123 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:48,123 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"-BgmB-ZNHDWUHIShA_Sa","upgrades":[],"ping...
+2026-05-12 06:17:48,124 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:48,155 - WSSClient - INFO - Received connect response: 40{"sid":"q5cvNXynEtOWemLQA_Sb"}...
+2026-05-12 06:17:48,155 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:48,156 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:48,156 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:48,156 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:48,157 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:48,184 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:48,184 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:48",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:48,256 - WSSClient - INFO - [MSG #2] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1444638,"hashValue":"
+2026-05-12 06:17:48,257 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:48",
+  "event_type": "soddlot",
+  "symbol": "FPT",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1444638,
+  "hash_value": "FPT",
+  "trans_id": "X:1444638:VN000000FPT1:9100",
+  "ceiling_price": 74.9,
+  "floor_price": 65.1,
+  "reference_price": 70,
+  "last_price": 70.5,
+  "last_volume": 4,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 70.5,
+  "bid_volume_1": 102,
+  "bid_price_2": 70.4,
+  "bid_volume_2": 1425,
+  "bid_price_3": 70.3,
+  "bid_volume_3": 9514,
+  "ask_price_1": 70.6,
+  "ask_volume_1": 76,
+  "ask_price_2": 70.7,
+  "ask_volume_2": 64,
+  "ask_price_3": 70.8,
+  "ask_volume_3": 250
+}
+2026-05-12 06:17:48,257 - WSSClient - INFO - [MSG #3] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1444642,"hashValue":"
+2026-05-12 06:17:48,258 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:48",
+  "event_type": "soddlot",
+  "symbol": "SIP",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1444642,
+  "hash_value": "SIP",
+  "trans_id": "X:1444642:VN000000SIP7:9100",
+  "ceiling_price": 63.6,
+  "floor_price": 55.4,
+  "reference_price": 59.5,
+  "last_price": 59.6,
+  "last_volume": 5,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 59.2,
+  "bid_volume_1": 3,
+  "bid_price_2": 59.1,
+  "bid_volume_2": 11,
+  "bid_price_3": 59,
+  "bid_volume_3": 4,
+  "ask_price_1": 59.6,
+  "ask_volume_1": 45,
+  "ask_price_2": 60,
+  "ask_volume_2": 10,
+  "ask_price_3": 60.6,
+  "ask_volume_3": 20
+}
+2026-05-12 06:17:48,285 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:48,285 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:48,285 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:48,286 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:48,286 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:50,289 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:50,290 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:50,290 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:50,431 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:50,500 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"kCTM3gW8XtKzZKREA_Si","upgrades":[],"ping...
+2026-05-12 06:17:50,501 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:50,532 - WSSClient - INFO - Received connect response: 40{"sid":"0mjA_V0E_tIhTT50A_Sj"}...
+2026-05-12 06:17:50,532 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:50,532 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:50,533 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:50,533 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:50,534 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:50,562 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:50,563 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:50",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:50,633 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"VCI","side":"B","g1":"25.45|8340|d","g2":"2
+2026-05-12 06:17:50,634 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:50",
+  "event_type": "board",
+  "symbol": "VCI",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:48",
+  "price_1": 25.45,
+  "volume_1": 8340,
+  "flag_1": "d",
+  "price_2": 25.4,
+  "volume_2": 24360,
+  "flag_2": "d",
+  "price_3": 25.35,
+  "volume_3": 6380,
+  "flag_3": "d"
+}
+2026-05-12 06:17:50,634 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"DPM","side":"B","g1":"26.5|1330|i","g2":"26
+2026-05-12 06:17:50,635 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:50",
+  "event_type": "board",
+  "symbol": "DPM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:48",
+  "price_1": 26.5,
+  "volume_1": 1330,
+  "flag_1": "i",
+  "price_2": 26.45,
+  "volume_2": 7560,
+  "flag_2": "i",
+  "price_3": 26.4,
+  "volume_3": 800,
+  "flag_3": "e"
+}
+2026-05-12 06:17:50,664 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:50,664 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:50,664 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:50,665 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:50,665 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:52,667 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:52,668 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:52,668 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:52,855 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:52,983 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"fnUspzNqTBg3pfd-A_Sq","upgrades":[],"ping...
+2026-05-12 06:17:52,984 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:53,016 - WSSClient - INFO - Received connect response: 40{"sid":"BVWdDC4m2qABJ_ToA_Sr"}...
+2026-05-12 06:17:53,016 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:53,016 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:53,016 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:53,016 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:53,017 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:53,045 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:53,045 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:53",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:53,159 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"HHV","side":"B","g1":"12.2|6220|i","g2":"12
+2026-05-12 06:17:53,160 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:53",
+  "event_type": "board",
+  "symbol": "HHV",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:51",
+  "price_1": 12.2,
+  "volume_1": 6220,
+  "flag_1": "i",
+  "price_2": 12.15,
+  "volume_2": 30880,
+  "flag_2": "e",
+  "price_3": 12.1,
+  "volume_3": 44520,
+  "flag_3": "d"
+}
+2026-05-12 06:17:53,160 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"TCH","side":"B","g1":"16.9|7040|i","g2":"16
+2026-05-12 06:17:53,160 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:53",
+  "event_type": "board",
+  "symbol": "TCH",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:50",
+  "price_1": 16.9,
+  "volume_1": 7040,
+  "flag_1": "i",
+  "price_2": 16.85,
+  "volume_2": 8090,
+  "flag_2": "i",
+  "price_3": 16.8,
+  "volume_3": 6440,
+  "flag_3": "i"
+}
+2026-05-12 06:17:53,160 - WSSClient - INFO - [MSG #4] 42["board",{"data":{"id":3210,"sym":"VHM","side":"B","g1":"156.6|1270|d","g2":"1
+2026-05-12 06:17:53,160 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:17:53",
+  "event_type": "board",
+  "symbol": "VHM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:17:50",
+  "price_1": 156.6,
+  "volume_1": 1270,
+  "flag_1": "d",
+  "price_2": 156.5,
+  "volume_2": 2190,
+  "flag_2": "d",
+  "price_3": 156.4,
+  "volume_3": 30,
+  "flag_3": "d"
+}
+2026-05-12 06:17:53,189 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:53,189 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:53,189 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:53,189 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:53,189 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:55,192 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:55,193 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:55,193 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:55,332 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:55,405 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"RCpewi3bn_EbK6FLA_Sy","upgrades":[],"ping...
+2026-05-12 06:17:55,406 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:55,437 - WSSClient - INFO - Received connect response: 40{"sid":"PqK7t2R488hCf0PRA_Sz"}...
+2026-05-12 06:17:55,438 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:55,438 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:55,438 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:55,438 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:55,439 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:55,467 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:55,467 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:55",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:55,566 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:55,566 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:55,567 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:55,567 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:55,567 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:57,570 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:57,570 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:57,571 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:17:57,721 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:17:57,794 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"R64XKDLrsTk3WErcA_S6","upgrades":[],"ping...
+2026-05-12 06:17:57,794 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:17:57,827 - WSSClient - INFO - Received connect response: 40{"sid":"-UTG4hM8aFUlWjKUA_S7"}...
+2026-05-12 06:17:57,827 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:17:57,828 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:17:57,828 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:17:57,829 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:17:57,829 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:17:57,857 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:17:57,858 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:17:57",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:17:57,930 - WSSClient - INFO - [MSG #2] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1446324,"hashValue":"
+2026-05-12 06:17:57,930 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:57",
+  "event_type": "soddlot",
+  "symbol": "KBC",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1446324,
+  "hash_value": "KBC",
+  "trans_id": "X:1446324:VN000000KBC7:9100",
+  "ceiling_price": 34.75,
+  "floor_price": 30.25,
+  "reference_price": 32.5,
+  "last_price": 32.5,
+  "last_volume": 1,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 32.4,
+  "bid_volume_1": 65,
+  "bid_price_2": 32.35,
+  "bid_volume_2": 163,
+  "bid_price_3": 32.3,
+  "bid_volume_3": 373,
+  "ask_price_1": 32.5,
+  "ask_volume_1": 26,
+  "ask_price_2": 32.7,
+  "ask_volume_2": 3,
+  "ask_price_3": 33.2,
+  "ask_volume_3": 41
+}
+2026-05-12 06:17:57,931 - WSSClient - INFO - [MSG #3] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1446332,"hashValue":"
+2026-05-12 06:17:57,931 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:17:57",
+  "event_type": "soddlot",
+  "symbol": "PDR",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1446332,
+  "hash_value": "PDR",
+  "trans_id": "X:1446332:VN000000PDR0:9100",
+  "ceiling_price": 17.45,
+  "floor_price": 15.25,
+  "reference_price": 16.35,
+  "last_price": 16.5,
+  "last_volume": 1,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 16.5,
+  "bid_volume_1": 108,
+  "bid_price_2": 16.4,
+  "bid_volume_2": 508,
+  "bid_price_3": 16.35,
+  "bid_volume_3": 93,
+  "ask_price_1": 16.55,
+  "ask_volume_1": 306,
+  "ask_price_2": 16.6,
+  "ask_volume_2": 152,
+  "ask_price_3": 16.65,
+  "ask_volume_3": 238
+}
+2026-05-12 06:17:57,960 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:17:57,960 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:17:57,960 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:17:57,961 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:17:57,961 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:17:59,963 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:17:59,964 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:17:59,964 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:00,108 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:00,181 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"rUeclh1s1Zki2h-BA_TC","upgrades":[],"ping...
+2026-05-12 06:18:00,181 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:00,212 - WSSClient - INFO - Received connect response: 40{"sid":"Iv7AQwMqUKtUOFHOA_TF"}...
+2026-05-12 06:18:00,213 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:00,213 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:00,213 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:00,214 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:00,214 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:00,243 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:00,243 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:00",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:00,316 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"POW","side":"S","g1":"14.1|24790|i","g2":"1
+2026-05-12 06:18:00,317 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:18:00",
+  "event_type": "board",
+  "symbol": "POW",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:58",
+  "price_1": 14.1,
+  "volume_1": 24790,
+  "flag_1": "i",
+  "price_2": 14.15,
+  "volume_2": 41760,
+  "flag_2": "i",
+  "price_3": 14.2,
+  "volume_3": 63570,
+  "flag_3": "i"
+}
+2026-05-12 06:18:00,317 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"BVH","side":"S","g1":"64.5|840|i","g2":"64.
+2026-05-12 06:18:00,317 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:18:00",
+  "event_type": "board",
+  "symbol": "BVH",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:58",
+  "price_1": 64.5,
+  "volume_1": 840,
+  "flag_1": "i",
+  "price_2": 64.6,
+  "volume_2": 820,
+  "flag_2": "i",
+  "price_3": 64.7,
+  "volume_3": 1100,
+  "flag_3": "i"
+}
+2026-05-12 06:18:00,317 - WSSClient - INFO - [MSG #4] 42["board",{"data":{"id":3210,"sym":"GEX","side":"S","g1":"34.15|3880|i","g2":"3
+2026-05-12 06:18:00,318 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:18:00",
+  "event_type": "board",
+  "symbol": "GEX",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:17:58",
+  "price_1": 34.15,
+  "volume_1": 3880,
+  "flag_1": "i",
+  "price_2": 34.2,
+  "volume_2": 2270,
+  "flag_2": "i",
+  "price_3": 34.25,
+  "volume_3": 4730,
+  "flag_3": "i"
+}
+2026-05-12 06:18:00,346 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:00,346 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:00,346 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:00,346 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:00,347 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:18:02,349 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:18:02,349 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:18:02,349 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:02,499 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:02,499 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"Bgxo5bkbHbvBURrUA_TK","upgrades":[],"ping...
+2026-05-12 06:18:02,500 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:02,538 - WSSClient - INFO - Received connect response: 40{"sid":"UT__QZa4XnYcTMWoA_TM"}...
+2026-05-12 06:18:02,538 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:02,539 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:02,539 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:02,539 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:02,540 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:02,571 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:02,572 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:02",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:02,673 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:02,674 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:02,674 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:02,674 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:02,674 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:18:04,676 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:18:04,677 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:18:04,677 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:04,829 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:04,830 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"gp-O9iw4ROVTPet8A_TS","upgrades":[],"ping...
+2026-05-12 06:18:04,830 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:04,865 - WSSClient - INFO - Received connect response: 40{"sid":"kdEmLcgf0WrY-diYA_TT"}...
+2026-05-12 06:18:04,865 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:04,866 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:04,866 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:04,866 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:04,867 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:04,897 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:04,898 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:04",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:05,003 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:05,003 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:05,003 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:05,004 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:05,004 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:18:07,006 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:18:07,007 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:18:07,007 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:07,155 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:07,156 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"STOQy352lhc0AFkbA_TZ","upgrades":[],"ping...
+2026-05-12 06:18:07,156 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:07,189 - WSSClient - INFO - Received connect response: 40{"sid":"cJUa4i60mmoiaVGGA_Tb"}...
+2026-05-12 06:18:07,189 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:07,189 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:07,190 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:07,190 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:07,191 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:07,219 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:07,219 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:07",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:07,263 - WSSClient - INFO - [MSG #2] 42["soddlot",{"data":{"id":9100,"boardId":"G4","marketId":"STO","sequence":14479
+2026-05-12 06:18:07,263 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:18:07",
+  "event_type": "soddlot",
+  "symbol": "VIX",
+  "stock_id": 9100,
+  "market_id": "STO",
+  "sequence": 1447947,
+  "hash_value": "VIX",
+  "trans_id": "X:1447947:VN000000VIX5:9100",
+  "ceiling_price": 20.7,
+  "floor_price": 18,
+  "reference_price": 19.35,
+  "last_price": 18.9,
+  "last_volume": 5,
+  "lot": null,
+  "market_code": "10",
+  "bid_price_1": 18.9,
+  "bid_volume_1": 896,
+  "bid_price_2": 18.85,
+  "bid_volume_2": 518,
+  "bid_price_3": 18.8,
+  "bid_volume_3": 897,
+  "ask_price_1": 19,
+  "ask_volume_1": 260,
+  "ask_price_2": 19.05,
+  "ask_volume_2": 98,
+  "ask_price_3": 19.1,
+  "ask_volume_3": 799
+}
+2026-05-12 06:18:07,263 - WSSClient - INFO - [MSG #3] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1447948,"hashValue":"
+2026-05-12 06:18:07,264 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:18:07",
+  "event_type": "soddlot",
+  "symbol": "VIX",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1447948,
+  "hash_value": "VIX",
+  "trans_id": "X:1447948:VN000000VIX5:9100",
+  "ceiling_price": 20.7,
+  "floor_price": 18,
+  "reference_price": 19.35,
+  "last_price": 18.9,
+  "last_volume": 2,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 18.9,
+  "bid_volume_1": 891,
+  "bid_price_2": 18.85,
+  "bid_volume_2": 518,
+  "bid_price_3": 18.8,
+  "bid_volume_3": 897,
+  "ask_price_1": 19,
+  "ask_volume_1": 260,
+  "ask_price_2": 19.05,
+  "ask_volume_2": 98,
+  "ask_price_3": 19.1,
+  "ask_volume_3": 799
+}
+2026-05-12 06:18:07,265 - WSSClient - INFO - [MSG #4] 42["index",{"data":{"id":1101,"mc":"37","vol":8791106,"value":164764.442,"time":
+2026-05-12 06:18:07,265 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:18:07",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "37",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 992.24,
+  "open_index": 987.72,
+  "change": 4.519999999999982,
+  "percent_change": 0.45761956829870626,
+  "volume": 8791106,
+  "value": 164764.442,
+  "status": "O",
+  "acc_vol": 7400,
+  "time": "13:18:05",
+  "abs_change": 4.52,
+  "percent_change_text": "0.46%",
+  "value_ot": 164764.442,
+  "advances": 3,
+  "declines": 6,
+  "unchanged": 3
+}
+2026-05-12 06:18:07,266 - WSSClient - INFO - [MSG #5] 42["soddlot",{"data":{"id":9100,"marketId":"G4","sequence":1447950,"hashValue":"
+2026-05-12 06:18:07,266 - WSSClient - INFO - [PARSED] event_type=soddlot
+Received: {
+  "timestamp": "2026-05-12 06:18:07",
+  "event_type": "soddlot",
+  "symbol": "VHM",
+  "stock_id": 9100,
+  "market_id": "G4",
+  "sequence": 1447950,
+  "hash_value": "VHM",
+  "trans_id": "X:1447950:VN000000VHM0:9100",
+  "ceiling_price": 172.2,
+  "floor_price": 149.8,
+  "reference_price": 161,
+  "last_price": 157,
+  "last_volume": 1,
+  "lot": 0,
+  "market_code": "10",
+  "bid_price_1": 157,
+  "bid_volume_1": 34,
+  "bid_price_2": 156.7,
+  "bid_volume_2": 25,
+  "bid_price_3": 156.6,
+  "bid_volume_3": 52,
+  "ask_price_1": 157.4,
+  "ask_volume_1": 6,
+  "ask_price_2": 157.5,
+  "ask_volume_2": 20,
+  "ask_price_3": 158,
+  "ask_volume_3": 1
+}
+2026-05-12 06:18:07,288 - WSSClient - INFO - [MSG #6] 42["index",{"data":{"id":1101,"mc":"11","vol":149526246,"value":5739536.754,"tim
+2026-05-12 06:18:07,288 - WSSClient - INFO - [PARSED] event_type=index
+Received: {
+  "timestamp": "2026-05-12 06:18:07",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "11",
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "current_index": 2031.69,
+  "open_index": 2040.51,
+  "change": -8.819999999999936,
+  "percent_change": -0.43224487995647837,
+  "volume": 149526246,
+  "value": 5739536.754,
+  "status": "O",
+  "acc_vol": 149425,
+  "time": "13:18:05",
+  "abs_change": 8.82,
+  "percent_change_text": "0.43%",
+  "value_ot": 5739536.754,
+  "advances": 9,
+  "declines": 19,
+  "unchanged": 2
+}
+2026-05-12 06:18:07,317 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:07,317 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:07,317 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:07,317 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:07,318 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:18:09,320 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:18:09,320 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:18:09,320 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:09,457 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:09,529 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"J0Tk8MXGCZH90IfSA_Tg","upgrades":[],"ping...
+2026-05-12 06:18:09,529 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:09,560 - WSSClient - INFO - Received connect response: 40{"sid":"VspUEF2imA5MHjvUA_Tj"}...
+2026-05-12 06:18:09,561 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:09,561 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:09,561 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:09,562 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:09,562 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:09,596 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:09,596 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:09",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:09,667 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"CTG","side":"S","g1":"35.1|6810|d","g2":"35
+2026-05-12 06:18:09,668 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:18:09",
+  "event_type": "board",
+  "symbol": "CTG",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:18:07",
+  "price_1": 35.1,
+  "volume_1": 6810,
+  "flag_1": "d",
+  "price_2": 35.15,
+  "volume_2": 3570,
+  "flag_2": "d",
+  "price_3": 35.2,
+  "volume_3": 3660,
+  "flag_3": "d"
+}
+2026-05-12 06:18:09,701 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:09,701 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:09,702 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:09,702 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:09,702 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:18:11,704 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:18:11,704 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:18:11,705 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:11,854 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:11,854 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"ZqQWwxhhr9tHFFcBA_Tp","upgrades":[],"ping...
+2026-05-12 06:18:11,855 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:11,887 - WSSClient - INFO - Received connect response: 40{"sid":"M2nM7sxrZo0fzT3RA_Tr"}...
+2026-05-12 06:18:11,887 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:11,888 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:11,888 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:11,888 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:11,889 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:11,919 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:11,919 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:11",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:12,019 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:12,020 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:12,020 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:12,020 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:12,020 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger
+2026-05-12 06:18:14,022 - vnstock_pipeline.stream.utils.session_manager - INFO - Connecting to market data feed: Reconnection
+2026-05-12 06:18:14,022 - WSSClient - INFO - Session manager initiating connection
+2026-05-12 06:18:14,022 - WSSClient - INFO - Connecting to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket...
+2026-05-12 06:18:14,172 - WSSClient - INFO - Connected to wss://bgdatafeed.vps.com.vn/socket.io/?EIO=4&transport=websocket
+2026-05-12 06:18:14,246 - WSSClient - INFO - Received Socket.IO handshake: 0{"sid":"GeLfHonDC-cfj2SBA_Tw","upgrades":[],"ping...
+2026-05-12 06:18:14,246 - WSSClient - INFO - Sent Socket.IO connect packet
+2026-05-12 06:18:14,280 - WSSClient - INFO - Received connect response: 40{"sid":"oQgi2U4JRe9juDYWA_Tz"}...
+2026-05-12 06:18:14,280 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"ACB,ANV...
+2026-05-12 06:18:14,281 - WSSClient - INFO - Sent raw message: 42["regs","{\"action\":\"join\",\"list\":\"41I1G50...
+2026-05-12 06:18:14,281 - WSSClient - INFO - Connection established and background tasks started
+2026-05-12 06:18:14,281 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection successful
+2026-05-12 06:18:14,281 - WSSClient - INFO - Message handler started - waiting for messages...
+2026-05-12 06:18:14,311 - WSSClient - INFO - [MSG #1] 42["connection_status",{"rc":1,"rs":"Success"}]
+2026-05-12 06:18:14,311 - WSSClient - INFO - [PARSED] event_type=connection_status
+Received: {
+  "timestamp": "2026-05-12 06:18:14",
+  "event_type": "connection_status",
+  "raw_data": {
+    "rc": 1,
+    "rs": "Success"
+  }
+}
+2026-05-12 06:18:14,382 - WSSClient - INFO - [MSG #2] 42["board",{"data":{"id":3210,"sym":"VHM","side":"S","g1":"157.5|40|d","g2":"157
+2026-05-12 06:18:14,383 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:18:14",
+  "event_type": "board",
+  "symbol": "VHM",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "S",
+  "volume_4": 0,
+  "time_server": "13:18:12",
+  "price_1": 157.5,
+  "volume_1": 40,
+  "flag_1": "d",
+  "price_2": 157.6,
+  "volume_2": 40,
+  "flag_2": "d",
+  "price_3": 157.7,
+  "volume_3": 20,
+  "flag_3": "d"
+}
+2026-05-12 06:18:14,383 - WSSClient - INFO - [MSG #3] 42["board",{"data":{"id":3210,"sym":"NVL","side":"B","g1":"16.7|23920|d","g2":"1
+2026-05-12 06:18:14,383 - WSSClient - INFO - [PARSED] event_type=board
+Received: {
+  "timestamp": "2026-05-12 06:18:14",
+  "event_type": "board",
+  "symbol": "NVL",
+  "stock_id": 3210,
+  "board_id": null,
+  "market_id": null,
+  "sequence": null,
+  "hash_value": null,
+  "trans_id": null,
+  "side": "B",
+  "volume_4": 0,
+  "time_server": "13:18:12",
+  "price_1": 16.7,
+  "volume_1": 23920,
+  "flag_1": "d",
+  "price_2": 16.65,
+  "volume_2": 22260,
+  "flag_2": "d",
+  "price_3": 16.6,
+  "volume_3": 27420,
+  "flag_3": "d"
+}
+2026-05-12 06:18:14,412 - WSSClient - WARNING - WebSocket connection closed: received 1005 (no status received [internal]); then sent 1005 (no status received [internal])
+2026-05-12 06:18:14,412 - WSSClient - INFO - WebSocket closed - notifying session manager
+2026-05-12 06:18:14,412 - vnstock_pipeline.stream.utils.session_manager - INFO - Connection marked as disconnected
+2026-05-12 06:18:14,412 - WSSClient - INFO - Message handler task completed
+2026-05-12 06:18:14,412 - vnstock_pipeline.stream.utils.session_manager - INFO - Reconnecting to market data feed: Manual trigger

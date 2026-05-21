@@ -1,0 +1,592 @@
+scripts/build_screener_snapshot.py:3:import argparse
+scripts/build_screener_snapshot.py:12:from app.services.signal_engine.afl_port_mid_term import run_mid_term_engine
+scripts/build_screener_snapshot.py:13:from app.services.signal_engine.afl_port_short_term import run_short_term_engine
+scripts/build_screener_snapshot.py:14:from app.services.signal_engine.snapshot_builder import build_signal_snapshot_from_engine
+scripts/build_screener_snapshot.py:92:    result = result.sort_values("time").drop_duplicates(subset=["time"], keep="last").reset_index(drop=True)
+scripts/build_screener_snapshot.py:135:    signal = _ema(macd, 9)
+scripts/build_screener_snapshot.py:136:    return macd, signal
+scripts/build_screener_snapshot.py:149:        return pd.Series(np.nan, index=high.index)
+scripts/build_screener_snapshot.py:187:    return pd.Series(psar, index=high.index)
+scripts/build_screener_snapshot.py:208:def _resolve_display_price(quote_row: pd.Series | None) -> float | None:
+scripts/build_screener_snapshot.py:209:    if quote_row is None:
+scripts/build_screener_snapshot.py:213:        _scale_price(quote_row.get("close_price")),
+scripts/build_screener_snapshot.py:214:        _scale_price(quote_row.get("last_price")),
+scripts/build_screener_snapshot.py:215:        _scale_price(quote_row.get("reference_price")),
+scripts/build_screener_snapshot.py:216:        _scale_price(quote_row.get("open_price")),
+scripts/build_screener_snapshot.py:217:        _scale_price(quote_row.get("high_price")),
+scripts/build_screener_snapshot.py:218:        _scale_price(quote_row.get("low_price")),
+scripts/build_screener_snapshot.py:219:        _scale_price(quote_row.get("ask_price_1")),
+scripts/build_screener_snapshot.py:220:        _scale_price(quote_row.get("bid_price_1")),
+scripts/build_screener_snapshot.py:235:def _map_signal_from_snapshot(snapshot: dict) -> str:
+scripts/build_screener_snapshot.py:236:    signal_code = _safe_text(
+scripts/build_screener_snapshot.py:237:        snapshot.get("signal_code")
+scripts/build_screener_snapshot.py:238:        or snapshot.get("last_signal_label")
+scripts/build_screener_snapshot.py:239:        or snapshot.get("last_signal_code")
+scripts/build_screener_snapshot.py:243:    if signal_code:
+scripts/build_screener_snapshot.py:244:        upper = signal_code.upper()
+scripts/build_screener_snapshot.py:261:    signal_code = _safe_text(
+scripts/build_screener_snapshot.py:262:        snapshot.get("signal_code")
+scripts/build_screener_snapshot.py:263:        or snapshot.get("last_signal_label")
+scripts/build_screener_snapshot.py:264:        or snapshot.get("last_signal_code")
+scripts/build_screener_snapshot.py:268:    if signal_code:
+scripts/build_screener_snapshot.py:269:        upper = signal_code.upper()
+scripts/build_screener_snapshot.py:314:    merged = merged.drop_duplicates(subset=["symbol"], keep="first").reset_index(drop=True)
+scripts/build_screener_snapshot.py:366:def _resolve_last_signal_time_from_engine(
+scripts/build_screener_snapshot.py:374:    signal_points = (
+scripts/build_screener_snapshot.py:379:    recent = engine_df.loc[signal_points]
+scripts/build_screener_snapshot.py:407:    snapshot = build_signal_snapshot_from_engine(engine_df, mode=mode)
+scripts/build_screener_snapshot.py:409:    quote_df = market.equity(symbol).quote()
+scripts/build_screener_snapshot.py:410:    quote_row = quote_df.iloc[0] if quote_df is not None and not quote_df.empty else None
+scripts/build_screener_snapshot.py:412:    price = _resolve_display_price(quote_row)
+scripts/build_screener_snapshot.py:416:    reference_price = _scale_price(quote_row.get("reference_price")) if quote_row is not None else None
+scripts/build_screener_snapshot.py:426:    volume = _safe_int(quote_row.get("total_volume") if quote_row is not None else None)
+scripts/build_screener_snapshot.py:455:    macd, macd_signal = _compute_macd(close)
+scripts/build_screener_snapshot.py:465:    signal = _map_signal_from_snapshot(snapshot)
+scripts/build_screener_snapshot.py:467:    signal_code = _safe_text(
+scripts/build_screener_snapshot.py:468:        snapshot.get("signal_code")
+scripts/build_screener_snapshot.py:469:        or snapshot.get("last_signal_label")
+scripts/build_screener_snapshot.py:470:        or snapshot.get("last_signal_code")
+scripts/build_screener_snapshot.py:473:    last_signal_label = _safe_text(
+scripts/build_screener_snapshot.py:474:        snapshot.get("last_signal_label")
+scripts/build_screener_snapshot.py:475:        or snapshot.get("signal_code")
+scripts/build_screener_snapshot.py:476:        or snapshot.get("last_signal_code")
+scripts/build_screener_snapshot.py:477:        or signal_code
+scripts/build_screener_snapshot.py:480:    last_signal_time = snapshot.get("last_signal_time")
+scripts/build_screener_snapshot.py:482:        if last_signal_time is not None:
+scripts/build_screener_snapshot.py:483:            last_signal_time = pd.to_datetime(last_signal_time, errors="coerce")
+scripts/build_screener_snapshot.py:484:            if pd.isna(last_signal_time):
+scripts/build_screener_snapshot.py:485:                last_signal_time = None
+scripts/build_screener_snapshot.py:487:        last_signal_time = None
+scripts/build_screener_snapshot.py:503:    buy_series = pd.Series(False, index=engine_df.index)
+scripts/build_screener_snapshot.py:508:    sell_series = pd.Series(False, index=engine_df.index)
+scripts/build_screener_snapshot.py:513:    if last_signal_time is None:
+scripts/build_screener_snapshot.py:514:        last_signal_time = _resolve_last_signal_time_from_engine(
+scripts/build_screener_snapshot.py:557:        signal,
+scripts/build_screener_snapshot.py:558:        signal_code,
+scripts/build_screener_snapshot.py:559:        _safe_text(snapshot.get("signal_side")),
+scripts/build_screener_snapshot.py:613:        _safe_float(macd_signal.iloc[-1]),
+scripts/build_screener_snapshot.py:614:        bool(_cross_above(macd, macd_signal).iloc[-1]) if len(macd) >= 2 and len(macd_signal) >= 2 else False,
+scripts/build_screener_snapshot.py:615:        bool(_safe_float(macd.iloc[-1]) is not None and _safe_float(macd_signal.iloc[-1]) is not None and macd.iloc[-1] > macd_signal.iloc[-1]),
+scripts/build_screener_snapshot.py:641:        last_signal_label,
+scripts/build_screener_snapshot.py:642:        last_signal_time,
+scripts/build_screener_snapshot.py:647:    parser = argparse.ArgumentParser()
+scripts/dev_worker_runner.py:3:import argparse
+scripts/dev_worker_runner.py:4:import asyncio
+scripts/dev_worker_runner.py:6:import signal
+scripts/dev_worker_runner.py:112:            await asyncio.to_thread(_run_job, job)
+scripts/dev_worker_runner.py:114:        await asyncio.sleep(1)
+scripts/dev_worker_runner.py:118:    parser = argparse.ArgumentParser(description="Datcap local dev worker runner")
+scripts/dev_worker_runner.py:122:    parser.add_argument("--quote-watchlist-interval", type=int, default=10)
+scripts/dev_worker_runner.py:123:    parser.add_argument("--signal-watchlist-interval", type=int, default=60)
+scripts/dev_worker_runner.py:124:    parser.add_argument("--index-interval", type=int, default=10)
+scripts/dev_worker_runner.py:126:    parser.add_argument("--news-interval", type=int, default=900)
+scripts/dev_worker_runner.py:127:    parser.add_argument("--all-market-quote-interval", type=int, default=60)
+scripts/dev_worker_runner.py:128:    parser.add_argument("--all-market-signal-interval", type=int, default=600)
+scripts/dev_worker_runner.py:129:    parser.add_argument("--hot-signal-interval", type=int, default=900)
+scripts/dev_worker_runner.py:133:    parser.add_argument("--all-market-signal-limit", type=int, default=100)
+scripts/dev_worker_runner.py:134:    parser.add_argument("--hot-signal-limit", type=int, default=100)
+scripts/dev_worker_runner.py:136:    parser.add_argument("--disable-watchlist-quote", action="store_true")
+scripts/dev_worker_runner.py:137:    parser.add_argument("--disable-watchlist-signal", action="store_true")
+scripts/dev_worker_runner.py:138:    parser.add_argument("--disable-index", action="store_true")
+scripts/dev_worker_runner.py:140:    parser.add_argument("--disable-news", action="store_true")
+scripts/dev_worker_runner.py:141:    parser.add_argument("--disable-all-market-quote", action="store_true")
+scripts/dev_worker_runner.py:142:    parser.add_argument("--disable-all-market-signal", action="store_true")
+scripts/dev_worker_runner.py:143:    parser.add_argument("--disable-hot-signal", action="store_true")
+scripts/dev_worker_runner.py:149:    if not args.disable_watchlist_quote:
+scripts/dev_worker_runner.py:152:                name="watchlist quotes → Redis",
+scripts/dev_worker_runner.py:155:                    "scripts/sync_watchlist_quotes_to_redis.py",
+scripts/dev_worker_runner.py:161:                interval_seconds=args.quote_watchlist_interval,
+scripts/dev_worker_runner.py:166:    if not args.disable_watchlist_signal:
+scripts/dev_worker_runner.py:169:                name="watchlist signals → Redis",
+scripts/dev_worker_runner.py:172:                    "scripts/sync_watchlist_signals_to_redis.py",
+scripts/dev_worker_runner.py:182:                interval_seconds=args.signal_watchlist_interval,
+scripts/dev_worker_runner.py:187:    if not args.disable_all_market_signal:
+scripts/dev_worker_runner.py:190:                name="all-market signals → Redis",
+scripts/dev_worker_runner.py:193:                    "scripts/sync_all_market_signals_to_redis.py",
+scripts/dev_worker_runner.py:195:                    "redis_quotes",
+scripts/dev_worker_runner.py:197:                    str(args.all_market_signal_limit),
+scripts/dev_worker_runner.py:205:                interval_seconds=args.all_market_signal_interval,
+scripts/dev_worker_runner.py:210:    if not args.disable_hot_signal:
+scripts/dev_worker_runner.py:213:                name="hot signals → PostgreSQL",
+scripts/dev_worker_runner.py:216:                    "scripts/sync_hot_signals.py",
+scripts/dev_worker_runner.py:218:                    str(args.hot_signal_limit),
+scripts/dev_worker_runner.py:220:                interval_seconds=args.hot_signal_interval,
+scripts/dev_worker_runner.py:225:    if not args.disable_index:
+scripts/dev_worker_runner.py:231:                    "scripts/sync_market_indices_to_redis.py",
+scripts/dev_worker_runner.py:235:                interval_seconds=args.index_interval,
+scripts/dev_worker_runner.py:246:                    "scripts/sync_dashboard_top_movers_to_redis.py",
+scripts/dev_worker_runner.py:259:    if not args.disable_news:
+scripts/dev_worker_runner.py:262:                name="latest news → PostgreSQL",
+scripts/dev_worker_runner.py:265:                    "scripts/sync_latest_articles_to_postgres.py",
+scripts/dev_worker_runner.py:269:                interval_seconds=args.news_interval,
+scripts/dev_worker_runner.py:274:    if not args.disable_all_market_quote:
+scripts/dev_worker_runner.py:277:            "scripts/sync_all_market_quotes_to_redis.py",
+scripts/dev_worker_runner.py:289:                name="all-market quotes → Redis",
+scripts/dev_worker_runner.py:291:                interval_seconds=args.all_market_quote_interval,
+scripts/dev_worker_runner.py:300:    print("Datcap dev worker runner")
+scripts/dev_worker_runner.py:309:    signal.signal(signal.SIGINT, _handle_stop)
+scripts/dev_worker_runner.py:310:    signal.signal(signal.SIGTERM, _handle_stop)
+scripts/dev_worker_runner.py:312:    tasks = [asyncio.create_task(_job_loop(job)) for job in jobs]
+scripts/dev_worker_runner.py:316:            await asyncio.sleep(1)
+scripts/dev_worker_runner.py:321:        await asyncio.gather(*tasks, return_exceptions=True)
+scripts/dev_worker_runner.py:323:        print(f"[{_now_label()}] Dev worker stopped")
+scripts/dev_worker_runner.py:327:    asyncio.run(main())
+scripts/pipeline_examples/wss_streaming.py:15:import asyncio
+scripts/pipeline_examples/wss_streaming.py:18:import signal
+scripts/pipeline_examples/wss_streaming.py:41:# Global variables for signal handling
+scripts/pipeline_examples/wss_streaming.py:56:            (e.g., ["stockps", "index"]). If None, all will be processed.
+scripts/pipeline_examples/wss_streaming.py:69:    shutdown_event = asyncio.Event()
+scripts/pipeline_examples/wss_streaming.py:173:    # Set up signal handlers for graceful shutdown
+scripts/pipeline_examples/wss_streaming.py:174:    loop = asyncio.get_running_loop()
+scripts/pipeline_examples/wss_streaming.py:175:    for sig in (signal.SIGINT, signal.SIGTERM):
+scripts/pipeline_examples/wss_streaming.py:177:            loop.add_signal_handler(sig, lambda: asyncio.create_task(shutdown()))
+scripts/pipeline_examples/wss_streaming.py:181:                logger.info("Running on Windows, using alternative signal handling")
+scripts/pipeline_examples/wss_streaming.py:201:        # Wait for shutdown signal if still running
+scripts/pipeline_examples/wss_streaming.py:241:    import argparse
+scripts/pipeline_examples/wss_streaming.py:243:    parser = argparse.ArgumentParser(
+scripts/pipeline_examples/wss_streaming.py:254:        help="Data types to process (e.g., stockps index)"
+scripts/pipeline_examples/wss_streaming.py:285:        asyncio.run(main(
+scripts/sql/export_dashboard_top_movers.sql:16:LEFT JOIN quote_snapshot_latest q
+scripts/import_watchlists_duckdb_to_postgres.py:3:import asyncio
+scripts/import_watchlists_duckdb_to_postgres.py:54:    asyncio.run(main())
+scripts/sync_cafef_articles.py:3:from app.db.repos.news_article_repo import upsert_news_articles
+scripts/sync_cafef_articles.py:4:from vnstock_news import BatchCrawler
+scripts/sync_cafef_articles.py:35:    "vn-index",
+scripts/sync_cafef_articles.py:36:    "vnindex",
+scripts/sync_cafef_articles.py:167:    upsert_news_articles(rows)
+scripts/sync_market_notifications.py:3:from app.services.market_notification_service import process_market_notifications
+scripts/sync_market_notifications.py:7:    result = process_market_notifications()
+scripts/run_app_realtime_stream.py:3:import asyncio
+scripts/run_app_realtime_stream.py:5:import signal
+scripts/run_app_realtime_stream.py:48:    shutdown_event = asyncio.Event()
+scripts/run_app_realtime_stream.py:74:    loop = asyncio.get_running_loop()
+scripts/run_app_realtime_stream.py:75:    for sig in (signal.SIGINT, signal.SIGTERM):
+scripts/run_app_realtime_stream.py:77:            loop.add_signal_handler(sig, lambda: asyncio.create_task(shutdown()))
+scripts/run_app_realtime_stream.py:103:    asyncio.run(main())
+scripts/sync_industry_insight.py:8:from app.core.redis_client import redis_set_json
+scripts/sync_industry_insight.py:112:def _normalize_index_df(df: pd.DataFrame, symbol: str) -> dict:
+scripts/sync_industry_insight.py:126:        "name": _safe_text(_pick(row, "name", "index_name")) or symbol,
+scripts/sync_industry_insight.py:127:        "last_price": _safe_float(_pick(row, "close", "close_price", "index", "value", "last_price")),
+scripts/sync_industry_insight.py:133:def _label_from_market(advancers: int, decliners: int, vnindex_change_pct: float | None) -> tuple[str, str]:
+scripts/sync_industry_insight.py:134:    if advancers > decliners * 1.2 and (vnindex_change_pct or 0) > 0:
+scripts/sync_industry_insight.py:139:    if decliners > advancers * 1.2 and (vnindex_change_pct or 0) < 0:
+scripts/sync_industry_insight.py:164:        .reset_index()
+scripts/sync_industry_insight.py:231:            df = ins.ranking().gainer(index=symbol, limit=1)
+scripts/sync_industry_insight.py:237:    # Tam thoi dung quote index snapshot logic nhe hon:
+scripts/sync_industry_insight.py:238:    # neu sau nay provider co API index insight ro hon, se doi sang nguon do.
+scripts/sync_industry_insight.py:251:    vnindex_change_pct = None
+scripts/sync_industry_insight.py:255:        vnindex_change_pct=vnindex_change_pct,
+scripts/sync_industry_insight.py:274:    redis_set_json(CACHE_KEY, payload, ex=180)
+scripts/sync_insights_rankings.py:8:from app.db.repos.live_quote_repo import set_live_ranking
+scripts/sync_insights_rankings.py:59:def _normalize_index(index: str) -> str:
+scripts/sync_insights_rankings.py:60:    upper = str(index).upper().strip()
+scripts/sync_insights_rankings.py:68:def _to_provider_index(index: str) -> str:
+scripts/sync_insights_rankings.py:69:    upper = _normalize_index(index)
+scripts/sync_insights_rankings.py:156:def _call_ranking(ins: Insights, method_name: str, index: str, limit: int) -> list[dict]:
+scripts/sync_insights_rankings.py:157:    provider_index = _to_provider_index(index)
+scripts/sync_insights_rankings.py:160:    df = method(index=provider_index, limit=limit)
+scripts/sync_insights_rankings.py:164:def build_payload_for_index(index: str, limit: int = DEFAULT_LIMIT) -> dict:
+scripts/sync_insights_rankings.py:166:    normalized_index = _normalize_index(index)
+scripts/sync_insights_rankings.py:168:    gainers = _call_ranking(ins, "gainer", normalized_index, limit)
+scripts/sync_insights_rankings.py:169:    losers = _call_ranking(ins, "loser", normalized_index, limit)
+scripts/sync_insights_rankings.py:170:    top_value = _call_ranking(ins, "value", normalized_index, limit)
+scripts/sync_insights_rankings.py:171:    top_volume = _call_ranking(ins, "volume", normalized_index, limit)
+scripts/sync_insights_rankings.py:174:        "index": normalized_index,
+scripts/sync_insights_rankings.py:187:    for index in INDEXES:
+scripts/sync_insights_rankings.py:189:            payload = build_payload_for_index(index=index, limit=limit)
+scripts/sync_insights_rankings.py:190:            set_live_ranking(index, payload, ttl_seconds=180)
+scripts/sync_insights_rankings.py:194:                    "index": index,
+scripts/sync_insights_rankings.py:205:                    "index": index,
+scripts/cleanup_notifications.py:3:from app.db.repos.notification_repo import delete_notifications_older_than_days
+scripts/cleanup_notifications.py:7:    deleted = delete_notifications_older_than_days(1)
+scripts/sync_market_index_snapshot.py:49:            df = market.index(symbol=symbol).quote()
+scripts/sync_market_index_snapshot.py:92:        con.execute("DELETE FROM market_index_snapshot_latest")
+scripts/sync_market_index_snapshot.py:97:                INSERT INTO market_index_snapshot_latest (
+scripts/sync_market_indices_to_redis.py:3:import argparse
+scripts/sync_market_indices_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_index
+scripts/sync_market_indices_to_redis.py:15:        "redis_symbol": "VNINDEX",
+scripts/sync_market_indices_to_redis.py:20:        "redis_symbol": "VN30",
+scripts/sync_market_indices_to_redis.py:25:        "redis_symbol": "HNX",
+scripts/sync_market_indices_to_redis.py:30:        "redis_symbol": "UPCOM",
+scripts/sync_market_indices_to_redis.py:80:def _build_index_payload(
+scripts/sync_market_indices_to_redis.py:82:    redis_symbol: str,
+scripts/sync_market_indices_to_redis.py:97:        "symbol": redis_symbol,
+scripts/sync_market_indices_to_redis.py:110:        "source": "vnstock_market_quote",
+scripts/sync_market_indices_to_redis.py:116:    parser = argparse.ArgumentParser()
+scripts/sync_market_indices_to_redis.py:126:        redis_symbol = spec["redis_symbol"]
+scripts/sync_market_indices_to_redis.py:131:            df = mkt.quote([vnstock_symbol])
+scripts/sync_market_indices_to_redis.py:136:                print(f"[index sync] empty/invalid data {vnstock_symbol}: {row}")
+scripts/sync_market_indices_to_redis.py:139:            payload = _build_index_payload(
+scripts/sync_market_indices_to_redis.py:140:                redis_symbol=redis_symbol,
+scripts/sync_market_indices_to_redis.py:145:            set_live_index(redis_symbol, payload, ttl_seconds=args.ttl)
+scripts/sync_market_indices_to_redis.py:149:                f"[index sync] {redis_symbol}: "
+scripts/sync_market_indices_to_redis.py:156:            print(f"[index sync] failed {redis_symbol}/{vnstock_symbol}: {exc}")
+scripts/import_screener_snapshot_duckdb_to_postgres.py:17:    "signal",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:18:    "signal_code",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:19:    "signal_side",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:21:    "last_signal_label",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:38:    "last_signal_time",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:77:    "macd_cross_up_signal",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:78:    "macd_above_signal",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:101:    "signal",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:102:    "signal_code",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:103:    "signal_side",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:111:    "last_signal_label",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:112:    "last_signal_time",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:147:    "macd_cross_up_signal",
+scripts/import_screener_snapshot_duckdb_to_postgres.py:148:    "macd_above_signal",
+scripts/debug_vnstock_market_coverage.py:65:            f"index {sym} D long",
+scripts/debug_vnstock_market_coverage.py:66:            lambda sym=sym: mkt.index(sym).ohlcv(start=start_long, interval="1D"),
+scripts/debug_vnstock_market_coverage.py:69:            f"index {sym} W long",
+scripts/debug_vnstock_market_coverage.py:70:            lambda sym=sym: mkt.index(sym).ohlcv(start=start_long, interval="1W"),
+scripts/debug_vnstock_market_coverage.py:104:            for method_name in ["summary", "quote", "trades", "ohlcv"]:
+scripts/sync_company_master_data.py:3:import argparse
+scripts/sync_company_master_data.py:221:    parser = argparse.ArgumentParser()
+scripts/sync_latest_articles_to_postgres.py:3:import argparse
+scripts/sync_latest_articles_to_postgres.py:4:import asyncio
+scripts/sync_latest_articles_to_postgres.py:9:from vnstock_news import BatchCrawler
+scripts/sync_latest_articles_to_postgres.py:70:        # vnstock_news trả publish_time naive theo giờ Việt Nam.
+scripts/sync_latest_articles_to_postgres.py:87:        # Chuẩn: string naive từ vnstock_news là giờ Việt Nam.
+scripts/sync_latest_articles_to_postgres.py:172:    parser = argparse.ArgumentParser()
+scripts/sync_latest_articles_to_postgres.py:185:            print(f"[news sync] {site_name}: {len(rows)} rows")
+scripts/sync_latest_articles_to_postgres.py:187:            print(f"[news sync] failed {site_name}: {exc}")
+scripts/sync_latest_articles_to_postgres.py:196:    asyncio.run(main())
+scripts/sync_all_market_quotes_to_redis.py:3:import argparse
+scripts/sync_all_market_quotes_to_redis.py:4:import asyncio
+scripts/sync_all_market_quotes_to_redis.py:12:from app.db.repos.live_quote_repo import set_live_quote
+scripts/sync_all_market_quotes_to_redis.py:71:def _row_to_quote_payload(row: dict) -> dict | None:
+scripts/sync_all_market_quotes_to_redis.py:114:        "source": "vnstock_market_quote",
+scripts/sync_all_market_quotes_to_redis.py:118:def _quote_rows(symbols: list[str], batch_size: int) -> list[dict]:
+scripts/sync_all_market_quotes_to_redis.py:126:            df = mkt.quote(batch)
+scripts/sync_all_market_quotes_to_redis.py:128:            print(f"[all quote] batch {start}-{start + len(batch)} ok")
+scripts/sync_all_market_quotes_to_redis.py:131:            print(f"[all quote] batch failed {batch[:5]}...: {exc}")
+scripts/sync_all_market_quotes_to_redis.py:135:                df = mkt.quote([symbol])
+scripts/sync_all_market_quotes_to_redis.py:138:                print(f"[all quote] symbol failed {symbol}: {exc}")
+scripts/sync_all_market_quotes_to_redis.py:144:    parser = argparse.ArgumentParser()
+scripts/sync_all_market_quotes_to_redis.py:166:    rows = _quote_rows(cleaned, batch_size=args.batch_size)
+scripts/sync_all_market_quotes_to_redis.py:170:        payload = _row_to_quote_payload(row)
+scripts/sync_all_market_quotes_to_redis.py:178:        # Sàn Việt Nam không thể -100% trong một phiên; đây là dữ liệu quote lỗi.
+scripts/sync_all_market_quotes_to_redis.py:185:        set_live_quote(payload["symbol"], payload, ttl_seconds=args.ttl)
+scripts/sync_all_market_quotes_to_redis.py:189:    print(f"Redis quotes written: {written}")
+scripts/sync_all_market_quotes_to_redis.py:193:    asyncio.run(main())
+scripts/debug_quote_schema.py:61:                df = market.index(symbol=symbol).quote()
+scripts/debug_quote_schema.py:62:                _dump_df(f"index.quote({symbol})", df)
+scripts/debug_quote_schema.py:64:                print(f"index.quote({symbol}) failed: {exc}")
+scripts/debug_quote_schema.py:67:                df = market.equity(symbol).quote()
+scripts/debug_quote_schema.py:68:                _dump_df(f"equity.quote({symbol})", df)
+scripts/debug_quote_schema.py:70:                print(f"equity.quote({symbol}) failed: {exc}")
+scripts/import_users_duckdb_to_postgres.py:3:import asyncio
+scripts/import_users_duckdb_to_postgres.py:149:    asyncio.run(main())
+scripts/backfill_company_exchange_from_redis_quotes.py:7:import redis
+scripts/backfill_company_exchange_from_redis_quotes.py:22:def _redis_client():
+scripts/backfill_company_exchange_from_redis_quotes.py:24:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+scripts/backfill_company_exchange_from_redis_quotes.py:25:    return redis.Redis.from_url(redis_url, decode_responses=True)
+scripts/backfill_company_exchange_from_redis_quotes.py:29:    client = _redis_client()
+scripts/backfill_company_exchange_from_redis_quotes.py:31:    keys = list(client.scan_iter("dc:quote:*"))
+scripts/backfill_company_exchange_from_redis_quotes.py:80:    print(f"Redis quote keys: {len(keys)}")
+scripts/run_dev_workers.sh:11:python scripts/dev_worker_runner.py \
+scripts/run_dev_workers.sh:14:  --all-market-signal-limit 100 \
+scripts/run_dev_workers.sh:15:  --hot-signal-limit 100
+scripts/sync_market_ranking_snapshot.py:12:def _build_rows(market_index: str, payload: dict) -> list[tuple]:
+scripts/sync_market_ranking_snapshot.py:32:                    market_index,
+scripts/sync_market_ranking_snapshot.py:52:    for market_index in INDICES:
+scripts/sync_market_ranking_snapshot.py:54:            payload = get_top_movers(index=market_index, limit=20)
+scripts/sync_market_ranking_snapshot.py:55:            rows = _build_rows(market_index, payload)
+scripts/sync_market_ranking_snapshot.py:56:            replace_market_ranking_rows(market_index, rows)
+scripts/sync_market_ranking_snapshot.py:58:            print(f"ok {market_index}: rows={len(rows)}")
+scripts/sync_market_ranking_snapshot.py:60:            print(f"failed {market_index}: {exc}")
+scripts/sync_watchlist_signals_to_redis.py:3:import argparse
+scripts/sync_watchlist_signals_to_redis.py:4:import asyncio
+scripts/sync_watchlist_signals_to_redis.py:9:from app.db.repos.live_signal_repo import set_live_signal
+scripts/sync_watchlist_signals_to_redis.py:11:from app.services.stock_analysis_service import build_signal_narrative
+scripts/sync_watchlist_signals_to_redis.py:66:def _normalize_status_signal(
+scripts/sync_watchlist_signals_to_redis.py:68:    signal: str | None,
+scripts/sync_watchlist_signals_to_redis.py:69:    signal_side: str | None,
+scripts/sync_watchlist_signals_to_redis.py:70:    signal_code: str | None,
+scripts/sync_watchlist_signals_to_redis.py:75:    # - không holding thì ưu tiên signal/signal_side/signal_code
+scripts/sync_watchlist_signals_to_redis.py:79:    if signal in {"BUY", "HOLD", "SELL"}:
+scripts/sync_watchlist_signals_to_redis.py:80:        return signal
+scripts/sync_watchlist_signals_to_redis.py:82:    if signal_side in {"BUY", "SELL"}:
+scripts/sync_watchlist_signals_to_redis.py:83:        return signal_side
+scripts/sync_watchlist_signals_to_redis.py:85:    if signal_code:
+scripts/sync_watchlist_signals_to_redis.py:86:        upper = signal_code.upper()
+scripts/sync_watchlist_signals_to_redis.py:95:def _build_signal_payload(symbol: str, mode: str, timeframe: str) -> dict | None:
+scripts/sync_watchlist_signals_to_redis.py:96:    narrative = build_signal_narrative(symbol, mode=mode, timeframe=timeframe)
+scripts/sync_watchlist_signals_to_redis.py:97:    snapshot = narrative.get("signal_snapshot") or {}
+scripts/sync_watchlist_signals_to_redis.py:99:    signal_code = _safe_text(
+scripts/sync_watchlist_signals_to_redis.py:100:        snapshot.get("signal_code")
+scripts/sync_watchlist_signals_to_redis.py:101:        or snapshot.get("last_signal_code")
+scripts/sync_watchlist_signals_to_redis.py:103:    signal_side = _safe_text(snapshot.get("signal_side"))
+scripts/sync_watchlist_signals_to_redis.py:105:    signal = _normalize_status_signal(
+scripts/sync_watchlist_signals_to_redis.py:106:        signal=_safe_text(snapshot.get("signal")),
+scripts/sync_watchlist_signals_to_redis.py:107:        signal_side=signal_side,
+scripts/sync_watchlist_signals_to_redis.py:108:        signal_code=signal_code,
+scripts/sync_watchlist_signals_to_redis.py:117:        "signal": signal,
+scripts/sync_watchlist_signals_to_redis.py:118:        "signal_code": signal_code,
+scripts/sync_watchlist_signals_to_redis.py:119:        "signal_side": signal_side,
+scripts/sync_watchlist_signals_to_redis.py:133:        # Signal trong phiên là tạm thời; EOD mới chốt vào signal_history.
+scripts/sync_watchlist_signals_to_redis.py:136:        "source": "datcap_signal_engine",
+scripts/sync_watchlist_signals_to_redis.py:164:    parser = argparse.ArgumentParser()
+scripts/sync_watchlist_signals_to_redis.py:178:    print(f"Sync signals: {symbols}")
+scripts/sync_watchlist_signals_to_redis.py:185:            payload = _build_signal_payload(symbol, mode=args.mode, timeframe=args.timeframe)
+scripts/sync_watchlist_signals_to_redis.py:188:                print(f"[signal sync] empty payload {symbol}")
+scripts/sync_watchlist_signals_to_redis.py:191:            set_live_signal(
+scripts/sync_watchlist_signals_to_redis.py:200:                f"[signal sync] {symbol}: "
+scripts/sync_watchlist_signals_to_redis.py:201:                f"{payload.get('signal')} {payload.get('signal_code')} "
+scripts/sync_watchlist_signals_to_redis.py:206:            print(f"[signal sync] failed {symbol}: {exc}")
+scripts/sync_watchlist_signals_to_redis.py:208:    print(f"Redis signals written: {written}")
+scripts/sync_watchlist_signals_to_redis.py:213:    asyncio.run(main())
+scripts/publish_live_quotes.py:9:from app.db.repos.live_quote_repo import set_live_index, set_live_quote
+scripts/publish_live_quotes.py:82:def _build_symbol_quote_payload(market: Market, symbol: str) -> dict[str, Any] | None:
+scripts/publish_live_quotes.py:84:        df = market.equity(symbol).quote()
+scripts/publish_live_quotes.py:86:        print(f"[publish_live_quotes] quote failed {symbol}: {exc}")
+scripts/publish_live_quotes.py:128:def _build_index_payload(market: Market, symbol: str) -> dict[str, Any] | None:
+scripts/publish_live_quotes.py:130:        df = market.index(symbol=symbol).quote()
+scripts/publish_live_quotes.py:132:        print(f"[publish_live_quotes] index failed {symbol}: {exc}")
+scripts/publish_live_quotes.py:171:    quotes_written = 0
+scripts/publish_live_quotes.py:173:        payload = _build_symbol_quote_payload(market, symbol)
+scripts/publish_live_quotes.py:176:        set_live_quote(symbol, payload, ttl_seconds=300)
+scripts/publish_live_quotes.py:177:        quotes_written += 1
+scripts/publish_live_quotes.py:181:        payload = _build_index_payload(market, symbol)
+scripts/publish_live_quotes.py:184:        set_live_index(symbol, payload, ttl_seconds=300)
+scripts/publish_live_quotes.py:189:            "publisher": "live_quotes",
+scripts/publish_live_quotes.py:190:            "quotes_written": quotes_written,
+scripts/sync_watchlist_quotes_to_redis.py:3:import asyncio
+scripts/sync_watchlist_quotes_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_quote
+scripts/sync_watchlist_quotes_to_redis.py:67:    # Vnstock Market().quote() trả VND, ví dụ FPT = 73000.
+scripts/sync_watchlist_quotes_to_redis.py:82:def _row_to_quote_payload(row: dict) -> dict | None:
+scripts/sync_watchlist_quotes_to_redis.py:100:    # Market().quote() output hiện chưa có total volume.
+scripts/sync_watchlist_quotes_to_redis.py:125:        "source": "vnstock_market_quote",
+scripts/sync_watchlist_quotes_to_redis.py:129:def _quote_batch(symbols: list[str]) -> list[dict]:
+scripts/sync_watchlist_quotes_to_redis.py:139:            df = mkt.quote(batch)
+scripts/sync_watchlist_quotes_to_redis.py:143:            print(f"[quote sync] batch failed {batch}: {exc}")
+scripts/sync_watchlist_quotes_to_redis.py:147:                df = mkt.quote([symbol])
+scripts/sync_watchlist_quotes_to_redis.py:150:                print(f"[quote sync] symbol failed {symbol}: {exc}")
+scripts/sync_watchlist_quotes_to_redis.py:171:    import argparse
+scripts/sync_watchlist_quotes_to_redis.py:173:    parser = argparse.ArgumentParser()
+scripts/sync_watchlist_quotes_to_redis.py:194:    rows = _quote_batch(symbols)
+scripts/sync_watchlist_quotes_to_redis.py:199:        payload = _row_to_quote_payload(row)
+scripts/sync_watchlist_quotes_to_redis.py:212:        set_live_quote(payload["symbol"], payload, ttl_seconds=args.ttl)
+scripts/sync_watchlist_quotes_to_redis.py:216:    print(f"Redis quotes written: {written}")
+scripts/sync_watchlist_quotes_to_redis.py:220:    asyncio.run(main())
+scripts/sync_hot_signals.py:3:import argparse
+scripts/sync_hot_signals.py:14:    _map_signal_from_snapshot,
+scripts/sync_hot_signals.py:16:    _resolve_last_signal_time_from_engine,
+scripts/sync_hot_signals.py:21:from app.services.signal_engine.snapshot_builder import build_signal_snapshot_from_engine
+scripts/sync_hot_signals.py:90:                FROM signal_snapshot_latest
+scripts/sync_hot_signals.py:162:    series = pd.Series(False, index=engine_df.index, dtype=bool)
+scripts/sync_hot_signals.py:191:def _get_signal_payload(symbol: str, mode: str, timeframe: str, market: Market) -> dict | None:
+scripts/sync_hot_signals.py:204:    snapshot = build_signal_snapshot_from_engine(engine_df, mode=mode) or {}
+scripts/sync_hot_signals.py:223:    signal = _map_signal_from_snapshot(snapshot)
+scripts/sync_hot_signals.py:226:    signal_code = _safe_text(
+scripts/sync_hot_signals.py:227:        snapshot.get("signal_code")
+scripts/sync_hot_signals.py:228:        or snapshot.get("last_signal_label")
+scripts/sync_hot_signals.py:229:        or snapshot.get("last_signal_code")
+scripts/sync_hot_signals.py:232:    last_signal_label = _safe_text(
+scripts/sync_hot_signals.py:233:        snapshot.get("last_signal_label")
+scripts/sync_hot_signals.py:234:        or snapshot.get("signal_code")
+scripts/sync_hot_signals.py:235:        or snapshot.get("last_signal_code")
+scripts/sync_hot_signals.py:236:        or signal_code
+scripts/sync_hot_signals.py:237:        or signal
+scripts/sync_hot_signals.py:240:    last_signal_time = _to_datetime(snapshot.get("last_signal_time"))
+scripts/sync_hot_signals.py:242:    if last_signal_time is None:
+scripts/sync_hot_signals.py:243:        last_signal_time = _resolve_last_signal_time_from_engine(
+scripts/sync_hot_signals.py:248:        last_signal_time = _to_datetime(last_signal_time)
+scripts/sync_hot_signals.py:256:        "signal": signal,
+scripts/sync_hot_signals.py:257:        "signal_code": signal_code,
+scripts/sync_hot_signals.py:260:        "last_signal_label": last_signal_label,
+scripts/sync_hot_signals.py:261:        "last_signal_time": last_signal_time,
+scripts/sync_hot_signals.py:262:        "signal_side": _safe_text(snapshot.get("signal_side")),
+scripts/sync_hot_signals.py:263:        "is_buy_signal_today": _safe_bool(snapshot.get("is_buy_signal_today")),
+scripts/sync_hot_signals.py:264:        "is_sell_signal_today": _safe_bool(snapshot.get("is_sell_signal_today")),
+scripts/sync_hot_signals.py:265:        "is_signal_today": _safe_bool(snapshot.get("is_signal_today")),
+scripts/sync_hot_signals.py:290:def _upsert_signal_snapshot_rows(payloads: list[dict]) -> None:
+scripts/sync_hot_signals.py:295:    INSERT INTO signal_snapshot_latest (
+scripts/sync_hot_signals.py:301:        last_signal_label,
+scripts/sync_hot_signals.py:302:        last_signal_time,
+scripts/sync_hot_signals.py:303:        signal_side,
+scripts/sync_hot_signals.py:304:        is_buy_signal_today,
+scripts/sync_hot_signals.py:305:        is_sell_signal_today,
+scripts/sync_hot_signals.py:306:        is_signal_today,
+scripts/sync_hot_signals.py:326:        %(last_signal_label)s,
+scripts/sync_hot_signals.py:327:        %(last_signal_time)s,
+scripts/sync_hot_signals.py:328:        %(signal_side)s,
+scripts/sync_hot_signals.py:329:        %(is_buy_signal_today)s,
+scripts/sync_hot_signals.py:330:        %(is_sell_signal_today)s,
+scripts/sync_hot_signals.py:331:        %(is_signal_today)s,
+scripts/sync_hot_signals.py:348:        last_signal_label = EXCLUDED.last_signal_label,
+scripts/sync_hot_signals.py:349:        last_signal_time = EXCLUDED.last_signal_time,
+scripts/sync_hot_signals.py:350:        signal_side = EXCLUDED.signal_side,
+scripts/sync_hot_signals.py:351:        is_buy_signal_today = EXCLUDED.is_buy_signal_today,
+scripts/sync_hot_signals.py:352:        is_sell_signal_today = EXCLUDED.is_sell_signal_today,
+scripts/sync_hot_signals.py:353:        is_signal_today = EXCLUDED.is_signal_today,
+scripts/sync_hot_signals.py:376:def _apply_signal_overlay_to_screener(payloads: list[dict]) -> None:
+scripts/sync_hot_signals.py:383:        signal = %(signal)s,
+scripts/sync_hot_signals.py:384:        signal_code = %(signal_code)s,
+scripts/sync_hot_signals.py:385:        signal_side = %(signal_side)s,
+scripts/sync_hot_signals.py:405:        last_signal_label = %(last_signal_label)s,
+scripts/sync_hot_signals.py:406:        last_signal_time = %(last_signal_time)s,
+scripts/sync_hot_signals.py:407:        signal_snapshot_time = %(snapshot_time)s,
+scripts/sync_hot_signals.py:423:    parser = argparse.ArgumentParser()
+scripts/sync_hot_signals.py:455:                payload = _get_signal_payload(symbol, mode, timeframe, market)
+scripts/sync_hot_signals.py:467:    _upsert_signal_snapshot_rows(payloads)
+scripts/sync_hot_signals.py:468:    _apply_signal_overlay_to_screener(payloads)
+scripts/sync_recent_articles.py:5:from app.db.repos.news_article_repo import upsert_news_articles
+scripts/sync_recent_articles.py:6:from app.services.vnstock.news_feed_service import get_recent_articles
+scripts/sync_recent_articles.py:49:    upsert_news_articles(rows)
+scripts/cleanup_article_summaries.py:3:import asyncio
+scripts/cleanup_article_summaries.py:76:    asyncio.run(main())
+scripts/import_articles_duckdb_to_postgres.py:3:import asyncio
+scripts/import_articles_duckdb_to_postgres.py:12:    "news_article_cache",
+scripts/import_articles_duckdb_to_postgres.py:13:    "company_news_cache",
+scripts/import_articles_duckdb_to_postgres.py:14:    "dashboard_news_cache",
+scripts/import_articles_duckdb_to_postgres.py:128:    asyncio.run(main())
+scripts/clear_all_notifications.py:8:        notifications_deleted = con.execute(
+scripts/clear_all_notifications.py:9:            "DELETE FROM notifications RETURNING 1"
+scripts/clear_all_notifications.py:13:            "DELETE FROM watchlist_notification_state RETURNING 1"
+scripts/clear_all_notifications.py:17:            "DELETE FROM market_notification_state RETURNING 1"
+scripts/clear_all_notifications.py:25:            "notifications_deleted": len(notifications_deleted),
+scripts/clear_all_notifications.py:26:            "watchlist_notification_state_deleted": len(watchlist_state_deleted),
+scripts/clear_all_notifications.py:27:            "market_notification_state_deleted": len(market_state_deleted),
+scripts/import_recent_articles_cache_service_to_postgres.py:3:import asyncio
+scripts/import_recent_articles_cache_service_to_postgres.py:7:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+scripts/import_recent_articles_cache_service_to_postgres.py:56:    asyncio.run(main())
+scripts/sync_company_master_from_vnstock.py:3:import asyncio
+scripts/sync_company_master_from_vnstock.py:113:    asyncio.run(main())
+scripts/enrich_news_images.py:10:from app.db.repos.news_article_repo import update_news_article_image
+scripts/enrich_news_images.py:85:        ".newscontent img",
+scripts/enrich_news_images.py:132:        ".newscontent img",
+scripts/enrich_news_images.py:181:            FROM news_article_cache
+scripts/enrich_news_images.py:195:            update_news_article_image(url, image_url)
+scripts/build_live_rankings.py:8:from app.db.repos.live_quote_repo import get_many_live_quotes, set_live_ranking
+scripts/build_live_rankings.py:47:def _normalize_index(index: str | None) -> str:
+scripts/build_live_rankings.py:48:    if not index:
+scripts/build_live_rankings.py:50:    upper = str(index).upper().strip()
+scripts/build_live_rankings.py:75:def _index_exchange_filter(index: str) -> set[str] | None:
+scripts/build_live_rankings.py:76:    upper = _normalize_index(index)
+scripts/build_live_rankings.py:108:def build_live_top_movers(index: str = "VNINDEX", limit: int = 8) -> dict:
+scripts/build_live_rankings.py:112:            "index": _normalize_index(index),
+scripts/build_live_rankings.py:118:            "source": "redis",
+scripts/build_live_rankings.py:122:    live_map = get_many_live_quotes(symbols)
+scripts/build_live_rankings.py:161:            "index": _normalize_index(index),
+scripts/build_live_rankings.py:167:            "source": "redis",
+scripts/build_live_rankings.py:170:    exchange_filter = _index_exchange_filter(index)
+scripts/build_live_rankings.py:176:            "index": _normalize_index(index),
+scripts/build_live_rankings.py:182:            "source": "redis",
+scripts/build_live_rankings.py:191:        "index": _normalize_index(index),
+scripts/build_live_rankings.py:197:        "source": "redis",
+scripts/build_live_rankings.py:202:    for index in ["VNINDEX", "VN30", "HNXINDEX", "UPCOMINDEX"]:
+scripts/build_live_rankings.py:203:        payload = build_live_top_movers(index=index, limit=8)
+scripts/build_live_rankings.py:204:        set_live_ranking(index, payload, ttl_seconds=120)
+scripts/build_live_rankings.py:208:                "index": index,
+scripts/sync_account_expiry_notifications.py:8:from app.services.notification_service import (
+scripts/sync_account_expiry_notifications.py:9:    create_account_expiry_notification_if_needed,
+scripts/sync_account_expiry_notifications.py:41:          ok = create_account_expiry_notification_if_needed(
+scripts/sync_intraday_quotes.py:82:def _load_symbol_quote(market: Market, symbol: str) -> tuple | None:
+scripts/sync_intraday_quotes.py:84:        df = market.equity(symbol).quote()
+scripts/sync_intraday_quotes.py:86:        print(f"[sync_intraday_quotes] quote failed {symbol}: {exc}")
+scripts/sync_intraday_quotes.py:129:def _load_index_quote(market: Market, symbol: str) -> tuple | None:
+scripts/sync_intraday_quotes.py:131:        df = market.index(symbol=symbol).quote()
+scripts/sync_intraday_quotes.py:133:        print(f"[sync_intraday_quotes] index failed {symbol}: {exc}")
+scripts/sync_intraday_quotes.py:171:def _upsert_quotes(rows: list[tuple]) -> None:
+scripts/sync_intraday_quotes.py:178:            INSERT OR REPLACE INTO quote_snapshot_latest (
+scripts/sync_intraday_quotes.py:206:            INSERT OR REPLACE INTO market_index_snapshot_latest (
+scripts/sync_intraday_quotes.py:232:            "sync_type": "intraday_quotes",
+scripts/sync_intraday_quotes.py:238:    quote_rows: list[tuple] = []
+scripts/sync_intraday_quotes.py:240:        row = _load_symbol_quote(market, symbol)
+scripts/sync_intraday_quotes.py:242:            quote_rows.append(row)
+scripts/sync_intraday_quotes.py:244:    index_rows: list[tuple] = []
+scripts/sync_intraday_quotes.py:246:        row = _load_index_quote(market, symbol)
+scripts/sync_intraday_quotes.py:248:            index_rows.append(row)
+scripts/sync_intraday_quotes.py:250:    _upsert_quotes(quote_rows)
+scripts/sync_intraday_quotes.py:251:    _upsert_indices(index_rows)
+scripts/sync_intraday_quotes.py:255:            "quotes_upserted": len(quote_rows),
+scripts/sync_intraday_quotes.py:256:            "indices_upserted": len(index_rows),
+scripts/sync_watchlist_notifications.py:3:from app.services.watchlist_notification_service import (
+scripts/sync_watchlist_notifications.py:4:    process_watchlist_notifications_for_all_users,
+scripts/sync_watchlist_notifications.py:9:    result = process_watchlist_notifications_for_all_users()
+scripts/build_dashboard_top_movers_snapshot.py:73:def load_rows(con: duckdb.DuckDBPyConnection, index: str) -> list[dict]:
+scripts/build_dashboard_top_movers_snapshot.py:74:    exchanges = INDEX_EXCHANGE_MAP.get(index.upper())
+scripts/build_dashboard_top_movers_snapshot.py:99:        LEFT JOIN quote_snapshot_latest q
+scripts/build_dashboard_top_movers_snapshot.py:123:def build_for_index(con: duckdb.DuckDBPyConnection, index: str, limit: int = 20) -> dict:
+scripts/build_dashboard_top_movers_snapshot.py:124:    rows = load_rows(con, index)
+scripts/build_dashboard_top_movers_snapshot.py:163:        "index": index,
+scripts/build_dashboard_top_movers_snapshot.py:181:        "by_index": {},
+scripts/build_dashboard_top_movers_snapshot.py:188:        for index in ["VNINDEX", "VN30", "HNXINDEX", "UPCOMINDEX"]:
+scripts/build_dashboard_top_movers_snapshot.py:189:            payload["by_index"][index] = build_for_index(con, index=index, limit=20)
+scripts/build_dashboard_top_movers_snapshot.py:199:    for index, data in payload["by_index"].items():
+scripts/build_dashboard_top_movers_snapshot.py:201:            index,
+scripts/sync_all_market_signals_to_redis.py:3:import argparse
+scripts/sync_all_market_signals_to_redis.py:4:import asyncio
+scripts/sync_all_market_signals_to_redis.py:12:import redis
+scripts/sync_all_market_signals_to_redis.py:16:from app.db.repos.live_signal_repo import set_live_signal
+scripts/sync_all_market_signals_to_redis.py:17:from app.services.stock_analysis_service import build_signal_narrative
+scripts/sync_all_market_signals_to_redis.py:28:def _redis_client():
+scripts/sync_all_market_signals_to_redis.py:30:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+scripts/sync_all_market_signals_to_redis.py:31:    return redis.Redis.from_url(redis_url, decode_responses=True)
+scripts/sync_all_market_signals_to_redis.py:76:def _normalize_status_signal(
+scripts/sync_all_market_signals_to_redis.py:78:    signal: str | None,
+scripts/sync_all_market_signals_to_redis.py:79:    signal_side: str | None,
+scripts/sync_all_market_signals_to_redis.py:80:    signal_code: str | None,
+scripts/sync_all_market_signals_to_redis.py:86:    if signal in {"BUY", "HOLD", "SELL"}:
+scripts/sync_all_market_signals_to_redis.py:87:        return signal
+scripts/sync_all_market_signals_to_redis.py:89:    if signal_side in {"BUY", "SELL"}:
+scripts/sync_all_market_signals_to_redis.py:90:        return signal_side
+scripts/sync_all_market_signals_to_redis.py:92:    if signal_code:
+scripts/sync_all_market_signals_to_redis.py:93:        upper = signal_code.upper()
+scripts/sync_all_market_signals_to_redis.py:102:def _build_signal_payload(symbol: str, mode: str, timeframe: str) -> dict | None:
+scripts/sync_all_market_signals_to_redis.py:103:    narrative = build_signal_narrative(symbol, mode=mode, timeframe=timeframe)
+scripts/sync_all_market_signals_to_redis.py:104:    snapshot = narrative.get("signal_snapshot") or {}
+scripts/sync_all_market_signals_to_redis.py:106:    signal_code = _safe_text(
+scripts/sync_all_market_signals_to_redis.py:107:        snapshot.get("signal_code")
+scripts/sync_all_market_signals_to_redis.py:108:        or snapshot.get("last_signal_code")
+scripts/sync_all_market_signals_to_redis.py:110:    signal_side = _safe_text(snapshot.get("signal_side"))
+scripts/sync_all_market_signals_to_redis.py:113:    signal = _normalize_status_signal(
+scripts/sync_all_market_signals_to_redis.py:114:        signal=_safe_text(snapshot.get("signal")),
+scripts/sync_all_market_signals_to_redis.py:115:        signal_side=signal_side,
+scripts/sync_all_market_signals_to_redis.py:116:        signal_code=signal_code,
+scripts/sync_all_market_signals_to_redis.py:124:        "signal": signal,
+scripts/sync_all_market_signals_to_redis.py:125:        "signal_code": signal_code,
+scripts/sync_all_market_signals_to_redis.py:126:        "signal_side": signal_side,
+scripts/sync_all_market_signals_to_redis.py:141:        "source": "datcap_signal_engine",
+scripts/sync_all_market_signals_to_redis.py:149:def _load_symbols_from_redis_quotes(limit: int) -> list[str]:
+scripts/sync_all_market_signals_to_redis.py:150:    client = _redis_client()
+scripts/sync_all_market_signals_to_redis.py:153:    for key in client.scan_iter("dc:quote:*"):
+scripts/sync_all_market_signals_to_redis.py:199:    elif universe == "redis_quotes":
+scripts/sync_all_market_signals_to_redis.py:200:        raw_symbols = _load_symbols_from_redis_quotes(limit=limit)
+scripts/sync_all_market_signals_to_redis.py:214:    parser = argparse.ArgumentParser()
+scripts/sync_all_market_signals_to_redis.py:217:    parser.add_argument("--universe", default="redis_quotes", choices=["redis_quotes", "company_master"])
+scripts/sync_all_market_signals_to_redis.py:233:    print(f"Sync all-market signals: {len(symbols)} symbols")
+scripts/sync_all_market_signals_to_redis.py:239:    for index, symbol in enumerate(symbols, start=1):
+scripts/sync_all_market_signals_to_redis.py:241:            payload = _build_signal_payload(
+scripts/sync_all_market_signals_to_redis.py:249:                print(f"[{index}/{len(symbols)}] empty payload {symbol}")
+scripts/sync_all_market_signals_to_redis.py:252:            set_live_signal(
+scripts/sync_all_market_signals_to_redis.py:262:                f"[{index}/{len(symbols)}] {symbol}: "
+scripts/sync_all_market_signals_to_redis.py:263:                f"{payload.get('signal')} {payload.get('signal_code')} "
+scripts/sync_all_market_signals_to_redis.py:268:            print(f"[{index}/{len(symbols)}] failed {symbol}: {exc}")
+scripts/sync_all_market_signals_to_redis.py:270:    print(f"Redis signals written: {written}")
+scripts/sync_all_market_signals_to_redis.py:275:    asyncio.run(main())
+scripts/sync_dashboard_top_movers_to_redis.py:3:import argparse
+scripts/sync_dashboard_top_movers_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_ranking
+scripts/sync_dashboard_top_movers_to_redis.py:58:def _normalize_index(index: str) -> str:
+scripts/sync_dashboard_top_movers_to_redis.py:59:    upper = str(index or "VNINDEX").upper().strip()
+scripts/sync_dashboard_top_movers_to_redis.py:73:def _display_index(index: str) -> str:
+scripts/sync_dashboard_top_movers_to_redis.py:74:    upper = str(index or "VNINDEX").upper().strip()
+scripts/sync_dashboard_top_movers_to_redis.py:137:def _ranking_call(method_name: str, index: str, limit: int) -> list[dict]:
+scripts/sync_dashboard_top_movers_to_redis.py:142:    vnstock_index = _normalize_index(index)
+scripts/sync_dashboard_top_movers_to_redis.py:148:    if vnstock_index:
+scripts/sync_dashboard_top_movers_to_redis.py:149:        kwargs["index"] = vnstock_index
+scripts/sync_dashboard_top_movers_to_redis.py:163:def build_payload(index: str, limit: int) -> dict:
+scripts/sync_dashboard_top_movers_to_redis.py:164:    display_index = _display_index(index)
+scripts/sync_dashboard_top_movers_to_redis.py:167:        "index": display_index,
+scripts/sync_dashboard_top_movers_to_redis.py:171:        "gainers": _ranking_call("gainer", index, limit),
+scripts/sync_dashboard_top_movers_to_redis.py:172:        "losers": _ranking_call("loser", index, limit),
+scripts/sync_dashboard_top_movers_to_redis.py:173:        "top_value": _ranking_call("value", index, limit),
+scripts/sync_dashboard_top_movers_to_redis.py:174:        "top_volume": _ranking_call("volume", index, limit),
+scripts/sync_dashboard_top_movers_to_redis.py:179:    parser = argparse.ArgumentParser()
+scripts/sync_dashboard_top_movers_to_redis.py:191:    for index in indices:
+scripts/sync_dashboard_top_movers_to_redis.py:193:            payload = build_payload(index=index, limit=args.limit)
+scripts/sync_dashboard_top_movers_to_redis.py:194:            redis_index = _display_index(index)
+scripts/sync_dashboard_top_movers_to_redis.py:196:            set_live_ranking(redis_index, payload, ttl_seconds=args.ttl)
+scripts/sync_dashboard_top_movers_to_redis.py:199:                f"[top movers] {redis_index}: "
+scripts/sync_dashboard_top_movers_to_redis.py:206:            print(f"[top movers] failed {index}: {exc}")

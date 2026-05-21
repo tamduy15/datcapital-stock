@@ -1,0 +1,443 @@
+app/core/config.py:16:    redis_url: str = Field(default="redis://localhost:6379/0", alias="REDIS_URL")
+app/core/redis_client.py:7:from redis import Redis
+app/core/redis_client.py:13:def get_redis_client() -> Redis:
+app/core/redis_client.py:15:    return Redis.from_url(settings.redis_url, decode_responses=True)
+app/core/redis_client.py:18:def redis_set_json(key: str, payload: Any, ex: int | None = None) -> None:
+app/core/redis_client.py:20:        client = get_redis_client()
+app/core/redis_client.py:26:def redis_get_json(key: str) -> Any | None:
+app/core/redis_client.py:28:        client = get_redis_client()
+app/services/stock_detail_service.py:108:def _resolve_display_price(quote_row: pd.Series | None) -> float | None:
+app/services/stock_detail_service.py:109:    if quote_row is None:
+app/services/stock_detail_service.py:113:        _scale_price(_pick(quote_row, "close_price", "last_price")),
+app/services/stock_detail_service.py:114:        _scale_price(_pick(quote_row, "reference_price")),
+app/services/stock_detail_service.py:115:        _scale_price(_pick(quote_row, "open_price")),
+app/services/stock_detail_service.py:116:        _scale_price(_pick(quote_row, "high_price")),
+app/services/stock_detail_service.py:117:        _scale_price(_pick(quote_row, "low_price")),
+app/services/stock_detail_service.py:118:        _scale_price(_pick(quote_row, "ask_price_1")),
+app/services/stock_detail_service.py:119:        _scale_price(_pick(quote_row, "bid_price_1")),
+app/services/stock_detail_service.py:256:    quote_df = _safe_df_call(lambda: market.equity(symbol).quote(), f"{symbol} market.quote")
+app/services/stock_detail_service.py:261:    quote_row = _first_row(quote_df)
+app/services/stock_detail_service.py:303:    exchange = _safe_str(_pick(quote_row, "exchange", "listed_exchange")) or cached_exchange
+app/services/stock_detail_service.py:304:    reference_price = _scale_price(_pick(quote_row, "reference_price"))
+app/services/stock_detail_service.py:305:    open_price = _scale_price(_pick(quote_row, "open_price"))
+app/services/stock_detail_service.py:306:    high_price = _scale_price(_pick(quote_row, "high_price"))
+app/services/stock_detail_service.py:307:    low_price = _scale_price(_pick(quote_row, "low_price"))
+app/services/stock_detail_service.py:308:    close_price = _resolve_display_price(quote_row)
+app/services/stock_detail_service.py:310:    foreign_buy_volume = _safe_int(_pick(quote_row, "foreign_buy_volume"))
+app/services/stock_detail_service.py:311:    foreign_sell_volume = _safe_int(_pick(quote_row, "foreign_sell_volume"))
+app/services/dashboard_watchlist_quote_service.py:87:def _quote_rows(symbols: list[str]) -> list[dict]:
+app/services/dashboard_watchlist_quote_service.py:110:            df = mkt.quote(batch)
+app/services/dashboard_watchlist_quote_service.py:114:            print(f"[dashboard_watchlist_quote] quote batch failed {batch}: {exc}")
+app/services/dashboard_watchlist_quote_service.py:119:                df = mkt.quote([symbol])
+app/services/dashboard_watchlist_quote_service.py:122:                print(f"[dashboard_watchlist_quote] quote symbol failed {symbol}: {exc}")
+app/services/dashboard_watchlist_quote_service.py:247:def get_dashboard_watchlist_from_market_quote(user_id: str) -> dict:
+app/services/dashboard_watchlist_quote_service.py:263:        rows = _quote_rows(symbols)
+app/services/dashboard_watchlist_quote_service.py:293:        "source": "vnstock_market_quote",
+app/services/screener_service.py:6:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/screener_service.py:58:def _quote_value(quote: dict, *keys: str) -> Any:
+app/services/screener_service.py:60:        if key in quote and quote.get(key) is not None:
+app/services/screener_service.py:61:            return quote.get(key)
+app/services/screener_service.py:425:def _apply_realtime_overlay(
+app/services/screener_service.py:437:    quote_map = get_many_live_quotes(symbols)
+app/services/screener_service.py:444:        quote = quote_map.get(symbol) or {}
+app/services/screener_service.py:447:        price = _safe_float(_quote_value(quote, "price", "last_price"))
+app/services/screener_service.py:451:        change_value = _safe_float(_quote_value(quote, "change_value", "change"))
+app/services/screener_service.py:455:        change_pct = _safe_float(_quote_value(quote, "change_pct", "changePercent"))
+app/services/screener_service.py:459:        last_volume = _safe_float(_quote_value(quote, "volume", "last_volume"))
+app/services/screener_service.py:511:            _safe_text(_quote_value(quote, "snapshot_time", "updated_at"))
+app/services/screener_service.py:520:                "exchange": _safe_text(row.get("exchange")) or _safe_text(_quote_value(quote, "exchange")),
+app/services/screener_service.py:525:                "reference_price": _safe_float(_quote_value(quote, "reference_price")),
+app/services/screener_service.py:603:    items = _apply_realtime_overlay(
+app/services/realtime_market_ingest_service.py:9:import redis
+app/services/realtime_market_ingest_service.py:36:def _redis_client():
+app/services/realtime_market_ingest_service.py:38:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+app/services/realtime_market_ingest_service.py:39:    return redis.Redis.from_url(redis_url, decode_responses=True)
+app/services/realtime_market_ingest_service.py:100:def _load_quote_payloads_from_redis(limit: int | None = None) -> list[dict]:
+app/services/realtime_market_ingest_service.py:101:    client = _redis_client()
+app/services/realtime_market_ingest_service.py:105:    for key in client.scan_iter("dc:quote:*"):
+app/services/realtime_market_ingest_service.py:215:def ingest_realtime_market_data(stock_limit: int | None = None) -> dict:
+app/services/realtime_market_ingest_service.py:220:      - read data/realtime/market_data.db through DuckDB
+app/services/realtime_market_ingest_service.py:221:      - write quote_snapshot_latest and screener_snapshot_latest in DuckDB
+app/services/realtime_market_ingest_service.py:224:      - read realtime quote payloads from Redis dc:quote:*
+app/services/realtime_market_ingest_service.py:225:      - overlay stock quote fields into PostgreSQL screener_snapshot_latest
+app/services/realtime_market_ingest_service.py:226:      - index quotes remain in Redis dc:quote:{INDEX}
+app/services/realtime_market_ingest_service.py:228:    payloads = _load_quote_payloads_from_redis(limit=stock_limit)
+app/services/realtime_market_ingest_service.py:252:        "source": "redis_to_postgres_overlay",
+app/services/realtime_market_ingest_service.py:253:        "redis_quote_rows": len(payloads),
+app/services/realtime_market_ingest_service.py:255:        "quote_upserted": len(payloads),
+app/services/realtime_stream_db_processor.py:10:import redis
+app/services/realtime_stream_db_processor.py:26:def _redis_client():
+app/services/realtime_stream_db_processor.py:28:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+app/services/realtime_stream_db_processor.py:29:    return redis.Redis.from_url(redis_url, decode_responses=True)
+app/services/realtime_stream_db_processor.py:82:def _set_quote(payload: dict) -> None:
+app/services/realtime_stream_db_processor.py:88:    client = _redis_client()
+app/services/realtime_stream_db_processor.py:90:        f"dc:quote:{symbol}",
+app/services/realtime_stream_db_processor.py:168:                print({"processor": "db", "status": "error", "error": message})
+app/services/realtime_stream_db_processor.py:206:        quote_payload = {
+app/services/realtime_stream_db_processor.py:223:            "source": "realtime_stream",
+app/services/realtime_stream_db_processor.py:227:            _set_quote(quote_payload)
+app/services/realtime_stream_db_processor.py:244:                "processor": "stock",
+app/services/realtime_stream_db_processor.py:285:        quote_payload = {
+app/services/realtime_stream_db_processor.py:300:            "source": "realtime_stream",
+app/services/realtime_stream_db_processor.py:304:            _set_quote(quote_payload)
+app/services/realtime_stream_db_processor.py:312:                "processor": "index",
+app/services/dashboard_ranking_cache_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_ranking_cache_service.py:108:def _apply_quote_overlay(rows: list[dict]) -> list[dict]:
+app/services/dashboard_ranking_cache_service.py:115:    quote_map = get_many_live_quotes(symbols)
+app/services/dashboard_ranking_cache_service.py:121:        quote = quote_map.get(symbol) or {}
+app/services/dashboard_ranking_cache_service.py:123:        price = _safe_float(quote.get("price") or quote.get("last_price"))
+app/services/dashboard_ranking_cache_service.py:127:        change = _safe_float(quote.get("change") or quote.get("change_value"))
+app/services/dashboard_ranking_cache_service.py:131:        change_pct = _safe_float(quote.get("change_pct"))
+app/services/dashboard_ranking_cache_service.py:135:        volume = _safe_float(quote.get("volume") or quote.get("last_volume"))
+app/services/dashboard_ranking_cache_service.py:139:        value = _safe_float(quote.get("value"))
+app/services/dashboard_ranking_cache_service.py:146:                "exchange": _safe_text(quote.get("exchange")) or _safe_text(row.get("exchange")),
+app/services/dashboard_ranking_cache_service.py:153:                "last_updated": _safe_text(quote.get("snapshot_time") or quote.get("updated_at") or row.get("last_updated")),
+app/services/dashboard_ranking_cache_service.py:190:    rows = _apply_quote_overlay(_load_snapshot_rows(market_index))
+app/services/dashboard_ranking_cache_service.py.bak:88:        LEFT JOIN quote_snapshot_latest q
+app/services/watchlist_notification_service.py:67:    quote_snapshot = item.get("quote_snapshot")
+app/services/watchlist_notification_service.py:68:    if isinstance(quote_snapshot, dict):
+app/services/watchlist_notification_service.py:70:            value = _safe_float(quote_snapshot.get(key))
+app/services/realtime_webhook_ingest_service.py:9:import redis
+app/services/realtime_webhook_ingest_service.py:25:def _redis_client():
+app/services/realtime_webhook_ingest_service.py:27:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+app/services/realtime_webhook_ingest_service.py:28:    return redis.Redis.from_url(redis_url, decode_responses=True)
+app/services/realtime_webhook_ingest_service.py:81:def _write_quote_to_redis(payload: dict) -> None:
+app/services/realtime_webhook_ingest_service.py:86:    client = _redis_client()
+app/services/realtime_webhook_ingest_service.py:88:        f"dc:quote:{symbol}",
+app/services/realtime_webhook_ingest_service.py:94:def _write_index_to_redis(payload: dict) -> None:
+app/services/realtime_webhook_ingest_service.py:99:    client = _redis_client()
+app/services/realtime_webhook_ingest_service.py:101:        f"dc:quote:{symbol}",
+app/services/realtime_webhook_ingest_service.py:183:    quote_payload = {
+app/services/realtime_webhook_ingest_service.py:200:        "source": "realtime_webhook",
+app/services/realtime_webhook_ingest_service.py:203:    _write_quote_to_redis(quote_payload)
+app/services/realtime_webhook_ingest_service.py:265:        "source": "realtime_webhook",
+app/services/realtime_webhook_ingest_service.py:268:    _write_index_to_redis(index_payload)
+app/services/realtime_webhook_ingest_service.py:277:def ingest_realtime_event(event_type: str, payload: dict[str, Any]) -> dict:
+app/services/market_insight_service.py:5:from app.core.redis_client import redis_get_json
+app/services/market_insight_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/market_insight_service.py:96:def _load_indices_from_redis() -> list[dict]:
+app/services/market_insight_service.py:104:    quote_map = get_many_live_quotes([item[0] for item in candidates])
+app/services/market_insight_service.py:109:        quote = quote_map.get(source_symbol) or {}
+app/services/market_insight_service.py:111:        if not quote:
+app/services/market_insight_service.py:119:                    quote.get("last_price")
+app/services/market_insight_service.py:120:                    or quote.get("price")
+app/services/market_insight_service.py:121:                    or quote.get("close_price")
+app/services/market_insight_service.py:124:                    quote.get("change")
+app/services/market_insight_service.py:125:                    or quote.get("change_value")
+app/services/market_insight_service.py:127:                "change_pct": _safe_float(quote.get("change_pct")),
+app/services/market_insight_service.py:159:def _apply_quote_overlay(rows: list[dict]) -> list[dict]:
+app/services/market_insight_service.py:166:    quote_map = get_many_live_quotes(symbols)
+app/services/market_insight_service.py:172:        quote = quote_map.get(symbol) or {}
+app/services/market_insight_service.py:174:        change_pct = _safe_float(quote.get("change_pct"))
+app/services/market_insight_service.py:178:        price = _safe_float(quote.get("price") or quote.get("last_price"))
+app/services/market_insight_service.py:182:        volume = _safe_float(quote.get("volume") or quote.get("last_volume"))
+app/services/market_insight_service.py:190:                "exchange": _safe_text(row.get("exchange")) or _safe_text(quote.get("exchange")),
+app/services/market_insight_service.py:192:                "change_value": _safe_float(quote.get("change_value") or quote.get("change")),
+app/services/market_insight_service.py:331:    indices = _load_indices_from_redis()
+app/services/market_insight_service.py:333:    rows = _apply_quote_overlay(_load_screener_rows())
+app/services/market_insight_service.py:345:        "source": "postgres+redis",
+app/services/market_insight_service.py:350:    cached = redis_get_json(INSIGHT_CACHE_KEY)
+app/services/market_insight_service.py:366:            "source": "insights+redis",
+app/services/vnstock/market_service.py:27:def get_index_quote(symbol: str, display_name: str) -> dict:
+app/services/vnstock/market_service.py:28:    df = Market().index(symbol=symbol).quote()
+app/services/vnstock/market_service.py:65:        results.append(get_index_quote(symbol, display_name))
+app/services/live_dashboard_service.py:5:from app.db.repos.live_quote_repo import get_live_ranking
+app/services/live_dashboard_service.py:40:        result["source"] = "insights+redis"
+app/services/live_watchlist_service.py:9:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/live_watchlist_service.py:191:            "source": "postgres+redis",
+app/services/live_watchlist_service.py:200:    live_quote_map = get_many_live_quotes(symbols)
+app/services/live_watchlist_service.py:208:        quote = live_quote_map.get(symbol, {})
+app/services/live_watchlist_service.py:211:        price = _safe_float(_pick(quote, "price", "last_price"))
+app/services/live_watchlist_service.py:212:        change_value = _safe_float(_pick(quote, "change_value", "change"))
+app/services/live_watchlist_service.py:213:        change_pct = _safe_float(quote.get("change_pct"))
+app/services/live_watchlist_service.py:214:        volume = _safe_float(_pick(quote, "volume", "last_volume"))
+app/services/live_watchlist_service.py:256:            _safe_text(_pick(quote, "snapshot_time", "updated_at"))
+app/services/live_watchlist_service.py:265:            "exchange": _safe_text(quote.get("exchange")) or _safe_text(base.get("exchange")),
+app/services/live_watchlist_service.py:290:        "source": "postgres+redis",
+app/services/live_market_insight_service.py:7:from app.db.repos.live_quote_repo import get_many_live_quotes, get_live_index
+app/services/live_market_insight_service.py:78:    for redis_symbol, display_symbol in index_specs:
+app/services/live_market_insight_service.py:79:        quote = get_live_index(redis_symbol) or {}
+app/services/live_market_insight_service.py:81:        if not quote:
+app/services/live_market_insight_service.py:85:            _pick(quote, "last_price", "price", "close_price", "close")
+app/services/live_market_insight_service.py:92:            _pick(quote, "change", "change_value")
+app/services/live_market_insight_service.py:96:            _pick(quote, "change_pct", "changePercent", "percent_change")
+app/services/live_market_insight_service.py:102:                "name": _safe_text(quote.get("name")) or display_symbol,
+app/services/live_market_insight_service.py:106:                "open": _safe_float(_pick(quote, "open", "open_price")),
+app/services/live_market_insight_service.py:107:                "high": _safe_float(_pick(quote, "high", "high_price")),
+app/services/live_market_insight_service.py:108:                "low": _safe_float(_pick(quote, "low", "low_price")),
+app/services/live_market_insight_service.py:109:                "reference_price": _safe_float(quote.get("reference_price")),
+app/services/live_market_insight_service.py:110:                "volume": _safe_int(_pick(quote, "volume", "last_volume", "total_volume")),
+app/services/live_market_insight_service.py:111:                "snapshot_time": _safe_text(_pick(quote, "snapshot_time", "updated_at")),
+app/services/live_market_insight_service.py:147:    quote_map = get_many_live_quotes(symbols)
+app/services/live_market_insight_service.py:169:        quote = quote_map.get(symbol) or {}
+app/services/live_market_insight_service.py:171:        price = _safe_float(_pick(quote, "price", "last_price"))
+app/services/live_market_insight_service.py:173:            _pick(quote, "change_pct", "changePercent", "percent_change")
+app/services/live_market_insight_service.py:254:        summary = "Chưa có đủ dữ liệu realtime để đánh giá độ rộng thị trường."
+app/services/dashboard_watchlist_service.py:5:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_watchlist_service.py:338:        live_map = get_many_live_quotes(cleaned_symbols)
+app/services/dashboard_watchlist_service.py:340:        print(f"[dashboard watchlist] live quote read failed: {exc}")
+app/services/dashboard_market_cache_service.py:6:from app.db.repos.live_quote_repo import get_many_live_quotes
+app/services/dashboard_market_cache_service.py:74:    quote_map = get_many_live_quotes([source for source, _display in INDEX_SOURCES])
+app/services/dashboard_market_cache_service.py:79:        payload = quote_map.get(source_symbol) or {}
+app/api/v1/realtime_ingest.py:11:from app.services.realtime_webhook_ingest_service import ingest_realtime_event
+app/api/v1/realtime_ingest.py:13:router = APIRouter(prefix="/realtime-ingest", tags=["realtime-ingest"])
+app/api/v1/realtime_ingest.py:15:DEBUG_LOG_PATH = Path("data/debug/realtime_webhook.jsonl")
+app/api/v1/realtime_ingest.py:33:@router.post("/webhook")
+app/api/v1/realtime_ingest.py:34:def realtime_webhook(body: RealtimeEventBody):
+app/api/v1/realtime_ingest.py:58:        return ingest_realtime_event(event_type=event_type, payload=raw)
+app/api/v1/ws.py:10:import redis
+app/api/v1/ws.py:23:QUOTE_KEY_PREFIX = "dc:quote:"
+app/api/v1/ws.py:24:INDEX_KEY_PREFIX = "dc:index:"
+app/api/v1/ws.py:25:SIGNAL_KEY_PREFIX = "dc:signal:"
+app/api/v1/ws.py:51:    quote_symbols: set[str] = field(default_factory=set)
+app/api/v1/ws.py:61:def _redis_client() -> redis.Redis:
+app/api/v1/ws.py:62:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+app/api/v1/ws.py:63:    return redis.Redis.from_url(redis_url, decode_responses=True)
+app/api/v1/ws.py:120:def _read_json_key(client: redis.Redis, key: str) -> dict | None:
+app/api/v1/ws.py:131:def _quote_fingerprint(payload: dict) -> str:
+app/api/v1/ws.py:316:    quote_symbols = _parse_string_list(message.get("symbols")) + _parse_string_list(
+app/api/v1/ws.py:317:        message.get("quotes")
+app/api/v1/ws.py:320:    for symbol in quote_symbols:
+app/api/v1/ws.py:321:        state.quote_symbols.add(symbol)
+app/api/v1/ws.py:354:    quote_symbols = _parse_string_list(message.get("symbols")) + _parse_string_list(
+app/api/v1/ws.py:355:        message.get("quotes")
+app/api/v1/ws.py:358:    for symbol in quote_symbols:
+app/api/v1/ws.py:359:        state.quote_symbols.discard(symbol)
+app/api/v1/ws.py:393:        "quotes": sorted(state.quote_symbols),
+app/api/v1/ws.py:400:def _collect_quote_updates(
+app/api/v1/ws.py:401:    client: redis.Redis,
+app/api/v1/ws.py:408:    for symbol in sorted(state.quote_symbols):
+app/api/v1/ws.py:409:        redis_key = f"{QUOTE_KEY_PREFIX}{symbol}"
+app/api/v1/ws.py:410:        payload = _read_json_key(client, redis_key)
+app/api/v1/ws.py:415:        fingerprint = _quote_fingerprint(payload)
+app/api/v1/ws.py:416:        state_key = f"quote:{symbol}"
+app/api/v1/ws.py:426:    client: redis.Redis,
+app/api/v1/ws.py:434:        redis_key = f"{INDEX_KEY_PREFIX}{symbol}"
+app/api/v1/ws.py:435:        payload = _read_json_key(client, redis_key)
+app/api/v1/ws.py:451:    client: redis.Redis,
+app/api/v1/ws.py:459:        redis_key = f"{SIGNAL_KEY_PREFIX}{sub.symbol}:{sub.mode}:{sub.timeframe}"
+app/api/v1/ws.py:460:        payload = _read_json_key(client, redis_key)
+app/api/v1/ws.py:513:    client: redis.Redis,
+app/api/v1/ws.py:517:    quote_updates = _collect_quote_updates(client, state, force=True)
+app/api/v1/ws.py:522:    if quote_updates:
+app/api/v1/ws.py:526:                "type": "quote_snapshot",
+app/api/v1/ws.py:527:                "items": quote_updates,
+app/api/v1/ws.py:574:    client: redis.Redis,
+app/api/v1/ws.py:578:    quote_updates = _collect_quote_updates(client, state)
+app/api/v1/ws.py:583:    if quote_updates:
+app/api/v1/ws.py:587:                "type": "quote_update",
+app/api/v1/ws.py:588:                "items": quote_updates,
+app/api/v1/ws.py:648:    client: redis.Redis,
+app/api/v1/ws.py:762:    client = _redis_client()
+app/api/v1/dashboard.py:3:from app.db.repos.live_quote_repo import get_live_index, get_live_ranking
+app/api/v1/dashboard.py:51:    # Nguồn chuẩn sau này: Redis dc:index:* do collector ghi.
+app/db/schema.sql:48:CREATE TABLE IF NOT EXISTS quote_snapshot_latest (
+app/db/repos/live_signal_repo.py:5:from app.core.redis_client import redis_get_json, redis_set_json
+app/db/repos/live_signal_repo.py:8:SIGNAL_KEY_PREFIX = "dc:signal:"
+app/db/repos/live_signal_repo.py:24:    return redis_get_json(_signal_key(symbol, mode=mode, timeframe=timeframe))
+app/db/repos/live_signal_repo.py:57:    redis_set_json(
+app/db/repos/live_quote_repo.py:5:from app.core.redis_client import redis_get_json, redis_set_json
+app/db/repos/live_quote_repo.py:8:QUOTE_KEY_PREFIX = "dc:quote:"
+app/db/repos/live_quote_repo.py:9:INDEX_KEY_PREFIX = "dc:index:"
+app/db/repos/live_quote_repo.py:13:def _quote_key(symbol: str) -> str:
+app/db/repos/live_quote_repo.py:25:def get_live_quote(symbol: str) -> dict[str, Any] | None:
+app/db/repos/live_quote_repo.py:26:    return redis_get_json(_quote_key(symbol))
+app/db/repos/live_quote_repo.py:29:def get_many_live_quotes(symbols: list[str]) -> dict[str, dict[str, Any]]:
+app/db/repos/live_quote_repo.py:32:        payload = get_live_quote(symbol)
+app/db/repos/live_quote_repo.py:38:def set_live_quote(symbol: str, payload: dict[str, Any], ttl_seconds: int = 300) -> None:
+app/db/repos/live_quote_repo.py:39:    redis_set_json(_quote_key(symbol), payload, ex=ttl_seconds)
+app/db/repos/live_quote_repo.py:43:    return redis_get_json(_index_key(symbol))
+app/db/repos/live_quote_repo.py:47:    redis_set_json(_index_key(symbol), payload, ex=ttl_seconds)
+app/db/repos/live_quote_repo.py:51:    return redis_get_json(_ranking_key(index))
+app/db/repos/live_quote_repo.py:55:    redis_set_json(_ranking_key(index), payload, ex=ttl_seconds)
+app/db/repos/realtime_quote_overlay_repo.py:9:import redis
+app/db/repos/realtime_quote_overlay_repo.py:25:def _redis_client():
+app/db/repos/realtime_quote_overlay_repo.py:27:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+app/db/repos/realtime_quote_overlay_repo.py:28:    return redis.Redis.from_url(redis_url, decode_responses=True)
+app/db/repos/realtime_quote_overlay_repo.py:90:def _quote_payload_from_row(row: tuple) -> dict | None:
+app/db/repos/realtime_quote_overlay_repo.py:92:        raise ValueError(f"quote row length mismatch: expected 12, got {len(row)}")
+app/db/repos/realtime_quote_overlay_repo.py:115:        "source": "realtime_overlay",
+app/db/repos/realtime_quote_overlay_repo.py:119:def upsert_quote_snapshot_rows(rows: Iterable[tuple]) -> None:
+app/db/repos/realtime_quote_overlay_repo.py:124:    client = _redis_client()
+app/db/repos/realtime_quote_overlay_repo.py:130:        payload = _quote_payload_from_row(row)
+app/db/repos/realtime_quote_overlay_repo.py:135:        pipe.setex(f"dc:quote:{symbol}", 300, json.dumps(payload, ensure_ascii=False))
+app/db/repos/realtime_quote_overlay_repo.py:142:def apply_realtime_overlay_to_screener(rows: Iterable[tuple]) -> None:
+app/main.py:12:from app.api.v1.realtime_ingest import router as realtime_ingest_router
+app/main.py:38:app.include_router(realtime_ingest_router, prefix="/api/v1")
+scripts/build_screener_snapshot.py:208:def _resolve_display_price(quote_row: pd.Series | None) -> float | None:
+scripts/build_screener_snapshot.py:209:    if quote_row is None:
+scripts/build_screener_snapshot.py:213:        _scale_price(quote_row.get("close_price")),
+scripts/build_screener_snapshot.py:214:        _scale_price(quote_row.get("last_price")),
+scripts/build_screener_snapshot.py:215:        _scale_price(quote_row.get("reference_price")),
+scripts/build_screener_snapshot.py:216:        _scale_price(quote_row.get("open_price")),
+scripts/build_screener_snapshot.py:217:        _scale_price(quote_row.get("high_price")),
+scripts/build_screener_snapshot.py:218:        _scale_price(quote_row.get("low_price")),
+scripts/build_screener_snapshot.py:219:        _scale_price(quote_row.get("ask_price_1")),
+scripts/build_screener_snapshot.py:220:        _scale_price(quote_row.get("bid_price_1")),
+scripts/build_screener_snapshot.py:409:    quote_df = market.equity(symbol).quote()
+scripts/build_screener_snapshot.py:410:    quote_row = quote_df.iloc[0] if quote_df is not None and not quote_df.empty else None
+scripts/build_screener_snapshot.py:412:    price = _resolve_display_price(quote_row)
+scripts/build_screener_snapshot.py:416:    reference_price = _scale_price(quote_row.get("reference_price")) if quote_row is not None else None
+scripts/build_screener_snapshot.py:426:    volume = _safe_int(quote_row.get("total_volume") if quote_row is not None else None)
+scripts/dev_worker_runner.py:122:    parser.add_argument("--quote-watchlist-interval", type=int, default=10)
+scripts/dev_worker_runner.py:127:    parser.add_argument("--all-market-quote-interval", type=int, default=60)
+scripts/dev_worker_runner.py:136:    parser.add_argument("--disable-watchlist-quote", action="store_true")
+scripts/dev_worker_runner.py:141:    parser.add_argument("--disable-all-market-quote", action="store_true")
+scripts/dev_worker_runner.py:149:    if not args.disable_watchlist_quote:
+scripts/dev_worker_runner.py:152:                name="watchlist quotes → Redis",
+scripts/dev_worker_runner.py:155:                    "scripts/sync_watchlist_quotes_to_redis.py",
+scripts/dev_worker_runner.py:161:                interval_seconds=args.quote_watchlist_interval,
+scripts/dev_worker_runner.py:172:                    "scripts/sync_watchlist_signals_to_redis.py",
+scripts/dev_worker_runner.py:193:                    "scripts/sync_all_market_signals_to_redis.py",
+scripts/dev_worker_runner.py:195:                    "redis_quotes",
+scripts/dev_worker_runner.py:231:                    "scripts/sync_market_indices_to_redis.py",
+scripts/dev_worker_runner.py:246:                    "scripts/sync_dashboard_top_movers_to_redis.py",
+scripts/dev_worker_runner.py:274:    if not args.disable_all_market_quote:
+scripts/dev_worker_runner.py:277:            "scripts/sync_all_market_quotes_to_redis.py",
+scripts/dev_worker_runner.py:289:                name="all-market quotes → Redis",
+scripts/dev_worker_runner.py:291:                interval_seconds=args.all_market_quote_interval,
+scripts/pipeline_examples/wss_streaming.py:22:    WSSClient, ConsoleProcessor, CSVProcessor, DuckDBProcessor
+scripts/pipeline_examples/wss_streaming.py:24:from vnstock_pipeline.stream.processors import (
+scripts/pipeline_examples/wss_streaming.py:25:    FilteredProcessor, ForwardingProcessor
+scripts/pipeline_examples/wss_streaming.py:27:from vnstock_pipeline.stream.utils.session_manager import SessionManager
+scripts/pipeline_examples/wss_streaming.py:49:    forward_type="webhook"
+scripts/pipeline_examples/wss_streaming.py:58:            (e.g., http://localhost:8000/webhook). If provided,
+scripts/pipeline_examples/wss_streaming.py:61:            ("webhook", "socket", "callback")
+scripts/pipeline_examples/wss_streaming.py:76:    client = WSSClient(
+scripts/pipeline_examples/wss_streaming.py:116:    # Add processors based on data_types filter
+scripts/pipeline_examples/wss_streaming.py:117:    client.add_processor(ConsoleProcessor())
+scripts/pipeline_examples/wss_streaming.py:120:        # Add filtered processors
+scripts/pipeline_examples/wss_streaming.py:128:        client.add_processor(
+scripts/pipeline_examples/wss_streaming.py:134:        client.add_processor(
+scripts/pipeline_examples/wss_streaming.py:141:        # Add forwarding processor if URL provided
+scripts/pipeline_examples/wss_streaming.py:144:                f"Adding forwarding processor: {forward_type} -> "
+scripts/pipeline_examples/wss_streaming.py:147:            client.add_processor(
+scripts/pipeline_examples/wss_streaming.py:149:                    ForwardingProcessor(forward_url, forward_type),
+scripts/pipeline_examples/wss_streaming.py:154:        # Add standard processors for all data types
+scripts/pipeline_examples/wss_streaming.py:160:        client.add_processor(CSVProcessor(csv_template))
+scripts/pipeline_examples/wss_streaming.py:161:        client.add_processor(DuckDBProcessor(f"{data_path}/market_data.db"))
+scripts/pipeline_examples/wss_streaming.py:163:        # Add forwarding processor if URL provided
+scripts/pipeline_examples/wss_streaming.py:166:                f"Adding forwarding processor: {forward_type} -> "
+scripts/pipeline_examples/wss_streaming.py:169:            client.add_processor(
+scripts/pipeline_examples/wss_streaming.py:170:                ForwardingProcessor(forward_url, forward_type)
+scripts/pipeline_examples/wss_streaming.py:260:             "(e.g., http://localhost:8000/webhook)"
+scripts/pipeline_examples/wss_streaming.py:264:        default="webhook",
+scripts/pipeline_examples/wss_streaming.py:265:        choices=["webhook", "socket", "callback"],
+scripts/pipeline_examples/wss_streaming.py:266:        help="Type of forwarding: webhook, socket, or callback"
+scripts/sql/export_dashboard_top_movers.sql:16:LEFT JOIN quote_snapshot_latest q
+scripts/run_app_realtime_stream.py:9:from vnstock_pipeline.stream import WSSClient
+scripts/run_app_realtime_stream.py:12:from app.services.realtime_stream_db_processor import AppDBProcessor
+scripts/run_app_realtime_stream.py:22:logger = logging.getLogger("datcapital.realtime_stream")
+scripts/run_app_realtime_stream.py:47:    Path("data/realtime").mkdir(parents=True, exist_ok=True)
+scripts/run_app_realtime_stream.py:63:    client = WSSClient(
+scripts/run_app_realtime_stream.py:72:    client.add_processor(AppDBProcessor())
+scripts/run_app_realtime_stream.py:82:        logger.info("Starting DatCapital realtime stream...")
+scripts/sync_industry_insight.py:8:from app.core.redis_client import redis_set_json
+scripts/sync_industry_insight.py:237:    # Tam thoi dung quote index snapshot logic nhe hon:
+scripts/sync_industry_insight.py:274:    redis_set_json(CACHE_KEY, payload, ex=180)
+scripts/sync_insights_rankings.py:8:from app.db.repos.live_quote_repo import set_live_ranking
+scripts/sync_market_index_snapshot.py:49:            df = market.index(symbol=symbol).quote()
+scripts/sync_market_indices_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_index
+scripts/sync_market_indices_to_redis.py:15:        "redis_symbol": "VNINDEX",
+scripts/sync_market_indices_to_redis.py:20:        "redis_symbol": "VN30",
+scripts/sync_market_indices_to_redis.py:25:        "redis_symbol": "HNX",
+scripts/sync_market_indices_to_redis.py:30:        "redis_symbol": "UPCOM",
+scripts/sync_market_indices_to_redis.py:82:    redis_symbol: str,
+scripts/sync_market_indices_to_redis.py:97:        "symbol": redis_symbol,
+scripts/sync_market_indices_to_redis.py:110:        "source": "vnstock_market_quote",
+scripts/sync_market_indices_to_redis.py:126:        redis_symbol = spec["redis_symbol"]
+scripts/sync_market_indices_to_redis.py:131:            df = mkt.quote([vnstock_symbol])
+scripts/sync_market_indices_to_redis.py:140:                redis_symbol=redis_symbol,
+scripts/sync_market_indices_to_redis.py:145:            set_live_index(redis_symbol, payload, ttl_seconds=args.ttl)
+scripts/sync_market_indices_to_redis.py:149:                f"[index sync] {redis_symbol}: "
+scripts/sync_market_indices_to_redis.py:156:            print(f"[index sync] failed {redis_symbol}/{vnstock_symbol}: {exc}")
+scripts/debug_vnstock_market_coverage.py:104:            for method_name in ["summary", "quote", "trades", "ohlcv"]:
+scripts/sync_all_market_quotes_to_redis.py:12:from app.db.repos.live_quote_repo import set_live_quote
+scripts/sync_all_market_quotes_to_redis.py:71:def _row_to_quote_payload(row: dict) -> dict | None:
+scripts/sync_all_market_quotes_to_redis.py:114:        "source": "vnstock_market_quote",
+scripts/sync_all_market_quotes_to_redis.py:118:def _quote_rows(symbols: list[str], batch_size: int) -> list[dict]:
+scripts/sync_all_market_quotes_to_redis.py:126:            df = mkt.quote(batch)
+scripts/sync_all_market_quotes_to_redis.py:128:            print(f"[all quote] batch {start}-{start + len(batch)} ok")
+scripts/sync_all_market_quotes_to_redis.py:131:            print(f"[all quote] batch failed {batch[:5]}...: {exc}")
+scripts/sync_all_market_quotes_to_redis.py:135:                df = mkt.quote([symbol])
+scripts/sync_all_market_quotes_to_redis.py:138:                print(f"[all quote] symbol failed {symbol}: {exc}")
+scripts/sync_all_market_quotes_to_redis.py:166:    rows = _quote_rows(cleaned, batch_size=args.batch_size)
+scripts/sync_all_market_quotes_to_redis.py:170:        payload = _row_to_quote_payload(row)
+scripts/sync_all_market_quotes_to_redis.py:178:        # Sàn Việt Nam không thể -100% trong một phiên; đây là dữ liệu quote lỗi.
+scripts/sync_all_market_quotes_to_redis.py:185:        set_live_quote(payload["symbol"], payload, ttl_seconds=args.ttl)
+scripts/sync_all_market_quotes_to_redis.py:189:    print(f"Redis quotes written: {written}")
+scripts/debug_quote_schema.py:61:                df = market.index(symbol=symbol).quote()
+scripts/debug_quote_schema.py:62:                _dump_df(f"index.quote({symbol})", df)
+scripts/debug_quote_schema.py:64:                print(f"index.quote({symbol}) failed: {exc}")
+scripts/debug_quote_schema.py:67:                df = market.equity(symbol).quote()
+scripts/debug_quote_schema.py:68:                _dump_df(f"equity.quote({symbol})", df)
+scripts/debug_quote_schema.py:70:                print(f"equity.quote({symbol}) failed: {exc}")
+scripts/backfill_company_exchange_from_redis_quotes.py:7:import redis
+scripts/backfill_company_exchange_from_redis_quotes.py:22:def _redis_client():
+scripts/backfill_company_exchange_from_redis_quotes.py:24:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+scripts/backfill_company_exchange_from_redis_quotes.py:25:    return redis.Redis.from_url(redis_url, decode_responses=True)
+scripts/backfill_company_exchange_from_redis_quotes.py:29:    client = _redis_client()
+scripts/backfill_company_exchange_from_redis_quotes.py:31:    keys = list(client.scan_iter("dc:quote:*"))
+scripts/backfill_company_exchange_from_redis_quotes.py:80:    print(f"Redis quote keys: {len(keys)}")
+scripts/publish_live_quotes.py:9:from app.db.repos.live_quote_repo import set_live_index, set_live_quote
+scripts/publish_live_quotes.py:82:def _build_symbol_quote_payload(market: Market, symbol: str) -> dict[str, Any] | None:
+scripts/publish_live_quotes.py:84:        df = market.equity(symbol).quote()
+scripts/publish_live_quotes.py:86:        print(f"[publish_live_quotes] quote failed {symbol}: {exc}")
+scripts/publish_live_quotes.py:130:        df = market.index(symbol=symbol).quote()
+scripts/publish_live_quotes.py:132:        print(f"[publish_live_quotes] index failed {symbol}: {exc}")
+scripts/publish_live_quotes.py:171:    quotes_written = 0
+scripts/publish_live_quotes.py:173:        payload = _build_symbol_quote_payload(market, symbol)
+scripts/publish_live_quotes.py:176:        set_live_quote(symbol, payload, ttl_seconds=300)
+scripts/publish_live_quotes.py:177:        quotes_written += 1
+scripts/publish_live_quotes.py:189:            "publisher": "live_quotes",
+scripts/publish_live_quotes.py:190:            "quotes_written": quotes_written,
+scripts/sync_watchlist_quotes_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_quote
+scripts/sync_watchlist_quotes_to_redis.py:67:    # Vnstock Market().quote() trả VND, ví dụ FPT = 73000.
+scripts/sync_watchlist_quotes_to_redis.py:82:def _row_to_quote_payload(row: dict) -> dict | None:
+scripts/sync_watchlist_quotes_to_redis.py:100:    # Market().quote() output hiện chưa có total volume.
+scripts/sync_watchlist_quotes_to_redis.py:125:        "source": "vnstock_market_quote",
+scripts/sync_watchlist_quotes_to_redis.py:129:def _quote_batch(symbols: list[str]) -> list[dict]:
+scripts/sync_watchlist_quotes_to_redis.py:139:            df = mkt.quote(batch)
+scripts/sync_watchlist_quotes_to_redis.py:143:            print(f"[quote sync] batch failed {batch}: {exc}")
+scripts/sync_watchlist_quotes_to_redis.py:147:                df = mkt.quote([symbol])
+scripts/sync_watchlist_quotes_to_redis.py:150:                print(f"[quote sync] symbol failed {symbol}: {exc}")
+scripts/sync_watchlist_quotes_to_redis.py:194:    rows = _quote_batch(symbols)
+scripts/sync_watchlist_quotes_to_redis.py:199:        payload = _row_to_quote_payload(row)
+scripts/sync_watchlist_quotes_to_redis.py:212:        set_live_quote(payload["symbol"], payload, ttl_seconds=args.ttl)
+scripts/sync_watchlist_quotes_to_redis.py:216:    print(f"Redis quotes written: {written}")
+scripts/build_live_rankings.py:8:from app.db.repos.live_quote_repo import get_many_live_quotes, set_live_ranking
+scripts/build_live_rankings.py:118:            "source": "redis",
+scripts/build_live_rankings.py:122:    live_map = get_many_live_quotes(symbols)
+scripts/build_live_rankings.py:167:            "source": "redis",
+scripts/build_live_rankings.py:182:            "source": "redis",
+scripts/build_live_rankings.py:197:        "source": "redis",
+scripts/sync_intraday_quotes.py:82:def _load_symbol_quote(market: Market, symbol: str) -> tuple | None:
+scripts/sync_intraday_quotes.py:84:        df = market.equity(symbol).quote()
+scripts/sync_intraday_quotes.py:86:        print(f"[sync_intraday_quotes] quote failed {symbol}: {exc}")
+scripts/sync_intraday_quotes.py:129:def _load_index_quote(market: Market, symbol: str) -> tuple | None:
+scripts/sync_intraday_quotes.py:131:        df = market.index(symbol=symbol).quote()
+scripts/sync_intraday_quotes.py:133:        print(f"[sync_intraday_quotes] index failed {symbol}: {exc}")
+scripts/sync_intraday_quotes.py:171:def _upsert_quotes(rows: list[tuple]) -> None:
+scripts/sync_intraday_quotes.py:178:            INSERT OR REPLACE INTO quote_snapshot_latest (
+scripts/sync_intraday_quotes.py:232:            "sync_type": "intraday_quotes",
+scripts/sync_intraday_quotes.py:238:    quote_rows: list[tuple] = []
+scripts/sync_intraday_quotes.py:240:        row = _load_symbol_quote(market, symbol)
+scripts/sync_intraday_quotes.py:242:            quote_rows.append(row)
+scripts/sync_intraday_quotes.py:246:        row = _load_index_quote(market, symbol)
+scripts/sync_intraday_quotes.py:250:    _upsert_quotes(quote_rows)
+scripts/sync_intraday_quotes.py:255:            "quotes_upserted": len(quote_rows),
+scripts/build_dashboard_top_movers_snapshot.py:99:        LEFT JOIN quote_snapshot_latest q
+scripts/sync_all_market_signals_to_redis.py:12:import redis
+scripts/sync_all_market_signals_to_redis.py:28:def _redis_client():
+scripts/sync_all_market_signals_to_redis.py:30:    redis_url = os.getenv("REDIS_URL", "redis://127.0.0.1:6379/0")
+scripts/sync_all_market_signals_to_redis.py:31:    return redis.Redis.from_url(redis_url, decode_responses=True)
+scripts/sync_all_market_signals_to_redis.py:149:def _load_symbols_from_redis_quotes(limit: int) -> list[str]:
+scripts/sync_all_market_signals_to_redis.py:150:    client = _redis_client()
+scripts/sync_all_market_signals_to_redis.py:153:    for key in client.scan_iter("dc:quote:*"):
+scripts/sync_all_market_signals_to_redis.py:199:    elif universe == "redis_quotes":
+scripts/sync_all_market_signals_to_redis.py:200:        raw_symbols = _load_symbols_from_redis_quotes(limit=limit)
+scripts/sync_all_market_signals_to_redis.py:217:    parser.add_argument("--universe", default="redis_quotes", choices=["redis_quotes", "company_master"])
+scripts/sync_dashboard_top_movers_to_redis.py:10:from app.db.repos.live_quote_repo import set_live_ranking
+scripts/sync_dashboard_top_movers_to_redis.py:194:            redis_index = _display_index(index)
+scripts/sync_dashboard_top_movers_to_redis.py:196:            set_live_ranking(redis_index, payload, ttl_seconds=args.ttl)
+scripts/sync_dashboard_top_movers_to_redis.py:199:                f"[top movers] {redis_index}: "

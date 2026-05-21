@@ -1,0 +1,332 @@
+=== TABLES ===
+alembic_version
+article_cache
+company_events_cache
+company_master
+company_news_cache
+company_profile_cache
+market_notification_state
+market_ranking_snapshot_latest
+news_article_cache
+notifications
+screener_snapshot_latest
+signal_snapshot_latest
+user_sessions
+users
+watchlist_items
+watchlist_lists
+watchlist_notification_state
+
+=== alembic_version columns ===
+{'column_name': 'version_num', 'data_type': 'character varying', 'is_nullable': 'NO', 'column_default': None}
+--- alembic_version row count ---
+RealDictRow([('total', 1)])
+
+=== article_cache columns ===
+{'column_name': 'id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'title', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'summary', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'url', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'image_url', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'published_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'fetched_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'category', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+--- article_cache row count ---
+RealDictRow([('total', 56)])
+
+=== company_events_cache columns ===
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'title', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'summary', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'published_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'issue_date', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'record_date', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'exright_date', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'url', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'event_code', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ratio', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'value', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'fetched_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- company_events_cache row count ---
+RealDictRow([('total', 0)])
+
+=== company_master columns ===
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'company_name', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'industry', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'sector', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'exchange', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- company_master row count ---
+RealDictRow([('total', 1923)])
+
+=== company_news_cache columns ===
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'title', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'summary', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'published_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'url', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'image_url', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'subtitle', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'fetched_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- company_news_cache row count ---
+RealDictRow([('total', 0)])
+
+=== company_profile_cache columns ===
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'company_name', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'industry', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'sector', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'exchange', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'description', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'history', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'charter_capital', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'issued_share', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- company_profile_cache row count ---
+RealDictRow([('total', 4)])
+
+=== market_notification_state columns ===
+{'column_name': 'state_key', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'state_json', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- market_notification_state row count ---
+RealDictRow([('total', 0)])
+
+=== market_ranking_snapshot_latest columns ===
+{'column_name': 'rank_type', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'market_index', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'exchange', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'price', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'change', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'change_pct', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'value', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'avg_volume_20d', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'volume_spike_20d_pct', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_updated', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'snapshot_time', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+--- market_ranking_snapshot_latest row count ---
+RealDictRow([('total', 0)])
+
+=== news_article_cache columns ===
+{'column_name': 'url', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'title', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'summary', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'source', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'published_at', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'published_at_ts', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'category', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'image_url', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'image_url_raw', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'image_url_final', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'fetched_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- news_article_cache row count ---
+RealDictRow([('total', 0)])
+
+=== notifications columns ===
+{'column_name': 'id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'user_id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'type', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'title', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'message', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'href', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'level', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': "'info'::text"}
+{'column_name': 'is_read', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'read_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'created_by', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'meta_json', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+--- notifications row count ---
+RealDictRow([('total', 1)])
+
+=== screener_snapshot_latest columns ===
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'mode', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': "'mid'::text"}
+{'column_name': 'timeframe', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': "'D'::text"}
+{'column_name': 'company_name', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'industry', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'exchange', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'price', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'change_value', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'change_pct', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'volume', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'signal', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'signal_code', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'signal_side', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'action', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'entry_price', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target1', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target2', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target3', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'stop_loss', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'holding', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'last_signal_label', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_signal_time', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'has_buy_today', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_buy_5', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_buy_10', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_buy_20', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_buy_60', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_sell_today', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_sell_5', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_sell_10', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_sell_20', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'has_sell_60', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_week_high', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_week_low', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_month_high', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_month_low', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_quarter_high', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_quarter_low', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_six_month_high', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_six_month_low', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_year_high', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_year_low', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_all_time_high', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_all_time_low', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'avg_volume_bucket', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'is_volume_spike', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'ma50_cross_up_ma200', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'ma50_above_ma200', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_cross_up_ma20', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_above_ma20', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_cross_up_ma50', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_above_ma50', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_cross_up_ma100', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_above_ma100', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_cross_up_ma200', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_above_ma200', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'macd_cross_up_signal', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'macd_above_signal', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'bb_break_upper', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'bb_break_lower', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'bb_touch_upper', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'bb_touch_lower', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'rsi_ge_70', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'rsi_le_30', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'psar_cross_up', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_above_psar', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'price_above_ichimoku_cloud', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'snapshot_time', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'sector', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'reference_price', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'avg_volume_15', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target4', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'trailing_stop', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ma20', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ma50', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ma100', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ma150', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ma200', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'macd', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'macd_signal', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'bb_upper', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'bb_middle', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'bb_lower', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'rsi', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'psar', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ichimoku_span_a', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'ichimoku_span_b', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'signal_snapshot_time', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+--- screener_snapshot_latest row count ---
+RealDictRow([('total', 7830)])
+
+=== signal_snapshot_latest columns ===
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'timeframe', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': "'D'::text"}
+{'column_name': 'mode', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': "'mid'::text"}
+{'column_name': 'action', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'candle_state', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_signal_label', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_signal_time', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'signal_side', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'is_buy_signal_today', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_sell_signal_today', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'is_signal_today', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'holding', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'entry_price', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'stop_loss', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target1', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target2', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target3', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target4', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'trailing_stop', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'rs_value', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'score', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'snapshot_time', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- signal_snapshot_latest row count ---
+RealDictRow([('total', 202)])
+
+=== user_sessions columns ===
+{'column_name': 'id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'user_id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'device_fingerprint', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'refresh_token_hash', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'true'}
+{'column_name': 'last_seen_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- user_sessions row count ---
+RealDictRow([('total', 1)])
+
+=== users columns ===
+{'column_name': 'id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'username', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'password_hash', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'full_name', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'email', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'role', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': "'customer'::text"}
+{'column_name': 'is_active', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'true'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'phone', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'expires_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'YES', 'column_default': None}
+--- users row count ---
+RealDictRow([('total', 5)])
+
+=== watchlist_items columns ===
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO', 'column_default': 'gen_random_uuid()'}
+{'column_name': 'list_id', 'data_type': 'uuid', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'sort_order', 'data_type': 'integer', 'is_nullable': 'NO', 'column_default': '0'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- watchlist_items row count ---
+RealDictRow([('total', 21)])
+
+=== watchlist_lists columns ===
+{'column_name': 'id', 'data_type': 'uuid', 'is_nullable': 'NO', 'column_default': 'gen_random_uuid()'}
+{'column_name': 'user_id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'name', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'is_default', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'sort_order', 'data_type': 'integer', 'is_nullable': 'NO', 'column_default': '0'}
+{'column_name': 'created_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- watchlist_lists row count ---
+RealDictRow([('total', 7)])
+
+=== watchlist_notification_state columns ===
+{'column_name': 'user_id', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'symbol', 'data_type': 'text', 'is_nullable': 'NO', 'column_default': None}
+{'column_name': 'last_action', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_signal_label', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_signal_time', 'data_type': 'text', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_target1', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_target2', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_target3', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'last_stop_loss', 'data_type': 'double precision', 'is_nullable': 'YES', 'column_default': None}
+{'column_name': 'target1_notified', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'target2_notified', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'target3_notified', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'stop_loss_notified', 'data_type': 'boolean', 'is_nullable': 'NO', 'column_default': 'false'}
+{'column_name': 'updated_at', 'data_type': 'timestamp with time zone', 'is_nullable': 'NO', 'column_default': 'now()'}
+--- watchlist_notification_state row count ---
+RealDictRow([('total', 0)])

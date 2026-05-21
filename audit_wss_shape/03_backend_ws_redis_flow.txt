@@ -1,0 +1,534 @@
+app/services/stock_detail_service.py:15:    get_company_news_cache,
+app/services/stock_detail_service.py:18:    replace_company_news_cache,
+app/services/stock_detail_service.py:203:        for _, row in group.iterrows():
+app/services/stock_detail_service.py:252:    news_df = _safe_df_call(lambda: company_ref.news(), f"{symbol} company.news")
+app/services/stock_detail_service.py:368:    company_news: list[dict] = []
+app/services/stock_detail_service.py:369:    if news_df is not None and not news_df.empty:
+app/services/stock_detail_service.py:370:        for _, row in news_df.head(8).iterrows():
+app/services/stock_detail_service.py:371:            news_url = (
+app/services/stock_detail_service.py:372:                _safe_str(row.get("news_source_link"))
+app/services/stock_detail_service.py:376:            company_news.append(
+app/services/stock_detail_service.py:378:                    "title": _safe_str(row.get("news_title")) or _safe_str(row.get("title")),
+app/services/stock_detail_service.py:379:                    "summary": _safe_str(row.get("news_short_content")) or _safe_str(row.get("summary")),
+app/services/stock_detail_service.py:380:                    "published_at": _format_public_date(row.get("public_date") or row.get("published_at")),
+app/services/stock_detail_service.py:381:                    "source": _source_name_from_url(news_url) or _safe_str(row.get("source")),
+app/services/stock_detail_service.py:382:                    "url": news_url,
+app/services/stock_detail_service.py:383:                    "image_url": _safe_str(row.get("news_image_url")),
+app/services/stock_detail_service.py:384:                    "subtitle": _safe_str(row.get("news_sub_title")),
+app/services/stock_detail_service.py:390:        for _, row in events_df.head(8).iterrows():
+app/services/stock_detail_service.py:395:                    "published_at": _format_public_date(row.get("public_date")),
+app/services/stock_detail_service.py:407:    cached_news = get_company_news_cache(symbol, limit=8)
+app/services/stock_detail_service.py:410:    if not company_news and cached_news:
+app/services/stock_detail_service.py:411:        company_news = cached_news
+app/services/stock_detail_service.py:430:    if company_news:
+app/services/stock_detail_service.py:431:        replace_company_news_cache(symbol, company_news)
+app/services/stock_detail_service.py:497:        "company_news": company_news,
+app/services/stock_search_service.py:282:        rows = result.mappings().all()
+app/services/stock_search_service.py:286:    for row in rows:
+app/services/dashboard_watchlist_quote_service.py:87:def _quote_rows(symbols: list[str]) -> list[dict]:
+app/services/dashboard_watchlist_quote_service.py:101:    rows: list[dict] = []
+app/services/dashboard_watchlist_quote_service.py:111:            rows.extend(_df_to_records(df))
+app/services/dashboard_watchlist_quote_service.py:120:                rows.extend(_df_to_records(df))
+app/services/dashboard_watchlist_quote_service.py:124:    return rows
+app/services/dashboard_watchlist_quote_service.py:263:        rows = _quote_rows(symbols)
+app/services/dashboard_watchlist_quote_service.py:265:        rows = []
+app/services/dashboard_watchlist_quote_service.py:269:    for row in rows:
+app/services/screener_service.py:307:            rows = cur.fetchall()
+app/services/screener_service.py:309:    return [str(row["value"]) for row in rows if row.get("value")]
+app/services/screener_service.py:321:def _load_snapshot_rows(
+app/services/screener_service.py:381:            rows = cur.fetchall()
+app/services/screener_service.py:383:    return [dict(row) for row in rows]
+app/services/screener_service.py:427:    rows: list[dict],
+app/services/screener_service.py:433:        for row in rows
+app/services/screener_service.py:442:    for row in rows:
+app/services/screener_service.py:588:    rows = _load_snapshot_rows(
+app/services/screener_service.py:604:        rows=rows,
+app/services/realtime_market_ingest_service.py:184:def _apply_stock_overlay_to_postgres(rows: list[dict]) -> int:
+app/services/realtime_market_ingest_service.py:185:    if not rows:
+app/services/realtime_market_ingest_service.py:206:            for row in rows:
+app/services/realtime_market_ingest_service.py:253:        "redis_quote_rows": len(payloads),
+app/services/realtime_market_ingest_service.py:254:        "stockps_rows": len(stock_payloads),
+app/services/dashboard_ranking_cache_service.py:78:def _load_snapshot_rows(market_index: str) -> list[dict]:
+app/services/dashboard_ranking_cache_service.py:103:            rows = cur.fetchall()
+app/services/dashboard_ranking_cache_service.py:105:    return [dict(row) for row in rows]
+app/services/dashboard_ranking_cache_service.py:108:def _apply_quote_overlay(rows: list[dict]) -> list[dict]:
+app/services/dashboard_ranking_cache_service.py:111:        for row in rows
+app/services/dashboard_ranking_cache_service.py:119:    for row in rows:
+app/services/dashboard_ranking_cache_service.py:174:def _rows_to_items(rows: list[dict]) -> list[dict]:
+app/services/dashboard_ranking_cache_service.py:175:    return [_row_to_item(row) for row in rows]
+app/services/dashboard_ranking_cache_service.py:190:    rows = _apply_quote_overlay(_load_snapshot_rows(market_index))
+app/services/dashboard_ranking_cache_service.py:194:    if not rows:
+app/services/dashboard_ranking_cache_service.py:205:        rows,
+app/services/dashboard_ranking_cache_service.py:214:        rows,
+app/services/dashboard_ranking_cache_service.py:223:        rows,
+app/services/dashboard_ranking_cache_service.py:232:        rows,
+app/services/dashboard_ranking_cache_service.py:243:        "gainers": _rows_to_items(gainers),
+app/services/dashboard_ranking_cache_service.py:244:        "losers": _rows_to_items(losers),
+app/services/dashboard_ranking_cache_service.py:245:        "top_value": _rows_to_items(top_value),
+app/services/dashboard_ranking_cache_service.py:246:        "top_volume": _rows_to_items(top_volume),
+app/services/dashboard_ranking_cache_service.py.bak:106:    for _, row in df.iterrows():
+app/services/vnstock_insights_ranking_service.py:98:    rows = _df_to_records(method(**kwargs))
+app/services/vnstock_insights_ranking_service.py:101:    for row in rows:
+app/services/dashboard_news_cache_service.py:33:        "published_at": _safe_text(row.get("published_at")),
+app/services/hot_symbols_service.py:9:def _add_rows(rows, symbols: list[str], seen: set[str]) -> None:
+app/services/hot_symbols_service.py:10:    for row in rows:
+app/services/hot_symbols_service.py:35:            watchlist_rows = cur.fetchall()
+app/services/hot_symbols_service.py:46:            holding_rows = cur.fetchall()
+app/services/hot_symbols_service.py:65:            top_liquidity_rows = cur.fetchall()
+app/services/hot_symbols_service.py:70:    _add_rows(watchlist_rows, symbols, seen)
+app/services/hot_symbols_service.py:71:    _add_rows(holding_rows, symbols, seen)
+app/services/hot_symbols_service.py:72:    _add_rows(top_liquidity_rows, symbols, seen)
+app/services/dashboard_news_cache_service.py.bak:30:              published_at,
+app/services/dashboard_news_cache_service.py.bak:34:            FROM news_article_cache
+app/services/dashboard_news_cache_service.py.bak:35:            ORDER BY published_at_ts DESC NULLS LAST, fetched_at DESC
+app/services/dashboard_news_cache_service.py.bak:45:    for _, row in df.iterrows():
+app/services/dashboard_news_cache_service.py.bak:51:                "published_at": _safe_text(row.get("published_at")),
+app/services/dashboard_market_cache_service.py.bak:87:    rows: list[dict] = []
+app/services/dashboard_market_cache_service.py.bak:88:    for _, row in df.iterrows():
+app/services/dashboard_market_cache_service.py.bak:93:        rows.append(
+app/services/dashboard_market_cache_service.py.bak:110:    rows.sort(key=lambda x: (x["_sort_order"], x["symbol"] or ""))
+app/services/dashboard_market_cache_service.py.bak:112:    for item in rows:
+app/services/dashboard_market_cache_service.py.bak:115:    return rows
+app/services/market_notification_service.py:47:def _broadcast(
+app/services/market_notification_service.py:162:                created += _broadcast(
+app/services/market_notification_service.py:173:                created += _broadcast(
+app/services/market_notification_service.py:186:        created += _broadcast(
+app/services/market_notification_service.py:201:            created += _broadcast(
+app/services/market_notification_service.py:217:            created += _broadcast(
+app/services/market_notification_service.py:235:        created += _broadcast(
+app/services/market_notification_service.py:245:        created += _broadcast(
+app/services/market_insight_service.py:134:def _load_screener_rows() -> list[dict]:
+app/services/market_insight_service.py:154:            rows = cur.fetchall()
+app/services/market_insight_service.py:156:    return [dict(row) for row in rows]
+app/services/market_insight_service.py:159:def _apply_quote_overlay(rows: list[dict]) -> list[dict]:
+app/services/market_insight_service.py:162:        for row in rows
+app/services/market_insight_service.py:170:    for row in rows:
+app/services/market_insight_service.py:201:def _build_breadth(rows: list[dict]) -> dict:
+app/services/market_insight_service.py:206:    for row in rows:
+app/services/market_insight_service.py:251:def _build_industries(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+app/services/market_insight_service.py:254:    for row in rows:
+app/services/market_insight_service.py:269:    industry_rows: list[dict] = []
+app/services/market_insight_service.py:277:        industry_rows.append(
+app/services/market_insight_service.py:290:        industry_rows,
+app/services/market_insight_service.py:310:        industry_rows,
+app/services/market_insight_service.py:333:    rows = _apply_quote_overlay(_load_screener_rows())
+app/services/market_insight_service.py:335:    breadth = _build_breadth(rows)
+app/services/market_insight_service.py:337:    top_industries, weak_industries = _build_industries(rows)
+app/services/vnstock/insights_service.py:42:    for _, row in df.iterrows():
+app/services/vnstock/news_service.py:25:def _normalize_rows(df: pd.DataFrame) -> list[dict]:
+app/services/vnstock/news_service.py:31:    for _, row in df.iterrows():
+app/services/vnstock/news_service.py:41:                    _pick(row, ["source", "publisher", "provider"])
+app/services/vnstock/news_service.py:43:                "published_at": _safe_str(
+app/services/vnstock/news_service.py:44:                    _pick(row, ["published_at", "date", "event_date", "datetime"])
+app/services/vnstock/news_service.py:61:def get_market_news_events(limit: int = 6) -> dict:
+app/services/vnstock/news_service.py:67:    # Vnstock docs bạn upload có company().news/events(), còn market news chung
+app/services/vnstock/news_service.py:68:    # trong tài liệu upload hiện thiên về vnstock_news. Tạm thời homepage sẽ dùng
+app/services/vnstock/news_service.py:69:    # market events làm dữ liệu thật trước, còn market_news để trống hoặc nối sau.
+app/services/vnstock/news_service.py:70:    # Khi cần có thể dùng vnstock_news/pipeline làm nguồn bổ sung.
+app/services/vnstock/news_service.py:71:    market_events = _normalize_rows(market_events_df)[:limit]
+app/services/vnstock/news_service.py:72:    market_special = _normalize_rows(market_special_df)[:limit]
+app/services/vnstock/news_service.py:75:        "market_news": [],
+app/services/vnstock/news_service.py:81:def get_company_news_events(symbol: str, limit: int = 10) -> dict:
+app/services/vnstock/news_service.py:84:    company_news_df = company_ref.news()
+app/services/vnstock/news_service.py:88:        "company_news": _normalize_rows(company_news_df)[:limit],
+app/services/vnstock/news_service.py:89:        "company_events": _normalize_rows(company_events_df)[:limit],
+app/services/vnstock/news_feed_service.py:6:from vnstock_news import Crawler
+app/services/vnstock/news_feed_service.py:26:def _parse_published_at(value: str | None):
+app/services/vnstock/news_feed_service.py:56:        published_at = _safe_str(article.get("publish_time"))
+app/services/vnstock/news_feed_service.py:57:        published_at_ts = _parse_published_at(published_at)
+app/services/vnstock/news_feed_service.py:64:                "published_at": published_at,
+app/services/vnstock/news_feed_service.py:65:                "published_at_ts": published_at_ts,
+app/services/vnstock/news_feed_service.py:81:            print(f"[news_feed_service] site={site_name} has no rss_urls")
+app/services/vnstock/news_feed_service.py:86:            print(f"[news_feed_service] site={site_name} returned 0 articles")
+app/services/vnstock/news_feed_service.py:90:        print(f"[news_feed_service] site={site_name} ok articles={len(normalized)}")
+app/services/vnstock/news_feed_service.py:93:        print(f"[news_feed_service] site={site_name} failed: {exc}")
+app/services/vnstock/news_feed_service.py:119:        key=lambda x: x.get("published_at_ts") or datetime.min,
+app/services/vnstock/news_feed_service.py:124:        item.pop("published_at_ts", None)
+app/services/hot_universe_service.py:9:def _add_rows(rows, symbols: list[str], seen: set[str]) -> None:
+app/services/hot_universe_service.py:10:    for row in rows:
+app/services/hot_universe_service.py:35:            watchlist_rows = cur.fetchall()
+app/services/hot_universe_service.py:46:            holding_rows = cur.fetchall()
+app/services/hot_universe_service.py:66:            top_liquidity_rows = cur.fetchall()
+app/services/hot_universe_service.py:71:    _add_rows(watchlist_rows, symbols, seen)
+app/services/hot_universe_service.py:72:    _add_rows(holding_rows, symbols, seen)
+app/services/hot_universe_service.py:73:    _add_rows(top_liquidity_rows, symbols, seen)
+app/services/stock_chart_service.py:175:    for _, row in df.iterrows():
+app/services/stock_chart_service.py:281:    for _, row in df.iterrows():
+app/services/stock_chart_service.py:298:    for _, row in df.iterrows():
+app/services/stock_chart_service.py:351:    for _, row in df.iterrows():
+app/services/live_watchlist_service.py:72:def _load_snapshot_rows(
+app/services/live_watchlist_service.py:116:            rows = cur.fetchall()
+app/services/live_watchlist_service.py:120:    for row in rows:
+app/services/live_watchlist_service.py:199:    snapshot_map = _load_snapshot_rows(symbols, mode=mode, timeframe=timeframe)
+app/services/live_market_insight_service.py:76:    rows: list[dict] = []
+app/services/live_market_insight_service.py:99:        rows.append(
+app/services/live_market_insight_service.py:122:    return sorted(rows, key=lambda item: order.get(item.get("symbol") or "", 999))
+app/services/dashboard_market_cache_service.py:76:    rows: list[dict] = []
+app/services/dashboard_market_cache_service.py:84:        rows.append(
+app/services/dashboard_market_cache_service.py:115:    rows.sort(key=lambda item: (item["_sort_order"], item["symbol"] or ""))
+app/services/dashboard_market_cache_service.py:117:    for item in rows:
+app/services/dashboard_market_cache_service.py:120:    return rows
+app/api/v1/dashboard.py.crash.bak:7:from app.services.vnstock.news_service import get_market_news_events
+app/api/v1/dashboard.py.crash.bak:8:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+app/api/v1/dashboard.py.crash.bak:46:            "market_news": [],
+app/api/v1/dashboard.py.crash.bak:84:@router.get("/news-events")
+app/api/v1/dashboard.py.crash.bak:85:async def dashboard_news_events(
+app/api/v1/dashboard.py.crash.bak:89:        return get_market_news_events(limit=limit)
+app/api/v1/dashboard.py.bak:7:from app.services.vnstock.news_service import get_market_news_events
+app/api/v1/dashboard.py.bak:8:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+app/api/v1/dashboard.py.bak:46:            "market_news": [],
+app/api/v1/dashboard.py.bak:84:@router.get("/news-events")
+app/api/v1/dashboard.py.bak:85:def dashboard_news_events(
+app/api/v1/dashboard.py.bak:89:        return get_market_news_events(limit=limit)
+app/api/v1/dashboard.py:22:        "market_news": [],
+app/api/v1/dashboard.py:110:@router.get("/news-events")
+app/api/v1/dashboard.py:111:def dashboard_news_events(
+app/api/v1/dashboard.py:115:        "news": [],
+app/db/schema.sql:218:CREATE TABLE IF NOT EXISTS company_news_cache (
+app/db/schema.sql:222:  published_at TIMESTAMP,
+app/db/schema.sql:235:  published_at TIMESTAMP,
+app/db/schema.sql:245:  PRIMARY KEY(symbol, title, published_at)
+app/db/schema.sql:282:CREATE TABLE IF NOT EXISTS news_article_cache (
+app/db/schema.sql:287:  published_at VARCHAR,
+app/db/schema.sql:288:  published_at_ts TIMESTAMP,
+app/db/schema.sql:294:CREATE INDEX IF NOT EXISTS idx_news_article_source
+app/db/schema.sql:295:ON news_article_cache(source);
+app/db/repos/market_ranking_repo.py:6:def replace_market_ranking_rows(market_index: str, rows: list[tuple]) -> None:
+app/db/repos/market_ranking_repo.py:10:    for row in rows:
+app/db/repos/company_cache_repo.py:209:def get_company_news_cache(symbol: str, limit: int = 8) -> list[dict]:
+app/db/repos/company_cache_repo.py:220:                    published_at,
+app/db/repos/company_cache_repo.py:225:                FROM company_news_cache
+app/db/repos/company_cache_repo.py:227:                ORDER BY published_at DESC NULLS LAST, fetched_at DESC
+app/db/repos/company_cache_repo.py:232:            rows = cur.fetchall()
+app/db/repos/company_cache_repo.py:238:            "published_at": _iso(row.get("published_at")),
+app/db/repos/company_cache_repo.py:244:        for row in rows
+app/db/repos/company_cache_repo.py:248:def replace_company_news_cache(symbol: str, items: list[dict]) -> None:
+app/db/repos/company_cache_repo.py:251:    rows = []
+app/db/repos/company_cache_repo.py:257:        rows.append(
+app/db/repos/company_cache_repo.py:262:                "published_at": _parse_dt(item.get("published_at")),
+app/db/repos/company_cache_repo.py:273:                "DELETE FROM company_news_cache WHERE UPPER(symbol) = %(symbol)s",
+app/db/repos/company_cache_repo.py:277:            for row in rows:
+app/db/repos/company_cache_repo.py:280:                    INSERT INTO company_news_cache (
+app/db/repos/company_cache_repo.py:284:                        published_at,
+app/db/repos/company_cache_repo.py:295:                        %(published_at)s,
+app/db/repos/company_cache_repo.py:305:                        published_at = EXCLUDED.published_at,
+app/db/repos/company_cache_repo.py:328:                    published_at,
+app/db/repos/company_cache_repo.py:339:                ORDER BY published_at DESC NULLS LAST, fetched_at DESC
+app/db/repos/company_cache_repo.py:344:            rows = cur.fetchall()
+app/db/repos/company_cache_repo.py:350:            "published_at": _iso(row.get("published_at")),
+app/db/repos/company_cache_repo.py:360:        for row in rows
+app/db/repos/company_cache_repo.py:367:    rows = []
+app/db/repos/company_cache_repo.py:373:        rows.append(
+app/db/repos/company_cache_repo.py:378:                "published_at": _parse_dt(item.get("published_at")),
+app/db/repos/company_cache_repo.py:397:            for row in rows:
+app/db/repos/company_cache_repo.py:404:                        published_at,
+app/db/repos/company_cache_repo.py:419:                        %(published_at)s,
+app/db/repos/company_cache_repo.py:432:                        published_at = EXCLUDED.published_at,
+app/db/repos/notification_repo.py:123:            rows = cur.fetchall()
+app/db/repos/notification_repo.py:125:    return [_row_to_dict(row) for row in rows if row is not None]
+app/db/repos/notification_repo.py:211:            rows = cur.fetchall()
+app/db/repos/notification_repo.py:213:    return [_row_to_dict(row) for row in rows if row is not None]
+app/db/repos/watchlist_repo.py:79:            rows = cur.fetchall()
+app/db/repos/watchlist_repo.py:83:    for row in rows:
+app/db/repos/user_repo.py:154:            rows = cur.fetchall()
+app/db/repos/user_repo.py:156:    return [_row_to_dict(row) for row in rows if row is not None]
+app/db/repos/news_article_repo.py:47:def upsert_news_articles(rows: list[tuple]) -> None:
+app/db/repos/news_article_repo.py:48:    if not rows:
+app/db/repos/news_article_repo.py:53:    for row in rows:
+app/db/repos/news_article_repo.py:55:            raise ValueError(f"news article row length mismatch: expected 10, got {len(row)}")
+app/db/repos/news_article_repo.py:67:                "published_at": _safe_text(row[4]),
+app/db/repos/news_article_repo.py:68:                "published_at_ts": _parse_dt(row[5]),
+app/db/repos/news_article_repo.py:81:                    INSERT INTO news_article_cache (
+app/db/repos/news_article_repo.py:86:                        published_at,
+app/db/repos/news_article_repo.py:87:                        published_at_ts,
+app/db/repos/news_article_repo.py:99:                        %(published_at)s,
+app/db/repos/news_article_repo.py:100:                        %(published_at_ts)s,
+app/db/repos/news_article_repo.py:111:                        published_at = EXCLUDED.published_at,
+app/db/repos/news_article_repo.py:112:                        published_at_ts = EXCLUDED.published_at_ts,
+app/db/repos/news_article_repo.py:126:def update_news_article_image(url: str, image_url_final: str | None) -> None:
+app/db/repos/news_article_repo.py:136:                UPDATE news_article_cache
+app/db/repos/company_reference_repo.py:6:def upsert_company_reference_rows(rows: list[tuple]) -> None:
+app/db/repos/company_reference_repo.py:7:    if not rows:
+app/db/repos/company_reference_repo.py:11:    for row in rows:
+app/db/repos/screener_snapshot_repo.py:379:def upsert_screener_rows(rows: Iterable[tuple]) -> None:
+app/db/repos/screener_snapshot_repo.py:380:    rows = list(rows)
+app/db/repos/screener_snapshot_repo.py:381:    if not rows:
+app/db/repos/screener_snapshot_repo.py:384:    normalized_rows: list[dict[str, Any]] = []
+app/db/repos/screener_snapshot_repo.py:386:    for idx, row in enumerate(rows):
+app/db/repos/screener_snapshot_repo.py:388:            normalized_rows.append(_normalize_row(row))
+app/db/repos/screener_snapshot_repo.py:394:            for item in normalized_rows:
+app/db/repos/watchlist_postgres_repo.py:67:        rows = result.fetchall()
+app/db/repos/watchlist_postgres_repo.py:69:    return [str(row[0]).upper() for row in rows]
+app/db/repos/watchlist_postgres_repo.py:165:        rows = result.mappings().all()
+app/db/repos/watchlist_postgres_repo.py:167:    return [dict(row) for row in rows]
+app/db/repos/watchlist_postgres_repo.py:402:        rows = result.fetchall()
+app/db/repos/watchlist_postgres_repo.py:404:    return [str(row[0]).upper() for row in rows]
+app/db/repos/company_master_repo.py:44:        rows = result.mappings().all()
+app/db/repos/company_master_repo.py:46:    return {str(row["symbol"]).upper(): dict(row) for row in rows}
+app/db/repos/company_master_repo.py:49:async def upsert_company_master_rows(rows: list[dict[str, Any]]) -> int:
+app/db/repos/company_master_repo.py:50:    if not rows:
+app/db/repos/company_master_repo.py:56:        for row in rows:
+app/db/repos/company_master_repo.py:132:        rows = result.fetchall()
+app/db/repos/company_master_repo.py:134:    return [str(row[0]).upper().strip() for row in rows if row[0]]
+app/db/repos/realtime_quote_overlay_repo.py:119:def upsert_quote_snapshot_rows(rows: Iterable[tuple]) -> None:
+app/db/repos/realtime_quote_overlay_repo.py:120:    rows = list(rows)
+app/db/repos/realtime_quote_overlay_repo.py:121:    if not rows:
+app/db/repos/realtime_quote_overlay_repo.py:129:    for row in rows:
+app/db/repos/realtime_quote_overlay_repo.py:142:def apply_realtime_overlay_to_screener(rows: Iterable[tuple]) -> None:
+app/db/repos/realtime_quote_overlay_repo.py:144:    rows:
+app/db/repos/realtime_quote_overlay_repo.py:155:    rows = list(rows)
+app/db/repos/realtime_quote_overlay_repo.py:156:    if not rows:
+app/db/repos/realtime_quote_overlay_repo.py:161:    for row in rows:
+app/db/repos/watchlist_notification_state_repo.py:160:            rows = cur.fetchall()
+app/db/repos/watchlist_notification_state_repo.py:162:    return [str(row["user_id"]) for row in rows if row and row.get("user_id")]
+app/db/repos/article_cache_repo.py:113:async def upsert_article_rows(rows: list[dict[str, Any]]) -> int:
+app/db/repos/article_cache_repo.py:114:    if not rows:
+app/db/repos/article_cache_repo.py:120:        for row in rows:
+app/db/repos/article_cache_repo.py:126:            published_at = _parse_datetime(row.get("published_at"))
+app/db/repos/article_cache_repo.py:139:                        published_at,
+app/db/repos/article_cache_repo.py:151:                        :published_at,
+app/db/repos/article_cache_repo.py:162:                        published_at = COALESCE(EXCLUDED.published_at, article_cache.published_at),
+app/db/repos/article_cache_repo.py:174:                    "published_at": published_at,
+app/db/repos/article_cache_repo.py:197:                    published_at,
+app/db/repos/article_cache_repo.py:201:                ORDER BY published_at DESC NULLS LAST, fetched_at DESC
+app/db/repos/article_cache_repo.py:208:        rows = result.mappings().all()
+app/db/repos/article_cache_repo.py:212:    for row in rows:
+app/db/repos/article_cache_repo.py:222:                "published_at": _iso_vietnam(row["published_at"]),
+scripts/build_screener_snapshot.py:11:from app.db.repos.screener_snapshot_repo import upsert_screener_rows
+scripts/build_screener_snapshot.py:15:from app.db.repos.company_reference_repo import upsert_company_reference_rows
+scripts/build_screener_snapshot.py:316:    rows: list[dict] = []
+scripts/build_screener_snapshot.py:317:    for _, row in merged.iterrows():
+scripts/build_screener_snapshot.py:331:        rows.append(
+scripts/build_screener_snapshot.py:342:        rows = rows[:limit]
+scripts/build_screener_snapshot.py:344:    return rows
+scripts/build_screener_snapshot.py:346:def _build_reference_rows(universe: list[dict]) -> list[tuple]:
+scripts/build_screener_snapshot.py:347:    rows: list[tuple] = []
+scripts/build_screener_snapshot.py:354:        rows.append(
+scripts/build_screener_snapshot.py:364:    return rows
+scripts/build_screener_snapshot.py:672:    reference_rows = _build_reference_rows(universe)
+scripts/build_screener_snapshot.py:673:    upsert_company_reference_rows(reference_rows)
+scripts/build_screener_snapshot.py:674:    print(f"Reference cache upserted: {len(reference_rows)} rows")
+scripts/build_screener_snapshot.py:677:    rows: list[tuple] = []
+scripts/build_screener_snapshot.py:691:                rows.append(row)
+scripts/build_screener_snapshot.py:699:    upsert_screener_rows(rows)
+scripts/build_screener_snapshot.py:700:    print(f"Done. success={success}, failed={failed}, upserted={len(rows)}")
+scripts/dev_worker_runner.py:126:    parser.add_argument("--news-interval", type=int, default=900)
+scripts/dev_worker_runner.py:140:    parser.add_argument("--disable-news", action="store_true")
+scripts/dev_worker_runner.py:259:    if not args.disable_news:
+scripts/dev_worker_runner.py:262:                name="latest news → PostgreSQL",
+scripts/dev_worker_runner.py:269:                interval_seconds=args.news_interval,
+scripts/pipeline_examples/wss_streaming.py:111:    client.subscribe_symbols(symbols_hose)
+scripts/pipeline_examples/wss_streaming.py:113:    # Then subscribe to STO (for 'boardps' events)
+scripts/pipeline_examples/wss_streaming.py:114:    client.subscribe_symbols(symbols_sto)
+scripts/pipeline_examples/wss_streaming.py:179:            # Windows doesn't support this, use a different approach
+scripts/pipeline_examples/wss_streaming.py:181:                logger.info("Running on Windows, using alternative signal handling")
+scripts/pipeline_examples/wss_streaming.py:182:                # In Windows, we'll rely on KeyboardInterrupt for Ctrl+C
+scripts/pipeline_examples/wss_streaming.py:187:        logger.info("Starting VPS WebSocket client with session management...")
+scripts/import_watchlists_duckdb_to_postgres.py:11:        rows = con.execute(
+scripts/import_watchlists_duckdb_to_postgres.py:24:    for user_id, symbol in rows:
+scripts/import_watchlists_duckdb_to_postgres.py:35:    rows = load_duckdb_watchlists()
+scripts/import_watchlists_duckdb_to_postgres.py:40:    for user_id, symbol in rows:
+scripts/import_watchlists_duckdb_to_postgres.py:46:    print(f"Imported rows: {imported}")
+scripts/sync_cafef_articles.py:3:from app.db.repos.news_article_repo import upsert_news_articles
+scripts/sync_cafef_articles.py:4:from vnstock_news import BatchCrawler
+scripts/sync_cafef_articles.py:134:    rows: list[tuple] = []
+scripts/sync_cafef_articles.py:137:    for _, row in articles_df.iterrows():
+scripts/sync_cafef_articles.py:147:        published_at_ts = _normalize_datetime(row.get("publish_time"))
+scripts/sync_cafef_articles.py:148:        published_at = _safe_text(row.get("publish_time"))
+scripts/sync_cafef_articles.py:152:        rows.append(
+scripts/sync_cafef_articles.py:158:                published_at,
+scripts/sync_cafef_articles.py:159:                published_at_ts,
+scripts/sync_cafef_articles.py:167:    upsert_news_articles(rows)
+scripts/sync_cafef_articles.py:168:    print(f"cafef upserted={len(rows)} dropped={dropped}")
+scripts/import_watchlists_from_duckdb_to_json.py:24:        rows = con.execute("""
+scripts/import_watchlists_from_duckdb_to_json.py:30:    for user_id, symbol, _created_at in rows:
+scripts/import_watchlists_from_duckdb_to_json.py:48:    print(f"Imported {len(rows)} rows into {out_path}")
+scripts/run_app_realtime_stream.py:69:    client.subscribe_symbols(hose_symbols)
+scripts/sync_industry_insight.py:69:    rows: list[dict] = []
+scripts/sync_industry_insight.py:74:    for _, row in df.iterrows():
+scripts/sync_industry_insight.py:100:        rows.append(
+scripts/sync_industry_insight.py:109:    return pd.DataFrame(rows)
+scripts/sync_industry_insight.py:178:    for _, row in grouped.iterrows():
+scripts/sync_industry_insight.py:190:        for _, srow in subset.head(4).iterrows():
+scripts/sync_insights_rankings.py:96:    for _, row in df.iterrows():
+scripts/sync_market_index_snapshot.py:45:    rows = []
+scripts/sync_market_index_snapshot.py:73:        rows.append(
+scripts/sync_market_index_snapshot.py:94:        if rows:
+scripts/sync_market_index_snapshot.py:103:                rows,
+scripts/sync_market_index_snapshot.py:108:    print(f"Done. upserted={len(rows)}")
+scripts/sync_market_indices_to_redis.py:69:    rows = df.to_dict("records")
+scripts/sync_market_indices_to_redis.py:70:    return rows[0] if rows else None
+scripts/import_screener_snapshot_duckdb_to_postgres.py:252:        rows = con.execute(
+scripts/import_screener_snapshot_duckdb_to_postgres.py:260:    return {str(row[0]) for row in rows}
+scripts/import_screener_snapshot_duckdb_to_postgres.py:263:def _load_rows() -> list[dict]:
+scripts/import_screener_snapshot_duckdb_to_postgres.py:278:        raw_rows = [dict(zip(result_columns, row)) for row in result.fetchall()]
+scripts/import_screener_snapshot_duckdb_to_postgres.py:280:    rows = []
+scripts/import_screener_snapshot_duckdb_to_postgres.py:282:    for raw in raw_rows:
+scripts/import_screener_snapshot_duckdb_to_postgres.py:302:        rows.append(item)
+scripts/import_screener_snapshot_duckdb_to_postgres.py:304:    return rows
+scripts/import_screener_snapshot_duckdb_to_postgres.py:307:def _upsert_rows(rows: list[dict]) -> int:
+scripts/import_screener_snapshot_duckdb_to_postgres.py:308:    if not rows:
+scripts/import_screener_snapshot_duckdb_to_postgres.py:342:            for row in rows:
+scripts/import_screener_snapshot_duckdb_to_postgres.py:356:    rows = _load_rows()
+scripts/import_screener_snapshot_duckdb_to_postgres.py:357:    imported = _upsert_rows(rows)
+scripts/import_screener_snapshot_duckdb_to_postgres.py:359:    print(f"Rows loaded from DuckDB: {len(rows)}")
+scripts/import_screener_snapshot_duckdb_to_postgres.py:360:    print(f"Rows imported to PostgreSQL: {imported}")
+scripts/sync_company_master_data.py:77:        rows = con.execute(sql, params).fetchall()
+scripts/sync_company_master_data.py:87:        for row in rows
+scripts/sync_company_master_data.py:194:def _upsert_company_profile_rows(rows: list[tuple]) -> None:
+scripts/sync_company_master_data.py:195:    if not rows:
+scripts/sync_company_master_data.py:216:        con.executemany(sql, rows)
+scripts/sync_company_master_data.py:228:    rows_to_upsert: list[tuple] = []
+scripts/sync_company_master_data.py:265:            rows_to_upsert.append(
+scripts/sync_company_master_data.py:288:    _upsert_company_profile_rows(rows_to_upsert)
+scripts/sync_company_master_data.py:294:            "upserted": len(rows_to_upsert),
+scripts/sync_latest_articles_to_postgres.py:9:from vnstock_news import BatchCrawler
+scripts/sync_latest_articles_to_postgres.py:11:from app.db.repos.article_cache_repo import upsert_article_rows
+scripts/sync_latest_articles_to_postgres.py:70:        # vnstock_news trả publish_time naive theo giờ Việt Nam.
+scripts/sync_latest_articles_to_postgres.py:87:        # Chuẩn: string naive từ vnstock_news là giờ Việt Nam.
+scripts/sync_latest_articles_to_postgres.py:126:    published_at = _parse_datetime(row.get("publish_time"))
+scripts/sync_latest_articles_to_postgres.py:136:        "published_at": published_at,
+scripts/sync_latest_articles_to_postgres.py:151:    rows = df.to_dict("records")
+scripts/sync_latest_articles_to_postgres.py:156:    for row in rows:
+scripts/sync_latest_articles_to_postgres.py:176:    all_rows: list[dict] = []
+scripts/sync_latest_articles_to_postgres.py:183:            rows = fetch_site(site_name=site_name, source=source, limit=args.per_source)
+scripts/sync_latest_articles_to_postgres.py:184:            all_rows.extend(rows)
+scripts/sync_latest_articles_to_postgres.py:185:            print(f"[news sync] {site_name}: {len(rows)} rows")
+scripts/sync_latest_articles_to_postgres.py:187:            print(f"[news sync] failed {site_name}: {exc}")
+scripts/sync_latest_articles_to_postgres.py:189:    imported = await upsert_article_rows(all_rows)
+scripts/sync_latest_articles_to_postgres.py:191:    print(f"Built rows: {len(all_rows)}")
+scripts/sync_latest_articles_to_postgres.py:192:    print(f"Imported rows: {imported}")
+scripts/sync_all_market_quotes_to_redis.py:118:def _quote_rows(symbols: list[str], batch_size: int) -> list[dict]:
+scripts/sync_all_market_quotes_to_redis.py:120:    rows: list[dict] = []
+scripts/sync_all_market_quotes_to_redis.py:127:            rows.extend(_df_to_records(df))
+scripts/sync_all_market_quotes_to_redis.py:136:                rows.extend(_df_to_records(df))
+scripts/sync_all_market_quotes_to_redis.py:140:    return rows
+scripts/sync_all_market_quotes_to_redis.py:166:    rows = _quote_rows(cleaned, batch_size=args.batch_size)
+scripts/sync_all_market_quotes_to_redis.py:169:    for row in rows:
+scripts/sync_all_market_quotes_to_redis.py:188:    print(f"Rows fetched: {len(rows)}")
+scripts/import_users_duckdb_to_postgres.py:54:    rows = con.execute(
+scripts/import_users_duckdb_to_postgres.py:64:    return [str(row[0]) for row in rows]
+scripts/import_users_duckdb_to_postgres.py:86:            raw_rows = [dict(zip(result_columns, row)) for row in result.fetchall()]
+scripts/import_users_duckdb_to_postgres.py:90:            for raw in raw_rows:
+scripts/backfill_company_exchange_from_redis_quotes.py:34:    rows_seen = 0
+scripts/backfill_company_exchange_from_redis_quotes.py:57:                rows_seen += 1
+scripts/backfill_company_exchange_from_redis_quotes.py:81:    print(f"Rows with exchange: {rows_seen}")
+scripts/sync_market_ranking_snapshot.py:5:from app.db.repos.market_ranking_repo import replace_market_ranking_rows
+scripts/sync_market_ranking_snapshot.py:12:def _build_rows(market_index: str, payload: dict) -> list[tuple]:
+scripts/sync_market_ranking_snapshot.py:13:    rows: list[tuple] = []
+scripts/sync_market_ranking_snapshot.py:29:            rows.append(
+scripts/sync_market_ranking_snapshot.py:46:    return rows
+scripts/sync_market_ranking_snapshot.py:50:    total_rows = 0
+scripts/sync_market_ranking_snapshot.py:55:            rows = _build_rows(market_index, payload)
+scripts/sync_market_ranking_snapshot.py:56:            replace_market_ranking_rows(market_index, rows)
+scripts/sync_market_ranking_snapshot.py:57:            total_rows += len(rows)
+scripts/sync_market_ranking_snapshot.py:58:            print(f"ok {market_index}: rows={len(rows)}")
+scripts/sync_market_ranking_snapshot.py:62:    print(f"Done. total_rows={total_rows}")
+scripts/publish_live_quotes.py:86:        print(f"[publish_live_quotes] quote failed {symbol}: {exc}")
+scripts/publish_live_quotes.py:132:        print(f"[publish_live_quotes] index failed {symbol}: {exc}")
+scripts/publish_live_quotes.py:189:            "publisher": "live_quotes",
+scripts/sync_watchlist_quotes_to_redis.py:131:    rows: list[dict] = []
+scripts/sync_watchlist_quotes_to_redis.py:140:            rows.extend(_df_to_records(df))
+scripts/sync_watchlist_quotes_to_redis.py:148:                rows.extend(_df_to_records(df))
+scripts/sync_watchlist_quotes_to_redis.py:152:    return rows
+scripts/sync_watchlist_quotes_to_redis.py:194:    rows = _quote_batch(symbols)
+scripts/sync_watchlist_quotes_to_redis.py:198:    for row in rows:
+scripts/sync_watchlist_quotes_to_redis.py:215:    print(f"Rows fetched: {len(rows)}")
+scripts/sync_hot_signals.py:85:            watchlist_rows = cur.fetchall()
+scripts/sync_hot_signals.py:96:            holding_rows = cur.fetchall()
+scripts/sync_hot_signals.py:116:            active_rows = cur.fetchall()
+scripts/sync_hot_signals.py:121:    def add_rows(rows):
+scripts/sync_hot_signals.py:122:        for row in rows:
+scripts/sync_hot_signals.py:129:    add_rows(watchlist_rows)
+scripts/sync_hot_signals.py:130:    add_rows(holding_rows)
+scripts/sync_hot_signals.py:131:    add_rows(active_rows)
+scripts/sync_hot_signals.py:156:            rows = cur.fetchall()
+scripts/sync_hot_signals.py:158:    return [str(row["symbol"]).strip().upper() for row in rows if row.get("symbol")]
+scripts/sync_hot_signals.py:290:def _upsert_signal_snapshot_rows(payloads: list[dict]) -> None:
+scripts/sync_hot_signals.py:467:    _upsert_signal_snapshot_rows(payloads)
+scripts/sync_recent_articles.py:5:from app.db.repos.news_article_repo import upsert_news_articles
+scripts/sync_recent_articles.py:6:from app.services.vnstock.news_feed_service import get_recent_articles
+scripts/sync_recent_articles.py:9:def _parse_published_at(value: str | None):
+scripts/sync_recent_articles.py:23:    rows: list[tuple] = []
+scripts/sync_recent_articles.py:30:        published_at = item.get("published_at")
+scripts/sync_recent_articles.py:31:        published_at_ts = _parse_published_at(published_at)
+scripts/sync_recent_articles.py:34:        rows.append(
+scripts/sync_recent_articles.py:40:                published_at,
+scripts/sync_recent_articles.py:41:                published_at_ts,
+scripts/sync_recent_articles.py:49:    upsert_news_articles(rows)
+scripts/sync_recent_articles.py:50:    print(f"Done. cached_articles={len(rows)}")
+scripts/cleanup_article_summaries.py:52:        rows = result.mappings().all()
+scripts/cleanup_article_summaries.py:55:        for row in rows:
+scripts/import_articles_duckdb_to_postgres.py:7:from app.db.repos.article_cache_repo import upsert_article_rows
+scripts/import_articles_duckdb_to_postgres.py:12:    "news_article_cache",
+scripts/import_articles_duckdb_to_postgres.py:13:    "company_news_cache",
+scripts/import_articles_duckdb_to_postgres.py:14:    "dashboard_news_cache",
+scripts/import_articles_duckdb_to_postgres.py:41:    rows = con.execute(
+scripts/import_articles_duckdb_to_postgres.py:51:    return [str(row[0]) for row in rows]
+scripts/import_articles_duckdb_to_postgres.py:75:            for candidate in ["published_at", "published_time", "published_date", "created_at", "fetched_at", "updated_at"]:
+scripts/import_articles_duckdb_to_postgres.py:87:            raw_rows = [dict(zip(result_columns, row)) for row in result.fetchall()]
+scripts/import_articles_duckdb_to_postgres.py:91:            for raw in raw_rows:
+scripts/import_articles_duckdb_to_postgres.py:101:                        "source": _safe_text(_pick(raw, ["source", "publisher", "site"])),
+scripts/import_articles_duckdb_to_postgres.py:104:                        "published_at": _safe_text(_pick(raw, ["published_at", "published_time", "published_date", "date", "created_at"])),
+scripts/import_articles_duckdb_to_postgres.py:114:    table_name, rows = load_articles_from_duckdb()
+scripts/import_articles_duckdb_to_postgres.py:120:    imported = await upsert_article_rows(rows)
+scripts/import_articles_duckdb_to_postgres.py:123:    print(f"Rows built: {len(rows)}")
+scripts/import_articles_duckdb_to_postgres.py:124:    print(f"Rows imported: {imported}")
+scripts/import_recent_articles_cache_service_to_postgres.py:6:from app.db.repos.article_cache_repo import upsert_article_rows
+scripts/import_recent_articles_cache_service_to_postgres.py:7:from app.services.dashboard_news_cache_service import get_recent_articles_from_cache
+scripts/import_recent_articles_cache_service_to_postgres.py:27:    rows = []
+scripts/import_recent_articles_cache_service_to_postgres.py:37:        rows.append(
+scripts/import_recent_articles_cache_service_to_postgres.py:45:                "published_at": _safe_text(item.get("published_at")),
+scripts/import_recent_articles_cache_service_to_postgres.py:49:    imported = await upsert_article_rows(rows)
+scripts/import_recent_articles_cache_service_to_postgres.py:51:    print(f"Rows from old cache service: {len(rows)}")
+scripts/import_recent_articles_cache_service_to_postgres.py:52:    print(f"Rows imported to PostgreSQL: {imported}")
+scripts/sync_company_master_from_vnstock.py:9:from app.db.repos.company_master_repo import upsert_company_master_rows
+scripts/sync_company_master_from_vnstock.py:33:def _build_rows_from_symbols_by_industries(df: pd.DataFrame) -> list[dict]:
+scripts/sync_company_master_from_vnstock.py:37:    rows: list[dict] = []
+scripts/sync_company_master_from_vnstock.py:88:        rows.append(
+scripts/sync_company_master_from_vnstock.py:99:    return rows
+scripts/sync_company_master_from_vnstock.py:104:    rows = _build_rows_from_symbols_by_industries(df)
+scripts/sync_company_master_from_vnstock.py:106:    imported = await upsert_company_master_rows(rows)
+scripts/sync_company_master_from_vnstock.py:108:    print(f"Built rows: {len(rows)}")
+scripts/sync_company_master_from_vnstock.py:109:    print(f"Imported rows: {imported}")
+scripts/enrich_news_images.py:10:from app.db.repos.news_article_repo import update_news_article_image
+scripts/enrich_news_images.py:14:    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+scripts/enrich_news_images.py:85:        ".newscontent img",
+scripts/enrich_news_images.py:132:        ".newscontent img",
+scripts/enrich_news_images.py:178:        rows = con.execute(
+scripts/enrich_news_images.py:181:            FROM news_article_cache
+scripts/enrich_news_images.py:183:            ORDER BY published_at_ts DESC NULLS LAST, fetched_at DESC
+scripts/enrich_news_images.py:189:    print(f"need_enrich={len(rows)}")
+scripts/enrich_news_images.py:192:    for url, source in rows:
+scripts/enrich_news_images.py:195:            update_news_article_image(url, image_url)
+scripts/build_live_rankings.py:91:    for _, row in df.iterrows():
+scripts/build_live_rankings.py:124:    rows: list[dict] = []
+scripts/build_live_rankings.py:125:    for _, row in meta_df.iterrows():
+scripts/build_live_rankings.py:144:        rows.append(
+scripts/build_live_rankings.py:158:    df = pd.DataFrame(rows)
+scripts/sync_intraday_quotes.py:171:def _upsert_quotes(rows: list[tuple]) -> None:
+scripts/sync_intraday_quotes.py:172:    if not rows:
+scripts/sync_intraday_quotes.py:194:            rows,
+scripts/sync_intraday_quotes.py:199:def _upsert_indices(rows: list[tuple]) -> None:
+scripts/sync_intraday_quotes.py:200:    if not rows:
+scripts/sync_intraday_quotes.py:221:            rows,
+scripts/sync_intraday_quotes.py:238:    quote_rows: list[tuple] = []
+scripts/sync_intraday_quotes.py:242:            quote_rows.append(row)
+scripts/sync_intraday_quotes.py:244:    index_rows: list[tuple] = []
+scripts/sync_intraday_quotes.py:248:            index_rows.append(row)
+scripts/sync_intraday_quotes.py:250:    _upsert_quotes(quote_rows)
+scripts/sync_intraday_quotes.py:251:    _upsert_indices(index_rows)
+scripts/sync_intraday_quotes.py:255:            "quotes_upserted": len(quote_rows),
+scripts/sync_intraday_quotes.py:256:            "indices_upserted": len(index_rows),
+scripts/build_dashboard_top_movers_snapshot.py:73:def load_rows(con: duckdb.DuckDBPyConnection, index: str) -> list[dict]:
+scripts/build_dashboard_top_movers_snapshot.py:124:    rows = load_rows(con, index)
+scripts/build_dashboard_top_movers_snapshot.py:127:        rows,
+scripts/build_dashboard_top_movers_snapshot.py:136:        rows,
+scripts/build_dashboard_top_movers_snapshot.py:145:        rows,
+scripts/build_dashboard_top_movers_snapshot.py:154:        rows,
+scripts/sync_all_market_signals_to_redis.py:151:    rows: list[tuple[str, float]] = []
+scripts/sync_all_market_signals_to_redis.py:172:        rows.append((symbol, volume))
+scripts/sync_all_market_signals_to_redis.py:174:    rows = sorted(rows, key=lambda item: item[1], reverse=True)
+scripts/sync_all_market_signals_to_redis.py:177:    for symbol, _volume in rows:
+scripts/sync_dashboard_top_movers_to_redis.py:152:    rows = _df_to_records(df)
+scripts/sync_dashboard_top_movers_to_redis.py:155:    for row in rows:

@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from fastapi import APIRouter, HTTPException, Query
 
 from app.services.screener_service import get_screener_meta, get_screener_payload
@@ -15,14 +17,16 @@ def screener_meta():
 
 @router.get("")
 def screener(
-    mode: str = Query(default="mid"),
-    timeframe: str = Query(default="D"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=10, le=200),
+
     signal: str | None = Query(default=None),
     signal_code: str | None = Query(default=None),
     exchange: str | None = Query(default=None),
     industry: str | None = Query(default=None),
     holding: str | None = Query(default=None),
     keyword: str | None = Query(default=None),
+
     lookback: int = Query(default=20, ge=1, le=252),
     system_side: str | None = Query(default=None),
     price_rule: str | None = Query(default=None),
@@ -33,12 +37,13 @@ def screener(
     rsi_rule: str | None = Query(default=None),
     psar_rule: str | None = Query(default=None),
     ichimoku_rule: str | None = Query(default=None),
-    sort_by: str | None = Query(default=None),
+
+    sort_by: str | None = Query(default="recent_signal"),
 ):
     try:
         return get_screener_payload(
-            mode=mode,
-            timeframe=timeframe,
+            page=page,
+            page_size=page_size,
             signal=signal,
             signal_code=signal_code,
             exchange=exchange,

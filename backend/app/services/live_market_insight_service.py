@@ -4,14 +4,14 @@ from collections import defaultdict
 from typing import Any
 
 from app.db.repos.company_master_repo import get_many_company_master, list_company_master_symbols
-from app.db.repos.live_quote_repo import get_many_live_quotes
+from app.db.repos.live_quote_repo import get_many_live_quotes, get_live_index
 
 
 INDEX_SYMBOLS = [
-    ("VNINDEX", "VNINDEX"),
-    ("VN30", "VN30"),
-    ("HNXINDEX", "HNX"),
-    ("UPCOMINDEX", "UPCOM"),
+    ("VNINDEX", "VNINDEX", ["VNINDEX"]),
+    ("VN30", "VN30", ["VN30", "VN30INDEX"]),
+    ("HNX", "HNX", ["HNXINDEX", "HNX"]),
+    ("UPCOM", "UPCOM", ["UPCOMINDEX", "UPCOM"]),
 ]
 
 
@@ -66,12 +66,17 @@ def _classify_change(change_pct: float | None) -> str:
 
 
 def _build_indices() -> list[dict]:
-    quote_map = get_many_live_quotes([source for source, _display in INDEX_SYMBOLS])
+    index_specs = [
+        ("VNINDEX", "VNINDEX"),
+        ("VN30", "VN30"),
+        ("HNX", "HNX"),
+        ("UPCOM", "UPCOM"),
+    ]
 
     rows: list[dict] = []
 
-    for source_symbol, display_symbol in INDEX_SYMBOLS:
-        quote = quote_map.get(source_symbol) or {}
+    for redis_symbol, display_symbol in index_specs:
+        quote = get_live_index(redis_symbol) or {}
 
         if not quote:
             continue
@@ -79,9 +84,14 @@ def _build_indices() -> list[dict]:
         last_price = _safe_float(
             _pick(quote, "last_price", "price", "close_price", "close")
         )
+
+        if last_price is None:
+            continue
+
         change_value = _safe_float(
             _pick(quote, "change", "change_value")
         )
+
         change_pct = _safe_float(
             _pick(quote, "change_pct", "changePercent", "percent_change")
         )
@@ -102,9 +112,16 @@ def _build_indices() -> list[dict]:
             }
         )
 
-    return rows
+    order = {
+        "VNINDEX": 0,
+        "VN30": 1,
+        "HNX": 2,
+        "UPCOM": 3,
+    }
 
+    return sorted(rows, key=lambda item: order.get(item.get("symbol") or "", 999))
 
+    
 async def get_live_market_insight_payload(limit_symbols: int | None = None) -> dict:
     indices = _build_indices()
 

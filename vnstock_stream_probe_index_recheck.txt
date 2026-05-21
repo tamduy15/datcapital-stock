@@ -1,0 +1,30 @@
+
+========================================================================================================================
+TOTAL_MESSAGE: 1
+SAVED_EXAMPLE_FOR_TYPE: index #1
+SYMBOL: <none>
+KEYS: ['timestamp', 'event_type', 'index_id', 'market_code', 'sequence', 'hash_value', 'trans_id', 'current_index', 'open_index', 'change', 'percent_change', 'volume', 'value', 'status', 'acc_vol', 'time', 'abs_change', 'percent_change_text', 'value_ot', 'advances', 'declines', 'unchanged']
+{
+  "timestamp": "2026-05-11 06:27:26",
+  "event_type": "index",
+  "index_id": 1101,
+  "market_code": "31",
+  "sequence": 32100,
+  "hash_value": "31",
+  "trans_id": "STO:M1:32100:1101",
+  "current_index": 2225.44,
+  "open_index": 2264.69,
+  "change": -39.25,
+  "percent_change": -1.733129037528315,
+  "volume": 37080002,
+  "value": 1121024.2,
+  "status": "O",
+  "acc_vol": 16900,
+  "time": "13:27:25",
+  "abs_change": 39.25,
+  "percent_change_text": "1.73%",
+  "value_ot": 1121024.2,
+  "advances": 11,
+  "declines": 26,
+  "unchanged": 5
+}
